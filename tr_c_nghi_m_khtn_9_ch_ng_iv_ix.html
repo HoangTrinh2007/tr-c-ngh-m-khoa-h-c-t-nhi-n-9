@@ -2239,7 +2239,7 @@
   </script>
 </body>
 </html>
-<!-- HỘP GỬI KẾT QUẢ VỀ GOOGLE SHEETS -->
+<!-- HỘP GỬI KẾT QUẢ VỀ GOOGLE SHEETS (4 CỘT CHUẨN) -->
 <div id="submit-box" style="position:fixed;bottom:16px;right:16px;background:#ffffff;border:2px solid #2563eb;border-radius:12px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,0.15);z-index:9999;font-family:sans-serif;max-width:270px;">
   <div style="font-weight:700;font-size:13px;color:#1e40af;margin-bottom:6px;">📤 Nộp kết quả làm bài</div>
   <input id="student-name" type="text" placeholder="Nhập họ tên của bạn..." style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;margin-bottom:8px;box-sizing:border-box;">
@@ -2248,6 +2248,8 @@
 </div>
 
 <script>
+const quizStartTime = Date.now();
+
 function sendResultToSheet() {
   const scriptURL = "https://script.google.com/macros/s/AKfycbwnvvCQg80J8yH3zb7ZA-60nNeYmmOE-SeQyNXhtpQOPL1kDq4u62cuBzekzHD2Q9v6Bw/exec";
   const nameInput = document.getElementById("student-name").value.trim();
@@ -2259,9 +2261,24 @@ function sendResultToSheet() {
     return;
   }
 
+  const elapsedSeconds = Math.floor((Date.now() - quizStartTime) / 1000);
+  const mins = Math.floor(elapsedSeconds / 60);
+  const secs = elapsedSeconds % 60;
+  const durationText = mins > 0 ? `${mins} phút ${secs} giây` : `${secs} giây`;
+
   const bodyText = document.body.innerText;
-  const statsMatch = bodyText.match(/Đã làm:.*?(?:\n|$)/);
-  const summary = statsMatch ? statsMatch[0].trim() : "Đã hoàn thành bài làm";
+  const doneMatch = bodyText.match(/(?:Đã làm|Làm):\s*(\d+\/\d+)/);
+  const rightMatch = bodyText.match(/Đúng:\s*(\d+)/);
+  const wrongMatch = bodyText.match(/Sai:\s*(\d+)/);
+  const scoreMatch = bodyText.match(/(?:Điểm:\s*[\d.,]+\/\d+|Chính xác:\s*\d+%)/);
+
+  let summaryParts = [];
+  if (doneMatch) summaryParts.push(`Làm: ${doneMatch[1]}`);
+  if (rightMatch) summaryParts.push(`Đúng: ${rightMatch[1]}`);
+  if (wrongMatch) summaryParts.push(`Sai: ${wrongMatch[1]}`);
+  if (scoreMatch) summaryParts.push(scoreMatch[0]);
+
+  const summary = summaryParts.length > 0 ? summaryParts.join(" | ") : "Chưa có dữ liệu";
 
   btn.disabled = true;
   btn.innerText = "Đang gửi...";
@@ -2272,9 +2289,9 @@ function sendResultToSheet() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name: nameInput,
+      duration: durationText,
       quizTitle: document.title,
-      summary: summary,
-      url: window.location.href
+      summary: summary
     })
   })
   .then(() => {
