@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ 500 Câu Tính Toán & Phương Trình Hóa Học – KHTN 9 (Chương IV – IX)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-explanation {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    .chem-eq {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Thanh tiêu đề trên cùng -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 text-white flex items-center justify-center font-extrabold text-sm sm:text-base shadow-sm shrink-0">
+          500
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-slate-900 text-xs sm:text-base md:text-lg truncate">
+            Bộ 500 Câu Tính Toán & Phương Trình Hóa Học – KHTN 9 (Chương IV – IX)
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate hidden sm:block">
+            GDPT 2018 • Đkc: 25 °C, 1 bar (V<sub>m</sub> = 24,79 L/mol) • Tự động lưu tiến độ
+          </p>
+        </div>
+      </div>
+
+      <!-- Thống kê trên Desktop -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden xl:flex items-center gap-3 bg-slate-100 px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+          <span class="text-slate-600">Đã làm: <strong id="stat-answered" class="text-slate-900">0/500</strong></span>
+          <span class="text-slate-300">|</span>
+          <span class="text-emerald-600">Đúng: <strong id="stat-correct">0</strong></span>
+          <span class="text-rose-600">Sai: <strong id="stat-wrong">0</strong></span>
+          <span class="text-slate-500">Chưa làm: <strong id="stat-unanswered" class="text-slate-800">500</strong></span>
+          <span class="text-slate-300">|</span>
+          <span class="text-indigo-700 bg-indigo-100/80 px-2 py-0.5 rounded-lg">Điểm: <strong id="stat-score">0,00</strong>/10</span>
+        </div>
+
+        <!-- Nút mở bảng điều hướng 500 câu trên Mobile/Tablet -->
+        <button
+          id="mobile-drawer-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs sm:text-sm font-semibold transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>500 Câu</span>
+        </button>
+
+        <!-- Nút làm lại bộ đề -->
+        <button
+          id="reset-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-xs sm:text-sm font-semibold transition"
+          title="Đặt lại toàn bộ 500 câu hỏi"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Làm lại</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh thống kê gọn cho Mobile / Tablet nhỏ -->
+    <div class="xl:hidden bg-slate-50 border-t border-slate-200 px-3 sm:px-6 py-1.5 flex items-center justify-between text-[11px] sm:text-xs font-semibold">
+      <span class="text-slate-600">Làm: <strong id="m-stat-answered" class="text-slate-900">0/500</strong></span>
+      <span class="text-emerald-600">Đúng: <strong id="m-stat-correct">0</strong></span>
+      <span class="text-rose-600">Sai: <strong id="m-stat-wrong">0</strong></span>
+      <span class="text-slate-500 hidden sm:inline">Còn: <strong id="m-stat-unanswered">500</strong></span>
+      <span class="text-indigo-700 font-bold">Điểm: <strong id="m-stat-score">0,00</strong>/10</span>
+    </div>
+  </header>
+
+  <!-- Bố cục chính toàn màn hình -->
+  <div class="flex-1 max-w-[1680px] w-full mx-auto flex flex-col lg:flex-row relative">
+
+    <!-- Lớp phủ nền Drawer Mobile -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- Cột bên trái: Bộ lọc đa chiều & Bảng 500 câu hỏi theo cụm 50 câu -->
+    <aside
+      id="sidebar-drawer"
+      class="fixed lg:static inset-y-0 left-0 z-50 w-80 sm:w-96 lg:w-[380px] xl:w-[410px] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 lg:h-[calc(100vh-4rem)] lg:sticky lg:top-16"
+    >
+      <!-- Header Drawer Mobile -->
+      <div class="lg:hidden px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="font-bold text-slate-800 text-sm">Bộ lọc & Bảng 500 câu hỏi</span>
+        <button id="close-drawer-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Khu vực Bộ lọc thông minh -->
+      <div class="p-3.5 sm:p-4 border-b border-slate-200 space-y-2.5 bg-white">
+        <!-- Lọc theo Chương -->
+        <div>
+          <label for="chapter-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            1. Chọn Chương (KHTN 9)
+          </label>
+          <select
+            id="chapter-filter"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="all">Tất cả 6 chương (500 câu)</option>
+            <option value="IV">Chương IV: Alkane và Alkene (85 câu: 1–85)</option>
+            <option value="V">Chương V: Nguồn nhiên liệu (80 câu: 86–165)</option>
+            <option value="VI">Chương VI: Ethylic Alcohol & Acetic Acid (90 câu: 166–255)</option>
+            <option value="VII">Chương VII: Lipid và Carbohydrate (85 câu: 256–340)</option>
+            <option value="VIII">Chương VIII: Protein và Polymer (75 câu: 341–415)</option>
+            <option value="IX">Chương IX: Khai thác tài nguyên vỏ Trái Đất (85 câu: 416–500)</option>
+          </select>
+        </div>
+
+        <!-- Lọc theo Dạng bài & Trạng thái -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="type-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              2. Dạng bài
+            </label>
+            <select
+              id="type-filter"
+              class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="all">Tất cả dạng bài</option>
+              <option value="equation">Phương trình hóa học</option>
+              <option value="calculation">Bài tập tính toán</option>
+            </select>
+          </div>
+          <div>
+            <label for="status-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              3. Trạng thái
+            </label>
+            <select
+              id="status-filter"
+              class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="all">Tất cả trạng thái</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="wrong">Câu làm sai</option>
+              <option value="correct">Câu làm đúng</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ bộ lọc hiện tại -->
+        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+            <span id="filter-progress-label">Tiến độ toàn bộ đề</span>
+            <span id="filter-progress-text" class="text-indigo-600">0 / 500 (0%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="filter-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh chọn cụm 50 câu (Phân trang lưới 500 câu siêu mượt) -->
+      <div id="chunk-tabs-wrapper" class="px-3.5 py-2 bg-slate-100/80 border-b border-slate-200">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Nhảy nhanh theo cụm 50 câu:</span>
+          <span id="filtered-count-label" class="text-[11px] font-semibold text-indigo-600">500 câu</span>
+        </div>
+        <div id="chunk-tabs" class="flex flex-wrap gap-1">
+          <!-- Render động các tab 1-50, 51-100... -->
+        </div>
+      </div>
+
+      <!-- Chú thích màu sắc -->
+      <div class="px-4 py-2 bg-white border-b border-slate-200 flex items-center justify-between text-[11px] font-medium text-slate-600">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-white border border-slate-300 inline-block"></span> Chưa làm</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Đúng</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Sai</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded ring-2 ring-indigo-600 bg-indigo-50 inline-block"></span> Đang xem</span>
+      </div>
+
+      <!-- Lưới nút số câu hỏi -->
+      <div class="flex-1 overflow-y-auto p-3.5">
+        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-1.5">
+          <!-- Render tối đa 50 nút mỗi cụm để đảm bảo mượt mà tuyệt đối -->
+        </div>
+        <div id="empty-filter-msg" class="hidden text-center py-10 px-4">
+          <p class="text-sm font-semibold text-slate-600">Không tìm thấy câu hỏi nào!</p>
+          <p class="text-xs text-slate-400 mt-1">Hãy thử thay đổi bộ lọc Chương, Dạng bài hoặc Trạng thái phía trên.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Khu vực làm bài chính ở trung tâm -->
+    <main class="flex-1 flex flex-col min-w-0 p-3 sm:p-6 lg:p-8 xl:px-12 max-w-4xl mx-auto w-full">
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 lg:p-8 flex-1 flex flex-col">
+
+        <!-- Nhãn số câu + Nhãn Chương + Nhãn Dạng bài -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-xs">
+              Câu 1 / 500
+            </span>
+            <span id="q-type-badge" class="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+              Phương trình hóa học
+            </span>
+            <span id="q-chapter-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+              Chương IV: Alkane và Alkene
+            </span>
+          </div>
+
+          <div class="hidden md:flex items-center gap-1.5 text-xs text-slate-400">
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">A–D</kbd>
+            <span>chọn,</span>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">←</kbd>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">→</kbd>
+            <span>chuyển câu</span>
+          </div>
+        </div>
+
+        <!-- Nội dung câu hỏi -->
+        <div class="mb-6">
+          <div id="q-text" class="text-base sm:text-lg md:text-[19px] font-bold text-slate-900 leading-relaxed">
+            Đang khởi tạo bộ 500 câu hỏi...
+          </div>
+        </div>
+
+        <!-- 4 nút đáp án A, B, C, D -->
+        <div id="options-container" class="space-y-3 mb-6">
+          <!-- Render động -->
+        </div>
+
+        <!-- Khung giải thích chi tiết từng bước -->
+        <div id="explanation-box" class="hidden rounded-2xl border p-4 sm:p-5 mb-6 animate-explanation">
+          <div class="flex items-start gap-3">
+            <div id="result-icon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 font-bold text-white">
+              ✓
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 id="result-title" class="font-bold text-sm sm:text-base">
+                  Chính xác!
+                </h3>
+                <span id="correct-letter-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white/90 border">
+                  Đáp án đúng: A
+                </span>
+              </div>
+              <div class="text-[11px] font-bold uppercase tracking-wider opacity-75 mb-1.5">
+                Cách giải & Phương trình hóa học chi tiết:
+              </div>
+              <div id="explanation-text" class="text-sm sm:text-[15px] leading-relaxed text-slate-800 space-y-1.5 bg-white/75 rounded-xl p-3.5 border border-black/5">
+                Lời giải chi tiết sẽ hiển thị tại đây.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh nút điều hướng đáy thẻ câu hỏi -->
+        <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-2 sm:gap-3">
+          <button
+            id="prev-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Câu trước</span>
+          </button>
+
+          <button
+            id="next-unanswered-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition"
+            title="Nhảy tới câu chưa làm tiếp theo"
+          >
+            <span>Câu chưa làm tiếp theo</span>
+          </button>
+
+          <button
+            id="next-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-xs transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span>Câu tiếp theo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Hộp thoại xác nhận làm lại bộ đề -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-explanation">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 mb-1">Làm lại toàn bộ 500 câu hỏi?</h3>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Toàn bộ lịch sử chọn đáp án và điểm số của bạn sẽ được xóa về 0. Bạn có chắc chắn muốn bắt đầu lại từ đầu không?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          id="cancel-reset-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
+        >
+          Hủy bỏ
+        </button>
+        <button
+          id="confirm-reset-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-xs transition"
+        >
+          Đồng ý làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg">
+    Thông báo
+  </div>
+
+  <script>
+    // =========================================================================
+    // BỘ SINH ĐỀ 500 CÂU HỎI TÍNH TOÁN & PHƯƠNG TRÌNH HÓA HỌC KHTN 9 (GDPT 2018)
+    // Phân bổ chính xác:
+    //   - Chương IV  (Alkane & Alkene):                85 câu (Câu 1 – 85)
+    //   - Chương V   (Nguồn nhiên liệu):               80 câu (Câu 86 – 165)
+    //   - Chương VI  (Ethylic Alcohol & Acetic Acid):  90 câu (Câu 166 – 255)
+    //   - Chương VII (Lipid & Carbohydrate):           85 câu (Câu 256 – 340)
+    //   - Chương VIII(Protein & Polymer):              75 câu (Câu 341 – 415)
+    //   - Chương IX  (Khai thác tài nguyên vỏ Trái Đất): 85 câu (Câu 416 – 500)
+    // Tổng cộng = 85 + 80 + 90 + 85 + 75 + 85 = 500 câu hỏi độc nhất.
+    // =========================================================================
+
+    const CHAPTER_NAMES = {
+      IV: "Chương IV: Alkane và Alkene",
+      V: "Chương V: Nguồn nhiên liệu",
+      VI: "Chương VI: Ethylic Alcohol và Acetic Acid",
+      VII: "Chương VII: Lipid và Carbohydrate",
+      VIII: "Chương VIII: Protein và Polymer",
+      IX: "Chương IX: Khai thác tài nguyên từ vỏ Trái Đất"
+    };
+
+    const VM = 24.79; // Thể tích mol khí ở điều kiện chuẩn (25 °C, 1 bar)
+
+    // Hàm định dạng số kiểu Việt Nam đẹp, loại bỏ số 0 thừa sau dấu phẩy
+    function fmt(num, decimals = 2) {
+      const factor = Math.pow(10, decimals);
+      const rounded = Math.round((num + Number.EPSILON) * factor) / factor;
+      return rounded.toString().replace(".", ",");
+    }
+
+    // Bộ tạo số giả ngẫu nhiên có hạt giống cố định (Deterministic Seeded PRNG)
+    // Đảm bảo thứ tự đáp án A, B, C, D đa dạng nhưng cố định qua các lần tải trang
+    function createSeededRng(seed) {
+      let s = seed >>> 0;
+      return function () {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    const rng = createSeededRng(20260909);
+
+    // Tạo 4 lựa chọn A, B, C, D không bao giờ trùng nhau và xáo trộn vị trí đáp án đúng
+    function buildOptions(correctText, distractorTexts) {
+      const uniqueDistractors = [];
+      for (const d of distractorTexts) {
+        if (d !== correctText && !uniqueDistractors.includes(d)) {
+          uniqueDistractors.push(d);
+        }
+        if (uniqueDistractors.length === 3) break;
+      }
+      // Dự phòng nếu thiếu phương án nhiễu
+      let padIdx = 1;
+      while (uniqueDistractors.length < 3) {
+        const fallback = `${correctText} (phương án ${padIdx++})`;
+        if (!uniqueDistractors.includes(fallback)) uniqueDistractors.push(fallback);
+      }
+
+      const pool = [
+        { text: correctText, isCorrect: true },
+        { text: uniqueDistractors[0], isCorrect: false },
+        { text: uniqueDistractors[1], isCorrect: false },
+        { text: uniqueDistractors[2], isCorrect: false }
+      ];
+
+      // Fisher-Yates shuffle bằng seeded RNG
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+
+      return {
+        options: pool.map((p) => p.text),
+        correct: pool.findIndex((p) => p.isCorrect)
+      };
+    }
+
+    // Trợ giúp tạo đáp án số học với đơn vị, đảm bảo 4 giá trị khác biệt hoàn toàn
+    function buildNumericOptions(correctVal, unit, decimals = 2, customDistractors = []) {
+      const correctStr = `${fmt(correctVal, decimals)}${unit ? " " + unit : ""}`;
+      const candidates = [];
+
+      for (const val of customDistractors) {
+        if (val > 0 && Math.abs(val - correctVal) > 1e-6) {
+          candidates.push(`${fmt(val, decimals)}${unit ? " " + unit : ""}`);
+        }
+      }
+
+      const multipliers = [0.5, 2, 1.5, 0.25, 3, 0.8, 1.25, 0.4, 2.5];
+      for (const m of multipliers) {
+        const v = correctVal * m;
+        if (v > 0 && Math.abs(v - correctVal) > 1e-6) {
+          candidates.push(`${fmt(v, decimals)}${unit ? " " + unit : ""}`);
+        }
+      }
+
+      return buildOptions(correctStr, candidates);
+    }
+
+    // =========================================================================
+    // PHẦN A: KHO CÂU HỎI PHƯƠNG TRÌNH HÓA HỌC CHUYÊN SÂU (TỪNG CHƯƠNG)
+    // =========================================================================
+    const EQUATION_BANK = {
+      IV: [
+        {
+          q: "Cho phương trình phản ứng đốt cháy hoàn toàn ethane: aC₂H₆ + bO₂ → (t°) cCO₂ + dH₂O. Tổng hệ số cân bằng nguyên tối giản (a + b + c + d) bằng bao nhiêu?",
+          ans: "19",
+          dist: ["13", "15", "21"],
+          exp: "Phương trình cân bằng nguyên tối giản:\n• 2C₂H₆ + 7O₂ → (t°) 4CO₂ + 6H₂O\n• Các hệ số: a = 2, b = 7, c = 4, d = 6.\n• Tổng hệ số (a + b + c + d) = 2 + 7 + 4 + 6 = 19."
+        },
+        {
+          q: "Khi chiếu sáng hỗn hợp khí methane và chlorine theo tỉ lệ mol 1 : 2, phản ứng thế xảy ra tạo ra sản phẩm hữu cơ chính và khí hydrogen chloride theo phương trình nào sau đây?",
+          ans: "CH₄ + 2Cl₂ → (ánh sáng) CH₂Cl₂ + 2HCl",
+          dist: [
+            "CH₄ + 2Cl₂ → (ánh sáng) CH₃Cl + 2HCl",
+            "CH₄ + 2Cl₂ → (ánh sáng) CCl₄ + 2H₂",
+            "CH₄ + Cl₂ → (ánh sáng) CH₂Cl₂ + H₂"
+          ],
+          exp: "Với tỉ lệ mol CH₄ : Cl₂ = 1 : 2, hai nguyên tử H trong CH₄ bị thế bởi hai nguyên tử Cl:\n• CH₄ + 2Cl₂ → (ánh sáng) CH₂Cl₂ (dichloromethane) + 2HCl."
+        },
+        {
+          q: "Hệ số cân bằng của khí O₂ trong phương trình phản ứng đốt cháy hoàn toàn propene (C₃H₆) với hệ số nguyên tối giản là:",
+          ans: "9",
+          dist: ["4,5", "6", "12"],
+          exp: "Phương trình đốt cháy propene:\n• 2C₃H₆ + 9O₂ → (t°) 6CO₂ + 6H₂O\n• Hệ số nguyên tối giản của O₂ là 9."
+        },
+        {
+          q: "Cho sơ đồ chuyển hóa: CaC₂ → (1) C₂H₂ → (2) C₂H₄ → (3) C₂H₅OH → (4) CH₃COOH. Phản ứng (2) và (3) thuộc loại phản ứng nào?",
+          ans: "Đều là phản ứng cộng (cộng H₂ và cộng H₂O).",
+          dist: [
+            "Đều là phản ứng thế.",
+            "Phản ứng trùng hợp và phản ứng cháy.",
+            "Phản ứng thủy phân và phản ứng ester hóa."
+          ],
+          exp: "• (2) CH≡CH + H₂ → (Pd/PbCO₃, t°) CH₂=CH₂ (phản ứng cộng H₂).\n• (3) CH₂=CH₂ + H₂O → (H⁺, t°) C₂H₅OH (phản ứng cộng H₂O)."
+        },
+        {
+          q: "Phương trình hóa học nào mô tả đúng phản ứng trùng hợp propene (CH₂=CH–CH₃) tạo thành nhựa polypropylene (PP)?",
+          ans: "nCH₂=CH–CH₃ → (t°, p, xt) (–CH₂–CH(CH₃)–)ₙ",
+          dist: [
+            "nCH₂=CH–CH₃ → (t°, p, xt) (–CH₂–CH₂–CH₂–)ₙ",
+            "nCH₃–CH₂–CH₃ → (t°, p, xt) (–CH₂–CH(CH₃)–)ₙ + nH₂",
+            "nCH₂=CH₂ → (t°, p, xt) (–CH₂–CH₂–)ₙ"
+          ],
+          exp: "Khi trùng hợp propene, liên kết đôi ở hai nguyên tử C đầu mạch mở ra tạo mắt xích –CH₂–CH(CH₃)– (nhóm –CH₃ ở mạch nhánh):\n• nCH₂=CH–CH₃ → (t°, p, xt) (–CH₂–CH(CH₃)–)ₙ."
+        },
+        {
+          q: "Cho phương trình đốt cháy tổng quát một alkane mạch hở: CₙH₂ₙ₊₂ + xO₂ → (t°) yCO₂ + zH₂O. Biểu thức đúng của hệ số x theo n là:",
+          ans: "x = (3n + 1) / 2",
+          dist: ["x = (3n - 1) / 2", "x = 3n / 2", "x = 2n + 1"],
+          exp: "Bảo toàn nguyên tố C và H: y = n, z = n + 1.\n• Bảo toàn nguyên tố O: 2x = 2y + z = 2n + (n + 1) = 3n + 1 ⇒ x = (3n + 1)/2."
+        },
+        {
+          q: "Cho phương trình đốt cháy tổng quát một alkene mạch hở (n ≥ 2): CₙH₂ₙ + xO₂ → (t°) yCO₂ + zH₂O. Biểu thức đúng của x, y, z theo n là:",
+          ans: "x = 3n / 2; y = n; z = n",
+          dist: [
+            "x = (3n + 1) / 2; y = n; z = n + 1",
+            "x = (3n - 1) / 2; y = n; z = n - 1",
+            "x = 2n; y = n; z = n"
+          ],
+          exp: "Cân bằng đốt cháy alkene CₙH₂ₙ:\n• CₙH₂ₙ + (3n/2)O₂ → (t°) nCO₂ + nH₂O.\n• Vậy x = 3n/2, y = n, z = n."
+        },
+        {
+          q: "Điều kiện phản ứng thích hợp để thực hiện phản ứng cộng H₂ vào ethylene (C₂H₄ + H₂ → C₂H₆) là:",
+          ans: "Xúc tác Ni (hoặc Pt, Pd), đun nóng.",
+          dist: [
+            "Ánh sáng khuếch tán ở nhiệt độ phòng.",
+            "Dung dịch H₂SO₄ đặc ở 170 °C.",
+            "Dung dịch NaOH đặc, đun nóng."
+          ],
+          exp: "Phản ứng hydrogen hóa alkene cần xúc tác kim loại chuyển tiếp như Ni, Pt hoặc Pd và đun nóng: CH₂=CH₂ + H₂ → (Ni, t°) CH₃–CH₃."
+        },
+        {
+          q: "Dẫn từ từ hỗn hợp khí gồm CH₄ và C₂H₄ qua bình đựng dung dịch nước bromine dư. Phương trình hóa học xảy ra trong bình là:",
+          ans: "CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br",
+          dist: [
+            "CH₄ + Br₂ → CH₃Br + HBr",
+            "CH₂=CH₂ + 2Br₂ → CHBr₂–CHBr₂",
+            "CH₄ + 2Br₂ → CH₂Br₂ + 2HBr"
+          ],
+          exp: "Trong điều kiện dung dịch ở nhiệt độ thường, CH₄ không phản ứng với Br₂; chỉ có C₂H₄ tham gia phản ứng cộng:\n• CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br (1,2-dibromoethane)."
+        },
+        {
+          q: "Khi đốt cháy hoàn toàn butane (C₄H₁₀) bằng oxygen dư, tỉ lệ số mol CO₂ và số mol H₂O sinh ra là:",
+          ans: "n(CO₂) : n(H₂O) = 4 : 5",
+          dist: [
+            "n(CO₂) : n(H₂O) = 5 : 4",
+            "n(CO₂) : n(H₂O) = 1 : 1",
+            "n(CO₂) : n(H₂O) = 2 : 3"
+          ],
+          exp: "Phương trình: 2C₄H₁₀ + 13O₂ → (t°) 8CO₂ + 10H₂O.\n• Tỉ lệ mol CO₂ : H₂O = 8 : 10 = 4 : 5."
+        },
+        {
+          q: "Cho chuỗi biến hóa: CH₃COONa → (1) CH₄ → (2) CH₃Cl. Tác nhân và điều kiện của phản ứng (1) và (2) lần lượt là:",
+          ans: "(1) NaOH rắn, xúc tác CaO, nung nóng; (2) Cl₂, ánh sáng khuếch tán.",
+          dist: [
+            "(1) H₂O, xúc tác H₂SO₄; (2) HCl đặc.",
+            "(1) O₂ dư, đun nóng; (2) dung dịch NaCl.",
+            "(1) C₂H₅OH, H₂SO₄ đặc; (2) Br₂ lỏng."
+          ],
+          exp: "• (1) Phản ứng vôi tôi xút điều chế methane trong phòng thí nghiệm: CH₃COONa + NaOH → (CaO, t°) CH₄↑ + Na₂CO₃.\n• (2) Phản ứng thế chlorine: CH₄ + Cl₂ → (ánh sáng) CH₃Cl + HCl."
+        },
+        {
+          q: "Phản ứng nào sau đây dùng để điều chế trực tiếp ethylic alcohol từ ethylene trong công nghiệp hóa dầu?",
+          ans: "CH₂=CH₂ + H₂O → (H₃PO₄ hoặc H₂SO₄, t°) C₂H₅OH",
+          dist: [
+            "CH₂=CH₂ + NaOH → C₂H₅OH + Na",
+            "CH₂=CH₂ + O₂ → C₂H₅OH",
+            "CH₃–CH₃ + H₂O → C₂H₅OH + H₂"
+          ],
+          exp: "Hydrat hóa ethylene (cộng nước vào liên kết đôi) có xúc tác acid ở nhiệt độ cao tạo ethylic alcohol:\n• CH₂=CH₂ + H₂O → (xt acid, t°) C₂H₅OH."
+        },
+        {
+          q: "Cho phương trình đốt cháy hoàn toàn pentane: C₅H₁₂ + 8O₂ → (t°) 5CO₂ + 6H₂O. Nếu dùng 1 mol C₅H₁₂ thì cần tối thiểu bao nhiêu mol không khí (biết O₂ chiếm 20% thể tích không khí)?",
+          ans: "40 mol không khí.",
+          dist: ["8 mol không khí.", "16 mol không khí.", "32 mol không khí."],
+          exp: "Theo phương trình: 1 mol C₅H₁₂ cần 8 mol O₂.\n• Vì O₂ chiếm 20% (1/5) thể tích không khí nên số mol không khí cần dùng = 8 × 5 = 40 mol."
+        },
+        {
+          q: "Khi cho propene (CH₂=CH–CH₃) tác dụng với dung dịch Br₂ dư, sản phẩm hữu cơ duy nhất thu được có công thức cấu tạo là:",
+          ans: "CH₂Br–CHBr–CH₃",
+          dist: ["CH₃–CH₂–CH₂Br", "CH₂=CH–CH₂Br", "CHBr₂–CH₂–CH₃"],
+          exp: "Hai nguyên tử Br cộng vào hai nguyên tử C mang liên kết đôi:\n• CH₂=CH–CH₃ + Br₂ → CH₂Br–CHBr–CH₃ (1,2-dibromopropane)."
+        },
+        {
+          q: "Để làm sạch khí methane (CH₄) có lẫn tạp chất khí ethylene (C₂H₄) và khí carbon dioxide (CO₂), người ta dẫn hỗn hợp khí lần lượt qua hai bình đựng dung dịch dư nào sau đây?",
+          ans: "Bình 1 đựng dung dịch Br₂ dư, bình 2 đựng dung dịch Ca(OH)₂ dư.",
+          dist: [
+            "Bình 1 đựng dung dịch NaCl dư, bình 2 đựng nước cất.",
+            "Bình 1 đựng dung dịch HCl dư, bình 2 đựng H₂SO₄ đặc.",
+            "Bình 1 đựng dung dịch KNO₃, bình 2 đựng C₂H₅OH."
+          ],
+          exp: "• Dung dịch Br₂ giữ lại C₂H₄ (C₂H₄ + Br₂ → C₂H₄Br₂).\n• Dung dịch Ca(OH)₂ giữ lại CO₂ (CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O).\n• Khí CH₄ không phản ứng thoát ra tinh khiết."
+        }
+      ],
+      V: [
+        {
+          q: "Khi đốt cháy than đá trong điều kiện thiếu không khí tạo khí độc CO, sau đó CO tiếp tục cháy trong không khí dư tạo ngọn lửa xanh lam. Cặp phương trình hóa học mô tả đúng quá trình này là:",
+          ans: "2C + O₂ → (t°, thiếu O₂) 2CO và 2CO + O₂ → (t°) 2CO₂",
+          dist: [
+            "C + O₂ → (t°) CO₂ và CO₂ + O₂ → (t°) CO₃",
+            "C + 2O₂ → (t°) CO và CO + O₂ → (t°) CO₂",
+            "2C + O₂ → (t°) 2CO₂ và CO₂ + C → (t°) 2CO"
+          ],
+          exp: "• Khi thiếu oxygen: 2C + O₂ → (t°) 2CO (khí rất độc).\n• Khi gặp thêm oxygen ở nhiệt độ cao, CO cháy tiếp tạo CO₂: 2CO + O₂ → (t°) 2CO₂."
+        },
+        {
+          q: "Trong than đá có lẫn một lượng nhỏ hợp chất chứa lưu huỳnh (như FeS₂ hoặc S tự do). Khi đốt than trong không khí, khí gây mưa acid sinh ra theo phương trình:",
+          ans: "S + O₂ → (t°) SO₂ (và 4FeS₂ + 11O₂ → (t°) 2Fe₂O₃ + 8SO₂)",
+          dist: [
+            "S + H₂O → H₂S + O₂",
+            "S + N₂ → SN₂",
+            "2S + O₂ → 2SO₃ (ở nhiệt độ phòng không xúc tác)"
+          ],
+          exp: "Lưu huỳnh cháy trong oxygen tạo khí sulfur dioxide (SO₂):\n• S + O₂ → (t°) SO₂. Khí này oxi hóa tiếp trong khí quyển rồi hòa tan vào nước mưa tạo mưa acid."
+        },
+        {
+          q: "Khí gas hóa lỏng (LPG) dân dụng thường là hỗn hợp propane (C₃H₈) và butane (C₄H₁₀). Tổng hệ số cân bằng nguyên tối giản của hai phương trình đốt cháy hoàn toàn C₃H₈ và C₄H₁₀ lần lượt là:",
+          ans: "13 và 33",
+          dist: ["10 và 20", "12 và 30", "14 và 35"],
+          exp: "• C₃H₈ + 5O₂ → (t°) 3CO₂ + 4H₂O ⇒ Tổng hệ số = 1 + 5 + 3 + 4 = 13.\n• 2C₄H₁₀ + 13O₂ → (t°) 8CO₂ + 10H₂O ⇒ Tổng hệ số = 2 + 13 + 8 + 10 = 33."
+        },
+        {
+          q: "Để khử khí SO₂ trong khí thải của nhà máy nhiệt điện đốt than trước khi thải ra môi trường, người ta thường dẫn khí thải qua tháp phun sữa vôi (Ca(OH)₂). Phương trình hóa học chính xảy ra là:",
+          ans: "SO₂ + Ca(OH)₂ → CaSO₃↓ + H₂O",
+          dist: [
+            "SO₂ + Ca(OH)₂ → CaS + O₂ + H₂O",
+            "2SO₂ + Ca(OH)₂ → CaH₂ + 2SO₃",
+            "SO₂ + Ca(OH)₂ → CaCO₃ + H₂S"
+          ],
+          exp: "SO₂ là oxide acid tác dụng với dung dịch base Ca(OH)₂ tạo kết tủa calcium sulfite:\n• SO₂ + Ca(OH)₂ → CaSO₃↓ + H₂O."
+        },
+        {
+          q: "Trong động cơ đốt trong chạy bằng xăng, ở nhiệt độ rất cao của buồng đốt, khí N₂ và O₂ trong không khí phản ứng với nhau tạo khí độc NO, sau đó NO hóa nâu ngoài không khí theo cặp phương trình:",
+          ans: "N₂ + O₂ → (t° cao) 2NO và 2NO + O₂ → 2NO₂",
+          dist: [
+            "N₂ + 2O₂ → (t° thường) 2NO₂ và NO₂ + O₂ → NO₃",
+            "2N₂ + O₂ → 2N₂O và N₂O + O₂ → N₂O₃",
+            "N₂ + O₂ → NO₂ và 2NO₂ → N₂ + 2O₂"
+          ],
+          exp: "• Trong buồng đốt nhiệt độ cao: N₂ + O₂ ⇌ 2NO (không màu).\n• Khi thoát ra ngoài không khí: 2NO + O₂ → 2NO₂ (khí màu nâu đỏ, độc hại và gây mưa acid)."
+        },
+        {
+          q: "Xăng sinh học E5 chứa 5% thể tích ethanol (C₂H₅OH). Phương trình hóa học đốt cháy hoàn toàn thành phần ethanol này là:",
+          ans: "C₂H₅OH + 3O₂ → (t°) 2CO₂ + 3H₂O",
+          dist: [
+            "C₂H₅OH + 2O₂ → (t°) 2CO₂ + 3H₂O",
+            "2C₂H₅OH + 5O₂ → (t°) 4CO₂ + 6H₂O",
+            "C₂H₅OH + 3O₂ → (t°) 2CO + 3H₂O"
+          ],
+          exp: "Cân bằng phản ứng cháy của C₂H₅OH:\n• Có 2 C ⇒ 2CO₂; có 6 H ⇒ 3H₂O.\n• Tổng số nguyên tử O bên phải = 2×2 + 3×1 = 7; trừ 1 O trong C₂H₅OH còn 6 O ⇒ cần 3O₂."
+        },
+        {
+          q: "Khi đốt cháy 1 mol mỗi nhiên liệu sau trong oxygen dư, nhiên liệu nào giải phóng số mol khí CO₂ ít nhất?",
+          ans: "Methane (CH₄)",
+          dist: ["Propane (C₃H₈)", "Butane (C₄H₁₀)", "Octane (C₈H₁₈)"],
+          exp: "• 1 mol CH₄ cháy tạo 1 mol CO₂.\n• 1 mol C₃H₈ tạo 3 mol CO₂; 1 mol C₄H₁₀ tạo 4 mol CO₂; 1 mol C₈H₁₈ tạo 8 mol CO₂.\n• Vậy methane phát thải ít CO₂ nhất trên mỗi mol nhiên liệu."
+        },
+        {
+          q: "Khí hydrogen (H₂) được xem là nhiên liệu sạch của tương lai vì sản phẩm duy nhất của phản ứng đốt cháy hydrogen trong oxygen là:",
+          ans: "Nước (2H₂ + O₂ → (t°) 2H₂O), không phát thải CO₂ hay khí độc hại.",
+          dist: [
+            "Khí CO và hơi nước.",
+            "Khí CO₂ tinh khiết.",
+            "Khí NH₃ và hơi nước."
+          ],
+          exp: "Phương trình đốt cháy hydrogen: 2H₂ + O₂ → (t°) 2H₂O. Phản ứng tỏa nhiệt lớn và hoàn toàn không tạo khí nhà kính CO₂."
+        },
+        {
+          q: "Trong công nghiệp chế biến dầu mỏ, quá trình cracking alkane mạch dài (như C₁₆H₃₄) nhằm mục đích chuyển hóa dầu nặng thành xăng và alkene nhẹ. Phương trình nào dưới đây minh họa đúng một phản ứng cracking?",
+          ans: "C₁₆H₃₄ → (t°, xt) C₈H₁₈ + C₈H₁₆",
+          dist: [
+            "C₁₆H₃₄ + O₂ → (t°) 16CO₂ + 17H₂O",
+            "C₁₆H₃₄ + H₂ → C₁₆H₃₆",
+            "nC₂H₄ → (–CH₂–CH₂–)ₙ"
+          ],
+          exp: "Cracking là quá trình bẻ gãy mạch carbon của alkane lớn thành alkane nhỏ hơn và alkene:\n• C₁₆H₃₄ → (t°, xt) C₈H₁₈ (octane) + C₈H₁₆ (octene)."
+        },
+        {
+          q: "Tại các hầm ủ biogas, vi sinh vật kị khí phân hủy chất thải hữu cơ tạo khí CH₄. Khi dẫn khí biogas qua bình chứa dung dịch Ca(OH)₂ dư để loại bỏ tạp chất CO₂ và H₂S trước khi đun nấu, phản ứng với CO₂ là:",
+          ans: "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O",
+          dist: [
+            "CH₄ + Ca(OH)₂ → CaCO₃↓ + 3H₂",
+            "2CO₂ + Ca(OH)₂ → CaO + 2HCO₃",
+            "CO₂ + Ca(OH)₂ → CaC₂ + O₂ + H₂O"
+          ],
+          exp: "CO₂ bị hấp thụ bởi dung dịch Ca(OH)₂ dư tạo kết tủa trắng CaCO₃, giúp nâng cao độ tinh khiết và nhiệt trị của khí CH₄."
+        }
+      ],
+      VI: [
+        {
+          q: "Phương trình hóa học nào sau đây biểu diễn đúng phản ứng lên men rượu từ glucose?",
+          ans: "C₆H₁₂O₆ → (enzyme, 30–35 °C) 2C₂H₅OH + 2CO₂↑",
+          dist: [
+            "C₆H₁₂O₆ → (enzyme) 3C₂H₅OH + CO₂↑",
+            "C₆H₁₂O₆ + O₂ → (enzyme) 2C₂H₅OH + 2CO₂↑",
+            "C₆H₁₂O₆ → (enzyme) 2CH₃COOH + 2H₂O"
+          ],
+          exp: "Dưới tác dụng của enzyme (men rượu) ở điều kiện yếm khí 30–35 °C:\n• C₆H₁₂O₆ → (enzyme) 2C₂H₅OH + 2CO₂↑."
+        },
+        {
+          q: "Phương trình hóa học điều chế giấm ăn bằng phương pháp lên men giấm từ dung dịch ethylic alcohol loãng là:",
+          ans: "C₂H₅OH + O₂ → (men giấm) CH₃COOH + H₂O",
+          dist: [
+            "C₂H₅OH + 3O₂ → (men giấm) 2CO₂ + 3H₂O",
+            "2C₂H₅OH + O₂ → (men giấm) 2CH₃CHO + 2H₂O",
+            "C₂H₅OH + H₂O → (men giấm) CH₃COOH + 2H₂"
+          ],
+          exp: "Vi khuẩn acetic (men giấm) oxi hóa ethylic alcohol loãng bằng oxygen không khí tạo acetic acid:\n• C₂H₅OH + O₂ → (men giấm) CH₃COOH + H₂O."
+        },
+        {
+          q: "Cho sơ đồ chuỗi phản ứng: (C₆H₁₀O₅)ₙ → (1) C₆H₁₂O₆ → (2) C₂H₅OH → (3) CH₃COOH → (4) CH₃COOC₂H₅. Phản ứng (4) cần điều kiện gì?",
+          ans: "Tác dụng với C₂H₅OH, xúc tác H₂SO₄ đặc, đun nóng.",
+          dist: [
+            "Tác dụng với NaOH đặc, nhiệt độ thường.",
+            "Tác dụng với H₂O, xúc tác men rượu.",
+            "Tác dụng với O₂ dư, đốt cháy."
+          ],
+          exp: "Phản ứng (4) là phản ứng ester hóa:\n• CH₃COOH + C₂H₅OH ⇌ (H₂SO₄ đặc, t°) CH₃COOC₂H₅ + H₂O."
+        },
+        {
+          q: "Cho kim loại potassium (K) dư vào dung dịch ethylic alcohol 96° (gồm C₂H₅OH và H₂O). Các phản ứng hóa học xảy ra là:",
+          ans: "2K + 2H₂O → 2KOH + H₂↑ và 2K + 2C₂H₅OH → 2C₂H₅OK + H₂↑",
+          dist: [
+            "Chỉ có phản ứng 2K + 2C₂H₅OH → 2C₂H₅OK + H₂↑",
+            "Chỉ có phản ứng 2K + 2H₂O → 2KOH + H₂↑",
+            "K + C₂H₅OH → KOH + C₂H₆↑"
+          ],
+          exp: "Trong cồn 96° có cả H₂O (4%) và C₂H₅OH (96%). Kim loại K phản ứng với cả hai chất này đều giải phóng khí H₂."
+        },
+        {
+          q: "Phương trình hóa học đúng của phản ứng giữa dung dịch acetic acid và bột đồng(II) oxide (CuO) khi đun nhẹ là:",
+          ans: "2CH₃COOH + CuO → (CH₃COO)₂Cu + H₂O",
+          dist: [
+            "CH₃COOH + CuO → CH₃COOCu + H₂O",
+            "2CH₃COOH + CuO → (CH₃COO)₂Cu + H₂↑",
+            "CH₃COOH + CuO → Cu + CO₂ + H₂O"
+          ],
+          exp: "Acetic acid tác dụng với oxide base CuO tạo muối copper(II) acetate màu xanh lam và nước:\n• 2CH₃COOH + CuO → (CH₃COO)₂Cu + H₂O."
+        },
+        {
+          q: "Phương trình hóa học đúng của phản ứng giữa dung dịch acetic acid và kim loại kẽm (Zn) là:",
+          ans: "2CH₃COOH + Zn → (CH₃COO)₂Zn + H₂↑",
+          dist: [
+            "CH₃COOH + Zn → CH₃COOZn + H₂↑",
+            "2CH₃COOH + Zn → (CH₃COO)₂Zn + H₂O",
+            "CH₃COOH + Zn → ZnO + C₂H₅OH"
+          ],
+          exp: "Zn có hóa trị II nên kết hợp với 2 gốc acetate (CH₃COO⁻):\n• 2CH₃COOH + Zn → (CH₃COO)₂Zn + H₂↑."
+        },
+        {
+          q: "Cho dung dịch acetic acid tác dụng với dung dịch sodium hydrogencarbonate (NaHCO₃ - baking soda). Phương trình hóa học xảy ra là:",
+          ans: "CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O",
+          dist: [
+            "2CH₃COOH + NaHCO₃ → (CH₃COO)₂Na + CO₂↑ + H₂O",
+            "CH₃COOH + NaHCO₃ → CH₃COONa + H₂↑ + CO₂↑",
+            "CH₃COOH + NaHCO₃ → Na₂CO₃ + C₂H₅OH"
+          ],
+          exp: "Muối hydrogencarbonate tác dụng với acid theo tỉ lệ mol 1 : 1 giải phóng khí CO₂:\n• CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O."
+        },
+        {
+          q: "Khi đun nóng ethyl acetate (CH₃COOC₂H₅) với dung dịch NaOH (phản ứng xà phòng hóa ester), phương trình hóa học xảy ra là:",
+          ans: "CH₃COOC₂H₅ + NaOH → (t°) CH₃COONa + C₂H₅OH",
+          dist: [
+            "CH₃COOC₂H₅ + NaOH → (t°) CH₃COOH + C₂H₅ONa",
+            "CH₃COOC₂H₅ + NaOH → (t°) HCOONa + C₃H₇OH",
+            "CH₃COOC₂H₅ + 2NaOH → (t°) Na₂CO₃ + C₂H₆ + H₂O"
+          ],
+          exp: "Thủy phân ester trong môi trường kiềm tạo muối của acid carboxylic và alcohol tương ứng:\n• CH₃COOC₂H₅ + NaOH → (t°) CH₃COONa + C₂H₅OH."
+        },
+        {
+          q: "Trong phân tử acetic acid (CH₃COOH) có 4 nguyên tử hydrogen, nhưng khi tác dụng với NaOH chỉ có 1 nguyên tử hydrogen tham gia phản ứng tạo nước vì:",
+          ans: "Chỉ có nguyên tử H trong nhóm –COOH mới linh động, phân li được thành ion H⁺; 3 nguyên tử H ở nhóm –CH₃ liên kết bền với C.",
+          dist: [
+            "Do NaOH chỉ có 1 nguyên tử oxygen.",
+            "Do 3 nguyên tử H ở nhóm –CH₃ đã bay hơi.",
+            "Do acetic acid là hợp chất vô cơ."
+          ],
+          exp: "Nhóm carboxyl (–COOH) quyết định tính acid của CH₃COOH; 3 nguyên tử H thuộc gốc hydrocarbon –CH₃ không tham gia phản ứng trung hòa hay thế kim loại."
+        },
+        {
+          q: "Để phân biệt 3 chất lỏng không màu đựng riêng biệt gồm: C₂H₅OH, CH₃COOH và CH₃COOC₂H₅, có thể dùng lần lượt các thuốc thử nào?",
+          ans: "Dùng nước cất (nhận biết CH₃COOC₂H₅ không tan, nổi lên trên) và quỳ tím (nhận biết CH₃COOH làm quỳ hóa đỏ).",
+          dist: [
+            "Chỉ cần dùng dung dịch NaCl.",
+            "Chỉ cần dùng khí O₂ ở nhiệt độ thường.",
+            "Dùng dung dịch KNO₃ và Na₂SO₄."
+          ],
+          exp: "• Thêm nước: CH₃COOC₂H₅ nhẹ hơn nước và ít tan nên tách lớp nổi lên trên; C₂H₅OH và CH₃COOH tan vô hạn.\n• Nhúng quỳ tím vào hai dung dịch còn lại: CH₃COOH làm quỳ hóa đỏ, C₂H₅OH không đổi màu quỳ."
+        },
+        {
+          q: "Hệ số cân bằng nguyên tối giản của khí O₂ trong phản ứng đốt cháy hoàn toàn acetic acid (CH₃COOH) là:",
+          ans: "2",
+          dist: ["1", "3", "4"],
+          exp: "Phương trình đốt cháy acetic acid (C₂H₄O₂):\n• CH₃COOH + 2O₂ → (t°) 2CO₂ + 2H₂O.\n• Kiểm tra O: bên trái = 2 + 2×2 = 6; bên phải = 2×2 + 2×1 = 6. Vậy hệ số của O₂ là 2."
+        },
+        {
+          q: "Khi đốt cháy hoàn toàn acetic acid (CH₃COOH), tỉ lệ số mol CO₂ và số mol H₂O thu được luôn bằng:",
+          ans: "1 : 1",
+          dist: ["2 : 3", "3 : 2", "1 : 2"],
+          exp: "Từ phương trình CH₃COOH + 2O₂ → (t°) 2CO₂ + 2H₂O, số mol CO₂ luôn bằng số mol H₂O (tỉ lệ 1 : 1)."
+        }
+      ],
+      VII: [
+        {
+          q: "Phương trình hóa học tổng quát biểu diễn phản ứng xà phòng hóa chất béo (RCOO)₃C₃H₅ bằng dung dịch KOH đun nóng là:",
+          ans: "(RCOO)₃C₃H₅ + 3KOH → (t°) 3RCOOK + C₃H₅(OH)₃",
+          dist: [
+            "(RCOO)₃C₃H₅ + KOH → (t°) RCOOK + C₃H₅(OH)₃",
+            "(RCOO)₃C₃H₅ + 3KOH → (t°) 3RCOOH + C₃H₅(OK)₃",
+            "(RCOO)₃C₃H₅ + 3H₂O → (t°) 3RCOOK + C₃H₈"
+          ],
+          exp: "Một phân tử chất béo có 3 nhóm ester nên phản ứng với 3 phân tử KOH tạo ra 3 phân tử muối potassium của acid béo (xà phòng mềm) và 1 phân tử glycerol C₃H₅(OH)₃."
+        },
+        {
+          q: "Khi đun nóng chất béo trong môi trường acid loãng (thủy phân thuận nghịch), sản phẩm thu được là:",
+          ans: "Glycerol và các acid béo tương ứng: (RCOO)₃C₃H₅ + 3H₂O ⇌ (H⁺, t°) 3RCOOH + C₃H₅(OH)₃",
+          dist: [
+            "Glycerol và muối của acid béo.",
+            "Glucose và ethanol.",
+            "Acetic acid và khí CO₂."
+          ],
+          exp: "Khác với phản ứng xà phòng hóa tạo muối, thủy phân chất béo trong môi trường acid là phản ứng thuận nghịch tạo ra acid béo tự do và glycerol."
+        },
+        {
+          q: "Phương trình hóa học thủy phân hoàn toàn cellulose trong dung dịch acid vô cơ đun nóng là:",
+          ans: "(C₆H₁₀O₅)ₙ + nH₂O → (H⁺, t°) nC₆H₁₂O₆ (glucose)",
+          dist: [
+            "(C₆H₁₀O₅)ₙ + nH₂O → (H⁺, t°) nC₁₂H₂₂O₁₁",
+            "(C₆H₁₀O₅)ₙ → (H⁺, t°) nC₂H₅OH + nCO₂",
+            "(C₆H₁₀O₅)ₙ + 6nO₂ → (t°) 6nCO₂ + 5nH₂O"
+          ],
+          exp: "Cellulose gồm n mắt xích C₆H₁₀O₅ nên khi thủy phân hoàn toàn cần n phân tử H₂O để tạo thành n phân tử glucose (C₆H₁₂O₆)."
+        },
+        {
+          q: "Cho sơ đồ chuyển hóa điều chế ethylic alcohol từ tinh bột: Tinh bột → (1) Glucose → (2) Ethylic alcohol. Cặp phương trình đúng là:",
+          ans: "(1) (C₆H₁₀O₅)ₙ + nH₂O → (enzyme) nC₆H₁₂O₆; (2) C₆H₁₂O₆ → (enzyme) 2C₂H₅OH + 2CO₂↑",
+          dist: [
+            "(1) (C₆H₁₀O₅)ₙ → nC₂H₅OH; (2) C₂H₅OH + O₂ → CH₃COOH + H₂O",
+            "(1) C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆; (2) C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O",
+            "(1) (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆; (2) C₆H₁₂O₆ → 3C₂H₅OH"
+          ],
+          exp: "Quá trình nấu rượu từ gạo/ngô trải qua 2 giai đoạn enzyme:\n• Thủy phân tinh bột thành glucose.\n• Lên men glucose thành ethylic alcohol và CO₂."
+        },
+        {
+          q: "Để phân biệt 3 dung dịch không màu đựng riêng biệt gồm: glucose, saccharose và hồ tinh bột, ta có thể dùng lần lượt hai thuốc thử nào?",
+          ans: "Dung dịch iodine (nhận biết hồ tinh bột hóa xanh tím) và dung dịch AgNO₃/NH₃ đun nhẹ (nhận biết glucose tráng bạc).",
+          dist: [
+            "Quỳ tím và dung dịch NaCl.",
+            "Dung dịch HCl và đá vôi CaCO₃.",
+            "Nước vôi trong và khí O₂."
+          ],
+          exp: "• Nhỏ dung dịch I₂: hồ tinh bột chuyển màu xanh tím đặc trưng.\n• Đun nóng hai dung dịch còn lại với AgNO₃/NH₃: glucose tạo lớp bạc sáng bám thành ống nghiệm, saccharose không phản ứng."
+        },
+        {
+          q: "Hệ số cân bằng của khí O₂ trong phản ứng đốt cháy hoàn toàn saccharose (C₁₂H₂₂O₁₁) là:",
+          ans: "12",
+          dist: ["6", "11", "24"],
+          exp: "Phương trình đốt cháy saccharose:\n• C₁₂H₂₂O₁₁ + 12O₂ → (t°) 12CO₂ + 11H₂O.\n• Kiểm tra O: bên trái = 11 + 12×2 = 35; bên phải = 12×2 + 11×1 = 35. Hệ số của O₂ là 12."
+        },
+        {
+          q: "Trong phản ứng thủy phân saccharose: C₁₂H₂₂O₁₁ + H₂O → (H⁺, t°) C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose). Nếu đem toàn bộ hỗn hợp sau phản ứng thực hiện phản ứng tráng bạc với AgNO₃/NH₃ dư thì 1 mol saccharose ban đầu sẽ tạo tối đa bao nhiêu mol Ag?",
+          ans: "4 mol Ag (vì cả glucose và fructose đều tham gia phản ứng tráng bạc theo tỉ lệ 1 : 2).",
+          dist: [
+            "2 mol Ag (chỉ có glucose phản ứng).",
+            "1 mol Ag.",
+            "0 mol Ag."
+          ],
+          exp: "1 mol saccharose thủy phân tạo 1 mol glucose và 1 mol fructose.\n• Trong môi trường kiềm NH₃, fructose chuyển hóa thành glucose nên cả hai đều tráng bạc: 1 mol glucose → 2 mol Ag; 1 mol fructose → 2 mol Ag.\n• Tổng cộng thu được 4 mol Ag."
+        },
+        {
+          q: "Dầu thực vật chứa nhiều gốc acid béo không no (có liên kết đôi C=C). Để chuyển hóa dầu thực vật lỏng thành bơ thực vật (margarine) ở trạng thái rắn/mềm, người ta thực hiện phản ứng nào?",
+          ans: "Phản ứng cộng hydrogen (hydrogen hóa) vào liên kết đôi C=C của gốc acid béo không no (xúc tác Ni, t°).",
+          dist: [
+            "Phản ứng đốt cháy hoàn toàn trong O₂.",
+            "Phản ứng lên men rượu.",
+            "Phản ứng nhiệt phân ở 1000 °C."
+          ],
+          exp: "Khi cộng H₂ (xúc tác Ni, t°), các gốc acid béo không no chuyển thành gốc acid béo no làm tăng nhiệt độ nóng chảy, biến dầu lỏng thành chất béo rắn."
+        },
+        {
+          q: "Khi đốt cháy hoàn toàn bất kì carbohydrate nào (có công thức dạng Cₙ(H₂O)ₘ) trong khí oxygen dư, tỉ lệ giữa số mol O₂ cần dùng và số mol CO₂ sinh ra luôn là:",
+          ans: "n(O₂) = n(CO₂) (tỉ lệ 1 : 1).",
+          dist: [
+            "n(O₂) = 2 · n(CO₂)",
+            "n(O₂) = 0,5 · n(CO₂)",
+            "n(O₂) = 1,5 · n(CO₂)"
+          ],
+          exp: "Phương trình tổng quát: Cₙ(H₂O)ₘ + nO₂ → (t°) nCO₂ + mH₂O.\n• Do lượng H và O trong carbohydrate đã có tỉ lệ đúng bằng H₂O nên lượng O₂ cần đốt chỉ đúng bằng lượng O₂ tạo CO₂: n(O₂) = n(CO₂)."
+        },
+        {
+          q: "Ở điều kiện thường, chất nào sau đây KHÔNG tan trong nước lạnh nhưng trương phồng lên trong nước nóng tạo thành dung dịch keo nhớt?",
+          ans: "Tinh bột.",
+          dist: ["Glucose.", "Saccharose.", "Cellulose."],
+          exp: "Hạt tinh bột không tan trong nước lạnh; khi đun nóng từ 65 °C trở lên, hạt tinh bột ngậm nước trương phồng tạo dung dịch keo gọi là hồ tinh bột."
+        }
+      ],
+      VIII: [
+        {
+          q: "Phương trình phản ứng trùng hợp vinyl chloride (CH₂=CHCl) tạo thành nhựa poly(vinyl chloride) (PVC) là:",
+          ans: "nCH₂=CHCl → (t°, p, xt) (–CH₂–CHCl–)ₙ",
+          dist: [
+            "nCH₂=CHCl → (t°, p, xt) (–CH₂–CH₂–)ₙ + nHCl",
+            "nCH₃–CH₂Cl → (t°, p, xt) (–CH₂–CHCl–)ₙ + nH₂",
+            "nCH≡CCl → (t°, p, xt) (–CH₂–CHCl–)ₙ"
+          ],
+          exp: "Liên kết đôi C=C trong phân tử vinyl chloride mở ra nối tiếp nhau tạo mạch polymer:\n• nCH₂=CHCl → (t°, p, xt) (–CH₂–CHCl–)ₙ."
+        },
+        {
+          q: "Phương trình phản ứng trùng hợp styrene (C₆H₅–CH=CH₂) tạo thành nhựa polystyrene (PS - dùng làm hộp xốp, vỏ bút bi) là:",
+          ans: "nCH₂=CH(C₆H₅) → (t°, p, xt) (–CH₂–CH(C₆H₅)–)ₙ",
+          dist: [
+            "nC₆H₆ + nC₂H₄ → (–C₆H₄–CH₂–CH₂–)ₙ",
+            "nCH₂=CH(C₆H₅) → (t°, p, xt) (–CH₂–CH₂–)ₙ + nC₆H₆",
+            "nCH₃–CH₂(C₆H₅) → (–CH₂–CH(C₆H₅)–)ₙ"
+          ],
+          exp: "Nhóm –C₆H₅ đóng vai trò mạch nhánh, liên kết đôi ở nhóm vinyl (CH₂=CH–) tham gia trùng hợp tạo polystyrene."
+        },
+        {
+          q: "Cho chuỗi phản ứng điều chế nhựa PVC từ khí thiên nhiên: CH₄ → (1) C₂H₂ → (2) CH₂=CHCl → (3) PVC. Tác nhân của phản ứng (2) là:",
+          ans: "Khí HCl (tỉ lệ mol 1 : 1, xúc tác HgCl₂, 150–200 °C).",
+          dist: [
+            "Khí Cl₂ dư ở nhiệt độ phòng.",
+            "Dung dịch NaCl bão hòa.",
+            "Khí H₂ dư, xúc tác Ni."
+          ],
+          exp: "Acetylene cộng hợp với khí hydrogen chloride (tỉ lệ 1 : 1) tạo vinyl chloride:\n• CH≡CH + HCl → (xt, t°) CH₂=CHCl."
+        },
+        {
+          q: "Phản ứng tạo thành tơ nylon-6,6 từ hexamethylenediamine và adipic acid thuộc loại phản ứng nào?",
+          ans: "Phản ứng trùng ngưng (kết hợp nhiều monomer đồng thời giải phóng phân tử nhỏ như H₂O).",
+          dist: [
+            "Phản ứng trùng hợp cộng hợp không giải phóng phân tử nhỏ.",
+            "Phản ứng nhiệt phân đá vôi.",
+            "Phản ứng trung hòa acid – base đơn thuần."
+          ],
+          exp: "Trùng ngưng là quá trình kết hợp nhiều phân tử nhỏ (monomer có ít nhất 2 nhóm chức phản ứng) thành polymer đồng thời giải phóng các phân tử nhỏ như H₂O."
+        },
+        {
+          q: "Một đoạn mạch polymer polyethylene (PE) có phân tử khối bằng 42 000 amu. Hệ số trùng hợp n của đoạn mạch PE này bằng bao nhiêu? (Biết C = 12, H = 1)",
+          ans: "1 500 mắt xích.",
+          dist: ["1 000 mắt xích.", "2 000 mắt xích.", "1 400 mắt xích."],
+          exp: "• Khối lượng một mắt xích –CH₂–CH₂– (C₂H₄) = 12×2 + 1×4 = 28 amu.\n• Hệ số trùng hợp n = 42 000 / 28 = 1 500."
+        },
+        {
+          q: "Một đoạn mạch nhựa poly(vinyl chloride) (PVC) có phân tử khối bằng 62 500 amu. Hệ số trùng hợp n của đoạn mạch PVC này bằng bao nhiêu? (Biết C = 12, H = 1, Cl = 35,5)",
+          ans: "1 000 mắt xích.",
+          dist: ["1 250 mắt xích.", "500 mắt xích.", "2 000 mắt xích."],
+          exp: "• Khối lượng một mắt xích –CH₂–CHCl– (C₂H₃Cl) = 12×2 + 1×3 + 35,5 = 62,5 amu.\n• Hệ số trùng hợp n = 62 500 / 62,5 = 1 000."
+        },
+        {
+          q: "Trong phản ứng thủy phân hoàn toàn một chuỗi polypeptide gồm 100 mắt xích amino acid liên kết với nhau thành một mạch hở, số phân tử nước (H₂O) cần dùng cho phản ứng thủy phân là:",
+          ans: "99 phân tử H₂O.",
+          dist: ["100 phân tử H₂O.", "101 phân tử H₂O.", "50 phân tử H₂O."],
+          exp: "Một chuỗi mạch hở gồm k gốc amino acid có (k – 1) liên kết peptide. Để cắt đứt 99 liên kết peptide cần 99 phân tử H₂O."
+        },
+        {
+          q: "Khi nhỏ vài giọt dung dịch HNO₃ đặc vào ống nghiệm chứa lòng trắng trứng (protein), hiện tượng hóa học đặc trưng xảy ra là:",
+          ans: "Xuất hiện kết tủa màu vàng (phản ứng màu đặc trưng của protein).",
+          dist: [
+            "Dung dịch chuyển sang màu xanh tím.",
+            "Sủi bọt khí H₂ mạnh và tan hết.",
+            "Xuất hiện lớp bạc sáng trên thành ống nghiệm."
+          ],
+          exp: "HNO₃ đặc vừa làm đông tụ protein, vừa phản ứng với các vòng thơm trong phân tử protein tạo hợp chất màu vàng đặc trưng."
+        },
+        {
+          q: "Cho các polymer: (1) Tinh bột; (2) Polyethylene; (3) Cellulose; (4) Poly(vinyl chloride); (5) Protein; (6) Cao su buna. Những polymer nào bị thủy phân trong dung dịch acid đun nóng?",
+          ans: "(1) Tinh bột, (3) Cellulose, (5) Protein.",
+          dist: [
+            "(2) Polyethylene, (4) Poly(vinyl chloride), (6) Cao su buna.",
+            "Tất cả 6 polymer trên.",
+            "Chỉ có (2) và (4)."
+          ],
+          exp: "Tinh bột, cellulose (chứa liên kết glycoside) và protein (chứa liên kết peptide) dễ bị thủy phân; còn PE, PVC, cao su buna có mạch carbon trơ nên không bị thủy phân."
+        }
+      ],
+      IX: [
+        {
+          q: "Trong công nghiệp sản xuất nhôm từ quặng bauxite đã tinh chế (thu được Al₂O₃), phương trình hóa học điện phân nóng chảy Al₂O₃ (có mặt cryolite Na₃AlF₆) là:",
+          ans: "2Al₂O₃ → (đpnc, cryolite) 4Al + 3O₂↑",
+          dist: [
+            "Al₂O₃ + 3CO → (t°) 2Al + 3CO₂↑",
+            "Al₂O₃ + 3H₂ → (t°) 2Al + 3H₂O",
+            "2Al₂O₃ → (đpdd) 4Al + 3O₂↑"
+          ],
+          exp: "Nhôm là kim loại hoạt động mạnh nên chỉ điều chế được bằng phương pháp điện phân nóng chảy Al₂O₃:\n• 2Al₂O₃ → (đpnc, cryolite) 4Al + 3O₂↑."
+        },
+        {
+          q: "Trong lò cao luyện gang từ quặng hematite (thành phần chính Fe₂O₃), khí CO khử Fe₂O₃ ở nhiệt độ cao tạo sắt nóng chảy theo phương trình:",
+          ans: "Fe₂O₃ + 3CO → (t°) 2Fe + 3CO₂↑",
+          dist: [
+            "Fe₂O₃ + CO → (t°) 2FeO + CO₂↑ (sản phẩm cuối cùng)",
+            "2Fe₂O₃ + 3C → (t°) 4Fe + 3CO₂ (ở nhiệt độ phòng)",
+            "Fe₂O₃ + 3CO₂ → (t°) 2Fe + 6O₂"
+          ],
+          exp: "Tác nhân khử chính trong lò cao là khí CO (tạo ra từ than cốc cháy): Fe₂O₃ + 3CO → (t°) 2Fe + 3CO₂↑."
+        },
+        {
+          q: "Trong luyện gang, đá vôi (CaCO₃) được cho vào lò cao làm chất trợ dung để loại bỏ tạp chất cát (SiO₂) trong quặng sắt dưới dạng xỉ lỏng (CaSiO₃). Cặp phương trình hóa học mô tả đúng quá trình tạo xỉ này là:",
+          ans: "CaCO₃ → (t°) CaO + CO₂↑ và CaO + SiO₂ → (t°) CaSiO₃",
+          dist: [
+            "CaCO₃ + SiO₂ → CaSi + CO₃ + O₂",
+            "CaCO₃ + H₂O → Ca(OH)₂ + CO₂",
+            "2CaCO₃ + SiO₂ → Ca₂Si + 2CO₂ + O₂"
+          ],
+          exp: "• Đá vôi bị nhiệt phân thành vôi sống: CaCO₃ → (t°) CaO + CO₂↑.\n• Oxide base CaO kết hợp với oxide acid SiO₂ tạo xỉ calcium silicate: CaO + SiO₂ → (t°) CaSiO₃."
+        },
+        {
+          q: "Cho chuỗi biến hóa của hợp chất calcium: CaCO₃ → (1) CaO → (2) Ca(OH)₂ → (3) CaCO₃ → (4) Ca(HCO₃)₂. Phản ứng (3) và (4) xảy ra khi:",
+          ans: "(3) Sục khí CO₂ vừa đủ vào dung dịch Ca(OH)₂; (4) Tiếp tục sục khí CO₂ dư vào hỗn hợp chứa kết tủa CaCO₃ và nước.",
+          dist: [
+            "(3) Đun nóng Ca(OH)₂; (4) Thêm dung dịch NaOH.",
+            "(3) Cho tác dụng với HCl; (4) Cho tác dụng với H₂SO₄.",
+            "(3) Thêm nước cất; (4) Lọc bỏ kết tủa."
+          ],
+          exp: "• (3) Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O.\n• (4) CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂ (tan, giải thích sự hình thành hang động đá vôi)."
+        },
+        {
+          q: "Hiện tượng thạch nhũ hình thành trong các hang động đá vôi (như Phong Nha – Kẻ Bàng) được giải thích bằng phản ứng hóa học nào?",
+          ans: "Ca(HCO₃)₂ → CaCO₃↓ + CO₂↑ + H₂O (nước chứa calcium hydrogencarbonate nhỏ giọt, phân hủy tạo lại đá vôi kết tinh).",
+          dist: [
+            "CaO + H₂O → Ca(OH)₂",
+            "CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O",
+            "CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl"
+          ],
+          exp: "Dung dịch Ca(HCO₃)₂ không bền, khi gặp nhiệt độ và sự bay hơi nước trong hang động sẽ phân hủy chậm tạo tinh thể CaCO₃ kết tủa thành thạch nhũ."
+        },
+        {
+          q: "Khi điện phân dung dịch NaCl bão hòa KHÔNG có màng ngăn giữa hai điện cực, khí Cl₂ sinh ra ở anode phản ứng ngay với NaOH tạo thành trong dung dịch để sản xuất nước Javel theo phương trình:",
+          ans: "Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+          dist: [
+            "Cl₂ + NaOH → NaClO₃ + HCl",
+            "2Cl₂ + 2NaOH → 2NaCl + O₂ + H₂",
+            "Cl₂ + NaOH → NaCl + H₂O"
+          ],
+          exp: "Khi không có màng ngăn, Cl₂ tác dụng trực tiếp với NaOH ở nhiệt độ thường tạo hỗn hợp muối NaCl và NaClO (sodium hypochlorite) chính là nước Javel."
+        },
+        {
+          q: "Trong công nghiệp sản xuất thủy tinh thông thường từ cát trắng (SiO₂), đá vôi (CaCO₃) và soda (Na₂CO₃) ở nhiệt độ cao, các phản ứng hóa học chính tạo thành thủy tinh là:",
+          ans: "CaCO₃ + SiO₂ → (t°) CaSiO₃ + CO₂↑ và Na₂CO₃ + SiO₂ → (t°) Na₂SiO₃ + CO₂↑",
+          dist: [
+            "CaCO₃ + Na₂CO₃ → (t°) CaNa₂ + 2CO₃",
+            "SiO₂ + 2H₂O → H₄SiO₄",
+            "CaCO₃ + 2SiO₂ → CaSi₂ + CO₂ + 1,5O₂"
+          ],
+          exp: "Ở nhiệt độ nóng chảy (~1400 °C), SiO₂ đẩy CO₂ ra khỏi muối carbonate tạo hỗn hợp silicate nóng chảy (Na₂SiO₃·CaSiO₃·4SiO₂) là thủy tinh."
+        },
+        {
+          q: "Khi nhỏ dung dịch H₂SO₄ loãng vào mẩu đá vôi (CaCO₃), ban đầu khí CO₂ thoát ra mạnh nhưng sau đó phản ứng chậm dần rồi dừng lại dù vẫn còn đá vôi và acid vì:",
+          ans: "Tạo thành muối CaSO₄ ít tan bám bọc kín bề mặt mẩu đá vôi, ngăn cản acid tiếp xúc với CaCO₃ bên trong.",
+          dist: [
+            "Khí CO₂ tạo ra phản ứng ngược lại với CaSO₄.",
+            "H₂SO₄ biến thành nước cất.",
+            "Đá vôi chuyển thành kim cương."
+          ],
+          exp: "CaCO₃ + H₂SO₄ → CaSO₄↓ + CO₂↑ + H₂O. Lớp CaSO₄ ít tan phủ lên bề mặt hạt CaCO₃ làm ngừng phản ứng (khác với HCl tạo CaCl₂ tan tốt)."
+        },
+        {
+          q: "Để phân biệt 3 chất rắn màu trắng dạng bột gồm: CaCO₃, CaO và NaCl đựng trong các lọ mất nhãn, ta chỉ cần dùng thuốc thử duy nhất nào?",
+          ans: "Nước cất và giấy quỳ tím (hoặc khí CO₂).",
+          dist: [
+            "Chỉ cần dùng nam châm.",
+            "Chỉ cần dùng dung dịch KNO₃.",
+            "Chỉ cần dùng dầu hỏa."
+          ],
+          exp: "• Hòa tan vào nước: CaCO₃ không tan lắng xuống; CaO và NaCl tan tạo dung dịch trong suốt.\n• Nhúng quỳ tím vào 2 dung dịch: CaO tạo Ca(OH)₂ làm quỳ hóa xanh, NaCl không đổi màu quỳ."
+        },
+        {
+          q: "Trong tự nhiên, quặng chalcopyrite (CuFeS₂) dùng để luyện đồng. Khi đốt quặng sulfide trong không khí (thiêu quặng), khí SO₂ sinh ra cần được thu hồi để sản xuất hóa chất có giá trị kinh tế cao nào?",
+          ans: "Sản xuất sulfuric acid (H₂SO₄) theo sơ đồ: SO₂ → SO₃ → H₂SO₄.",
+          dist: [
+            "Sản xuất khí methane (CH₄).",
+            "Sản xuất đường saccharose.",
+            "Sản xuất nhựa PE."
+          ],
+          exp: "Thu hồi khí SO₂ từ luyện kim màu để oxi hóa thành SO₃ rồi hấp thụ tạo H₂SO₄ vừa xử lí ô nhiễm vừa mang lại hiệu quả kinh tế lớn."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // PHẦN B: CÁC BỘ SINH BÀI TẬP TÍNH TOÁN HÓA HỌC THAM SỐ HÓA (CHUẨN 100%)
+    // =========================================================================
+
+    function generateAll500Questions() {
+      const all = [];
+      let nextId = 1;
+
+      function pushEq(chapter, item) {
+        const built = buildOptions(item.ans, item.dist);
+        all.push({
+          id: nextId++,
+          chapter,
+          type: "equation",
+          question: item.q,
+          options: built.options,
+          correct: built.correct,
+          explanation: item.exp
+        });
+      }
+
+      function pushCalc(chapter, question, optionsObj, explanation) {
+        all.push({
+          id: nextId++,
+          chapter,
+          type: "calculation",
+          question,
+          options: optionsObj.options,
+          correct: optionsObj.correct,
+          explanation
+        });
+      }
+
+      // =======================================================================
+      // 1. CHƯƠNG IV: ALKANE VÀ ALKENE -> ĐÚNG 85 CÂU (Câu 1 – Câu 85)
+      //    (15 câu phương trình + 70 câu bài tập tính toán)
+      // =======================================================================
+      EQUATION_BANK.IV.forEach((item) => pushEq("IV", item));
+
+      // Dạng IV.1 (14 câu): Đốt cháy alkane (CH₄, C₂H₆, C₃H₈, C₄H₁₀) tính V(CO₂), V(O₂) ở đkc và m(H₂O)
+      const ivBurnAlkaneCases = [
+        { name: "methane", f: "CH₄", nC: 1, nH: 4, mol: 0.1 },
+        { name: "methane", f: "CH₄", nC: 1, nH: 4, mol: 0.25 },
+        { name: "methane", f: "CH₄", nC: 1, nH: 4, mol: 0.4 },
+        { name: "ethane", f: "C₂H₆", nC: 2, nH: 6, mol: 0.1 },
+        { name: "ethane", f: "C₂H₆", nC: 2, nH: 6, mol: 0.15 },
+        { name: "ethane", f: "C₂H₆", nC: 2, nH: 6, mol: 0.3 },
+        { name: "propane", f: "C₃H₈", nC: 3, nH: 8, mol: 0.05 },
+        { name: "propane", f: "C₃H₈", nC: 3, nH: 8, mol: 0.2 },
+        { name: "propane", f: "C₃H₈", nC: 3, nH: 8, mol: 0.25 },
+        { name: "butane", f: "C₄H₁₀", nC: 4, nH: 10, mol: 0.05 },
+        { name: "butane", f: "C₄H₁₀", nC: 4, nH: 10, mol: 0.1 },
+        { name: "butane", f: "C₄H₁₀", nC: 4, nH: 10, mol: 0.2 },
+        { name: "methane", f: "CH₄", nC: 1, nH: 4, mol: 0.5 },
+        { name: "ethane", f: "C₂H₆", nC: 2, nH: 6, mol: 0.2 }
+      ];
+      ivBurnAlkaneCases.forEach((c, idx) => {
+        const nCO2 = c.mol * c.nC;
+        const nH2O = c.mol * (c.nH / 2);
+        const nO2 = nCO2 + nH2O / 2;
+        if (idx % 2 === 0) {
+          const vO2 = nO2 * VM;
+          const opts = buildNumericOptions(vO2, "L", 3, [nCO2 * VM, nH2O * VM, c.mol * VM]);
+          pushCalc(
+            "IV",
+            `Đốt cháy hoàn toàn ${fmt(c.mol)} mol khí ${c.name} (${c.f}) trong khí oxygen dư. Thể tích khí O₂ (ở đkc, Vₘ = 24,79 L/mol) tối thiểu đã phản ứng là:`,
+            opts,
+            `• Phương trình phản ứng: ${c.f} + ${fmt(nO2 / c.mol)}O₂ → (t°) ${c.nC}CO₂ + ${c.nH / 2}H₂O\n` +
+            `• Số mol O₂ cần dùng: n(O₂) = ${fmt(nO2 / c.mol)} × ${fmt(c.mol)} = ${fmt(nO2, 3)} mol.\n` +
+            `• Thể tích khí O₂ (đkc): V(O₂) = ${fmt(nO2, 3)} × 24,79 = ${fmt(vO2, 3)} L.`
+          );
+        } else {
+          const mH2O = nH2O * 18;
+          const mCO2 = nCO2 * 44;
+          const opts = buildNumericOptions(mH2O, "g", 2, [mCO2, nCO2 * 18, c.mol * 18]);
+          pushCalc(
+            "IV",
+            `Đốt cháy hoàn toàn ${fmt(c.mol)} mol khí ${c.name} (${c.f}) trong oxygen dư rồi dẫn toàn bộ sản phẩm cháy qua bình đựng H₂SO₄ đặc dư để hấp thụ hết hơi nước. Khối lượng bình H₂SO₄ đặc tăng thêm (khối lượng H₂O) là:`,
+            opts,
+            `• Phương trình: ${c.f} + ${fmt(nO2 / c.mol)}O₂ → (t°) ${c.nC}CO₂ + ${c.nH / 2}H₂O\n` +
+            `• Số mol H₂O tạo thành: n(H₂O) = ${c.nH / 2} × ${fmt(c.mol)} = ${fmt(nH2O, 3)} mol.\n` +
+            `• Khối lượng nước bị hấp thụ: m(H₂O) = ${fmt(nH2O, 3)} × 18 = ${fmt(mH2O)} g.`
+          );
+        }
+      });
+
+      // Dạng IV.2 (14 câu): Alkene (C₂H₄, C₃H₆, C₄H₈) phản ứng cộng Br₂
+      const ivBr2Cases = [
+        { name: "ethylene", f: "C₂H₄", M: 28, mol: 0.05 },
+        { name: "ethylene", f: "C₂H₄", M: 28, mol: 0.1 },
+        { name: "ethylene", f: "C₂H₄", M: 28, mol: 0.15 },
+        { name: "ethylene", f: "C₂H₄", M: 28, mol: 0.25 },
+        { name: "propene", f: "C₃H₆", M: 42, mol: 0.05 },
+        { name: "propene", f: "C₃H₆", M: 42, mol: 0.1 },
+        { name: "propene", f: "C₃H₆", M: 42, mol: 0.2 },
+        { name: "propene", f: "C₃H₆", M: 42, mol: 0.3 },
+        { name: "but-1-ene", f: "C₄H₈", M: 56, mol: 0.05 },
+        { name: "but-1-ene", f: "C₄H₈", M: 56, mol: 0.1 },
+        { name: "but-1-ene", f: "C₄H₈", M: 56, mol: 0.15 },
+        { name: "ethylene", f: "C₂H₄", M: 28, mol: 0.4 },
+        { name: "propene", f: "C₃H₆", M: 42, mol: 0.25 },
+        { name: "but-1-ene", f: "C₄H₈", M: 56, mol: 0.2 }
+      ];
+      ivBr2Cases.forEach((c, idx) => {
+        const mBr2 = c.mol * 160;
+        const mProd = c.mol * (c.M + 160);
+        if (idx % 2 === 0) {
+          const vGas = c.mol * VM;
+          const opts = buildNumericOptions(mBr2, "g", 2, [c.mol * 80, c.mol * c.M, mProd]);
+          pushCalc(
+            "IV",
+            `Dẫn từ từ ${fmt(vGas, 3)} L khí ${c.name} (${c.f}, ở đkc) qua bình đựng dung dịch Br₂ dư đến khi phản ứng hoàn toàn. Khối lượng Br₂ (M = 160 g/mol) đã tham gia phản ứng là:`,
+            opts,
+            `• Số mol khí ${c.f}: n(${c.f}) = ${fmt(vGas, 3)} / 24,79 = ${fmt(c.mol)} mol.\n` +
+            `• Phương trình phản ứng cộng (tỉ lệ 1 : 1): ${c.f} + Br₂ → ${c.f}Br₂\n` +
+            `• Số mol Br₂ = n(${c.f}) = ${fmt(c.mol)} mol ⇒ m(Br₂) = ${fmt(c.mol)} × 160 = ${fmt(mBr2)} g.`
+          );
+        } else {
+          const opts = buildNumericOptions(mProd, "g", 2, [mBr2, c.mol * c.M, mProd * 0.5]);
+          pushCalc(
+            "IV",
+            `Cho ${fmt(c.mol * c.M)} g ${c.name} (${c.f}, M = ${c.M} g/mol) tác dụng vừa đủ với dung dịch bromine. Khối lượng sản phẩm cộng ${c.f}Br₂ thu được là:`,
+            opts,
+            `• Số mol ${c.f}: n(${c.f}) = ${fmt(c.mol * c.M)} / ${c.M} = ${fmt(c.mol)} mol.\n` +
+            `• Phương trình: ${c.f} + Br₂ → ${c.f}Br₂ (M = ${c.M} + 160 = ${c.M + 160} g/mol).\n` +
+            `• Khối lượng sản phẩm: m(${c.f}Br₂) = ${fmt(c.mol)} × ${c.M + 160} = ${fmt(mProd)} g.`
+          );
+        }
+      });
+
+      // Dạng IV.3 (14 câu): Hỗn hợp CH₄ và C₂H₄ qua bình Br₂ dư -> Tính % thể tích & đốt cháy phần còn lại
+      const ivMixCases = [
+        { vTotal: 4.958, molCH4: 0.12, molC2H4: 0.08 },
+        { vTotal: 4.958, molCH4: 0.15, molC2H4: 0.05 },
+        { vTotal: 7.437, molCH4: 0.20, molC2H4: 0.10 },
+        { vTotal: 7.437, molCH4: 0.18, molC2H4: 0.12 },
+        { vTotal: 9.916, molCH4: 0.25, molC2H4: 0.15 },
+        { vTotal: 9.916, molCH4: 0.30, molC2H4: 0.10 },
+        { vTotal: 12.395, molCH4: 0.35, molC2H4: 0.15 },
+        { vTotal: 12.395, molCH4: 0.30, molC2H4: 0.20 },
+        { vTotal: 2.479, molCH4: 0.06, molC2H4: 0.04 },
+        { vTotal: 2.479, molCH4: 0.07, molC2H4: 0.03 },
+        { vTotal: 14.874, molCH4: 0.40, molC2H4: 0.20 },
+        { vTotal: 14.874, molCH4: 0.45, molC2H4: 0.15 },
+        { vTotal: 19.832, molCH4: 0.50, molC2H4: 0.30 },
+        { vTotal: 19.832, molCH4: 0.60, molC2H4: 0.20 }
+      ];
+      ivMixCases.forEach((c, idx) => {
+        const mInc = c.molC2H4 * 28; // Khối lượng bình Br₂ tăng chính là m(C₂H₄)
+        const totalMol = c.molCH4 + c.molC2H4;
+        const pctC2H4 = (c.molC2H4 / totalMol) * 100;
+        const pctCH4 = 100 - pctC2H4;
+        if (idx % 2 === 0) {
+          const opts = buildNumericOptions(pctC2H4, "%", 1, [pctCH4, 50, pctC2H4 * 0.5]);
+          pushCalc(
+            "IV",
+            `Dẫn ${fmt(c.vTotal, 3)} L hỗn hợp khí X (đkc) gồm CH₄ và C₂H₄ đi qua bình đựng dung dịch Br₂ dư. Sau phản ứng thấy khối lượng bình Br₂ tăng thêm ${fmt(mInc)} g. Thành phần phần trăm theo thể tích của C₂H₄ trong hỗn hợp X là:`,
+            opts,
+            `• Khối lượng bình Br₂ tăng chính là khối lượng C₂H₄ bị hấp thụ: m(C₂H₄) = ${fmt(mInc)} g ⇒ n(C₂H₄) = ${fmt(mInc)} / 28 = ${fmt(c.molC2H4)} mol.\n` +
+            `• Tổng số mol hỗn hợp khí X: n(X) = ${fmt(c.vTotal, 3)} / 24,79 = ${fmt(totalMol)} mol.\n` +
+            `• Phần trăm thể tích C₂H₄ = (${fmt(c.molC2H4)} / ${fmt(totalMol)}) × 100% = ${fmt(pctC2H4, 1)}%.`
+          );
+        } else {
+          const vCO2After = c.molCH4 * VM;
+          const opts = buildNumericOptions(vCO2After, "L", 3, [c.molC2H4 * VM, totalMol * VM, c.vTotal * 2]);
+          pushCalc(
+            "IV",
+            `Dẫn ${fmt(c.vTotal, 3)} L hỗn hợp khí X (đkc) gồm CH₄ và C₂H₄ qua bình đựng dung dịch Br₂ dư thấy có ${fmt(c.molC2H4 * 160)} g Br₂ tham gia phản ứng. Khí thoát ra khỏi bình được đốt cháy hoàn toàn trong O₂ dư thì thu được bao nhiêu lít khí CO₂ (đkc)?`,
+            opts,
+            `• n(X) = ${fmt(c.vTotal, 3)} / 24,79 = ${fmt(totalMol)} mol.\n` +
+            `• C₂H₄ + Br₂ → C₂H₄Br₂ ⇒ n(C₂H₄) = n(Br₂) = ${fmt(c.molC2H4 * 160)} / 160 = ${fmt(c.molC2H4)} mol.\n` +
+            `• Khí thoát ra là CH₄: n(CH₄) = ${fmt(totalMol)} - ${fmt(c.molC2H4)} = ${fmt(c.molCH4)} mol.\n` +
+            `• Đốt cháy CH₄: CH₄ + 2O₂ → (t°) CO₂ + 2H₂O ⇒ n(CO₂) = n(CH₄) = ${fmt(c.molCH4)} mol ⇒ V(CO₂) = ${fmt(c.molCH4)} × 24,79 = ${fmt(vCO2After, 3)} L.`
+          );
+        }
+      });
+
+      // Dạng IV.4 (14 câu): Tìm công thức phân tử alkane / alkene từ dữ kiện đốt cháy (nCO₂, nH₂O)
+      const ivFindFormulaCases = [
+        { type: "alkane", n: 2, f: "C₂H₆", name: "Ethane", mol: 0.1 },
+        { type: "alkane", n: 3, f: "C₃H₈", name: "Propane", mol: 0.1 },
+        { type: "alkane", n: 4, f: "C₄H₁₀", name: "Butane", mol: 0.05 },
+        { type: "alkane", n: 5, f: "C₅H₁₂", name: "Pentane", mol: 0.04 },
+        { type: "alkane", n: 1, f: "CH₄", name: "Methane", mol: 0.2 },
+        { type: "alkane", n: 3, f: "C₃H₈", name: "Propane", mol: 0.2 },
+        { type: "alkane", n: 4, f: "C₄H₁₀", name: "Butane", mol: 0.1 },
+        { type: "alkene", n: 2, f: "C₂H₄", name: "Ethylene", mol: 0.15 },
+        { type: "alkene", n: 3, f: "C₃H₆", name: "Propene", mol: 0.1 },
+        { type: "alkene", n: 4, f: "C₄H₈", name: "Butene", mol: 0.1 },
+        { type: "alkene", n: 5, f: "C₅H₁₀", name: "Pentene", mol: 0.05 },
+        { type: "alkene", n: 2, f: "C₂H₄", name: "Ethylene", mol: 0.25 },
+        { type: "alkene", n: 3, f: "C₃H₆", name: "Propene", mol: 0.2 },
+        { type: "alkene", n: 4, f: "C₄H₈", name: "Butene", mol: 0.15 }
+      ];
+      ivFindFormulaCases.forEach((c) => {
+        const nCO2 = c.mol * c.n;
+        const nH2O = c.type === "alkane" ? c.mol * (c.n + 1) : c.mol * c.n;
+        const mCO2 = nCO2 * 44;
+        const mH2O = nH2O * 18;
+        const allFormulas = ["CH₄", "C₂H₆", "C₃H₈", "C₄H₁₀", "C₅H₁₂", "C₂H₄", "C₃H₆", "C₄H₈", "C₅H₁₀"];
+        const opts = buildOptions(c.f, allFormulas);
+        if (c.type === "alkane") {
+          pushCalc(
+            "IV",
+            `Đốt cháy hoàn toàn một lượng alkane X thu được ${fmt(mCO2)} g CO₂ và ${fmt(mH2O)} g H₂O. Công thức phân tử của alkane X là:`,
+            opts,
+            `• n(CO₂) = ${fmt(mCO2)} / 44 = ${fmt(nCO2)} mol; n(H₂O) = ${fmt(mH2O)} / 18 = ${fmt(nH2O)} mol.\n` +
+            `• Với alkane CₙH₂ₙ₊₂: n(alkane) = n(H₂O) - n(CO₂) = ${fmt(nH2O)} - ${fmt(nCO2)} = ${fmt(c.mol)} mol.\n` +
+            `• Số nguyên tử carbon: n = n(CO₂) / n(alkane) = ${fmt(nCO2)} / ${fmt(c.mol)} = ${c.n} ⇒ Công thức phân tử của X là ${c.f} (${c.name}).`
+          );
+        } else {
+          const mAlkene = c.mol * (14 * c.n);
+          pushCalc(
+            "IV",
+            `Đốt cháy hoàn toàn ${fmt(mAlkene)} g một alkene mạch hở Y thu được ${fmt(mCO2)} g CO₂. Công thức phân tử của alkene Y là:`,
+            opts,
+            `• n(CO₂) = ${fmt(mCO2)} / 44 = ${fmt(nCO2)} mol ⇒ m(C) = ${fmt(nCO2)} × 12 = ${fmt(nCO2 * 12)} g.\n` +
+            `• Khối lượng H trong Y: m(H) = ${fmt(mAlkene)} - ${fmt(nCO2 * 12)} = ${fmt(mAlkene - nCO2 * 12)} g ⇒ n(H) = ${fmt((mAlkene - nCO2 * 12) / 1)} mol.\n` +
+            `• Tỉ lệ n(C) : n(H) = ${fmt(nCO2)} : ${fmt(nCO2 * 2)} = 1 : 2. Kết hợp khối lượng mol M = ${14 * c.n} g/mol ⇒ Y là ${c.f} (${c.name}).`
+          );
+        }
+      });
+
+      // Dạng IV.5 (14 câu): Hiệu suất phản ứng cộng H₂ và trùng hợp ethylene tạo nhựa PE
+      const ivYieldCases = [
+        { kind: "h2", molC2H4: 0.2, H: 80 },
+        { kind: "h2", molC2H4: 0.4, H: 75 },
+        { kind: "h2", molC2H4: 0.5, H: 90 },
+        { kind: "h2", molC2H4: 0.3, H: 60 },
+        { kind: "h2", molC2H4: 0.25, H: 80 },
+        { kind: "h2", molC2H4: 0.6, H: 85 },
+        { kind: "h2", molC2H4: 0.1, H: 70 },
+        { kind: "pe", mC2H4: 56, H: 80 },
+        { kind: "pe", mC2H4: 28, H: 75 },
+        { kind: "pe", mC2H4: 84, H: 90 },
+        { kind: "pe", mC2H4: 140, H: 85 },
+        { kind: "pe", mC2H4: 112, H: 60 },
+        { kind: "pe", mC2H4: 42, H: 80 },
+        { kind: "pe", mC2H4: 70, H: 90 }
+      ];
+      ivYieldCases.forEach((c) => {
+        if (c.kind === "h2") {
+          const vIn = c.molC2H4 * VM;
+          const mC2H6 = c.molC2H4 * (c.H / 100) * 30;
+          const opts = buildNumericOptions(mC2H6, "g", 2, [c.molC2H4 * 30, c.molC2H4 * 28, mC2H6 * 0.5]);
+          pushCalc(
+            "IV",
+            `Dẫn ${fmt(vIn, 3)} L khí ethylene (đkc) cùng khí hydrogen dư qua bột Ni nung nóng để thực hiện phản ứng cộng. Biết hiệu suất phản ứng đạt ${c.H}%, khối lượng ethane (C₂H₆) thu được là:`,
+            opts,
+            `• n(C₂H₄) ban đầu = ${fmt(vIn, 3)} / 24,79 = ${fmt(c.molC2H4)} mol.\n` +
+            `• Phương trình: CH₂=CH₂ + H₂ → (Ni, t°) CH₃–CH₃.\n` +
+            `• Với hiệu suất H = ${c.H}%: n(C₂H₆) thu được = ${fmt(c.molC2H4)} × ${c.H}% = ${fmt(c.molC2H4 * c.H / 100, 3)} mol.\n` +
+            `• Khối lượng ethane: m(C₂H₆) = ${fmt(c.molC2H4 * c.H / 100, 3)} × 30 = ${fmt(mC2H6)} g.`
+          );
+        } else {
+          const mPE = c.mC2H4 * (c.H / 100);
+          const opts = buildNumericOptions(mPE, "kg", 2, [c.mC2H4, c.mC2H4 / (c.H / 100), mPE * 0.5]);
+          pushCalc(
+            "IV",
+            `Trùng hợp ${c.mC2H4} kg khí ethylene ở nhiệt độ, áp suất và xúc tác thích hợp với hiệu suất phản ứng đạt ${c.H}%. Khối lượng nhựa polyethylene (PE) thu được là:`,
+            opts,
+            `• Phương trình trùng hợp: nCH₂=CH₂ → (t°, p, xt) (–CH₂–CH₂–)ₙ.\n` +
+            `• Theo định luật bảo toàn khối lượng, nếu hiệu suất 100% thì m(PE) = m(C₂H₄) = ${c.mC2H4} kg.\n` +
+            `• Với hiệu suất H = ${c.H}%: m(PE) thực tế = ${c.mC2H4} × ${c.H}% = ${fmt(mPE)} kg.`
+          );
+        }
+      });
+
+      // =======================================================================
+      // 2. CHƯƠNG V: NGUỒN NHIÊN LIỆU -> ĐÚNG 80 CÂU (Câu 86 – Câu 165)
+      //    (10 câu phương trình + 70 câu bài tập tính toán)
+      // =======================================================================
+      EQUATION_BANK.V.forEach((item) => pushEq("V", item));
+
+      // Dạng V.1 (14 câu): Đốt cháy than đá chứa tạp chất trơ (độ tinh khiết carbon) -> Tính V(CO₂), V(O₂), V(không khí)
+      const vCoalCases = [
+        { mCoal: 12, pctC: 80 },
+        { mCoal: 15, pctC: 80 },
+        { mCoal: 20, pctC: 75 },
+        { mCoal: 24, pctC: 90 },
+        { mCoal: 30, pctC: 80 },
+        { mCoal: 40, pctC: 90 },
+        { mCoal: 50, pctC: 72 },
+        { mCoal: 10, pctC: 90 },
+        { mCoal: 16, pctC: 75 },
+        { mCoal: 25, pctC: 96 },
+        { mCoal: 60, pctC: 80 },
+        { mCoal: 48, pctC: 75 },
+        { mCoal: 36, pctC: 85 },
+        { mCoal: 18, pctC: 80 }
+      ];
+      vCoalCases.forEach((c, idx) => {
+        const mC = c.mCoal * (c.pctC / 100);
+        const nC = mC / 12;
+        const vO2 = nC * VM;
+        const vAir = vO2 * 5;
+        if (idx % 2 === 0) {
+          const opts = buildNumericOptions(vO2, "L", 3, [vAir, (c.mCoal / 12) * VM, vO2 * 2]);
+          pushCalc(
+            "V",
+            `Đốt cháy hoàn toàn ${c.mCoal} g một mẫu than đá chứa ${c.pctC}% carbon về khối lượng (còn lại là tạp chất trơ không cháy). Thể tích khí O₂ (đkc) tối thiểu cần dùng là:`,
+            opts,
+            `• Khối lượng carbon nguyên chất trong mẫu than: m(C) = ${c.mCoal} × ${c.pctC}% = ${fmt(mC)} g.\n` +
+            `• Số mol carbon: n(C) = ${fmt(mC)} / 12 = ${fmt(nC, 3)} mol.\n` +
+            `• Phương trình: C + O₂ → (t°) CO₂ ⇒ n(O₂) = n(C) = ${fmt(nC, 3)} mol ⇒ V(O₂) = ${fmt(nC, 3)} × 24,79 = ${fmt(vO2, 3)} L.`
+          );
+        } else {
+          const opts = buildNumericOptions(vAir, "L", 2, [vO2, vAir * 0.2, (c.mCoal / 12) * VM * 5]);
+          pushCalc(
+            "V",
+            `Đốt cháy hoàn toàn ${c.mCoal} g than antraxit chứa ${c.pctC}% carbon (tạp chất không cháy). Biết oxygen chiếm 20% thể tích không khí, thể tích không khí (đkc) tối thiểu cần cung cấp là:`,
+            opts,
+            `• m(C) = ${c.mCoal} × ${c.pctC}% = ${fmt(mC)} g ⇒ n(C) = ${fmt(mC)} / 12 = ${fmt(nC, 3)} mol.\n` +
+            `• C + O₂ → (t°) CO₂ ⇒ V(O₂) = ${fmt(nC, 3)} × 24,79 = ${fmt(vO2, 3)} L.\n` +
+            `• Vì O₂ chiếm 20% (1/5) thể tích không khí nên V(không khí) = 5 × ${fmt(vO2, 3)} = ${fmt(vAir, 2)} L.`
+          );
+        }
+      });
+
+      // Dạng V.2 (14 câu): Nhiệt lượng tỏa ra khi đốt cháy nhiên liệu (kJ) và hiệu suất sử dụng nhiệt
+      const vHeatCases = [
+        { fuel: "methane (CH₄)", M: 16, qComb: 890, mass: 32, eff: 80 },
+        { fuel: "methane (CH₄)", M: 16, qComb: 890, mass: 80, eff: 75 },
+        { fuel: "methane (CH₄)", M: 16, qComb: 890, mass: 160, eff: 60 },
+        { fuel: "propane (C₃H₈)", M: 44, qComb: 2220, mass: 44, eff: 80 },
+        { fuel: "propane (C₃H₈)", M: 44, qComb: 2220, mass: 88, eff: 75 },
+        { fuel: "propane (C₃H₈)", M: 44, qComb: 2220, mass: 220, eff: 70 },
+        { fuel: "butane (C₄H₁₀)", M: 58, qComb: 2878, mass: 58, eff: 80 },
+        { fuel: "butane (C₄H₁₀)", M: 58, qComb: 2878, mass: 116, eff: 75 },
+        { fuel: "butane (C₄H₁₀)", M: 58, qComb: 2878, mass: 290, eff: 60 },
+        { fuel: "ethylic alcohol (C₂H₅OH)", M: 46, qComb: 1367, mass: 46, eff: 80 },
+        { fuel: "ethylic alcohol (C₂H₅OH)", M: 46, qComb: 1367, mass: 92, eff: 75 },
+        { fuel: "ethylic alcohol (C₂H₅OH)", M: 46, qComb: 1367, mass: 230, eff: 60 },
+        { fuel: "carbon (than tinh khiết)", M: 12, qComb: 394, mass: 120, eff: 75 },
+        { fuel: "carbon (than tinh khiết)", M: 12, qComb: 394, mass: 240, eff: 80 }
+      ];
+      vHeatCases.forEach((c) => {
+        const mol = c.mass / c.M;
+        const qTotal = mol * c.qComb;
+        const qUseful = qTotal * (c.eff / 100);
+        const opts = buildNumericOptions(qUseful, "kJ", 1, [qTotal, qUseful * 0.5, qTotal * 1.25]);
+        pushCalc(
+          "V",
+          `Biết khi đốt cháy hoàn toàn 1 mol ${c.fuel} tỏa ra nhiệt lượng ${c.qComb} kJ. Nếu đốt cháy hoàn toàn ${c.mass} g ${c.fuel} với hiệu suất sử dụng nhiệt đạt ${c.eff}% thì nhiệt lượng có ích thu được là:`,
+          opts,
+          `• Số mol nhiên liệu: n = ${c.mass} / ${c.M} = ${fmt(mol)} mol.\n` +
+          `• Tổng nhiệt lượng tỏa ra khi đốt cháy: Q(tỏa) = ${fmt(mol)} × ${c.qComb} = ${fmt(qTotal, 1)} kJ.\n` +
+          `• Với hiệu suất sử dụng nhiệt ${c.eff}%, nhiệt lượng có ích: Q(có ích) = ${fmt(qTotal, 1)} × ${c.eff}% = ${fmt(qUseful, 1)} kJ.`
+        );
+      });
+
+      // Dạng V.3 (14 câu): Đốt cháy hỗn hợp khí gas LPG (propane C₃H₈ và butane C₄H₁₀)
+      const vLpgCases = [
+        { nC3: 0.1, nC4: 0.1 },
+        { nC3: 0.2, nC4: 0.1 },
+        { nC3: 0.1, nC4: 0.2 },
+        { nC3: 0.15, nC4: 0.15 },
+        { nC3: 0.2, nC4: 0.2 },
+        { nC3: 0.3, nC4: 0.1 },
+        { nC3: 0.1, nC4: 0.3 },
+        { nC3: 0.25, nC4: 0.15 },
+        { nC3: 0.15, nC4: 0.25 },
+        { nC3: 0.3, nC4: 0.2 },
+        { nC3: 0.2, nC4: 0.3 },
+        { nC3: 0.4, nC4: 0.1 },
+        { nC3: 0.1, nC4: 0.4 },
+        { nC3: 0.25, nC4: 0.25 }
+      ];
+      vLpgCases.forEach((c, idx) => {
+        const nCO2 = 3 * c.nC3 + 4 * c.nC4;
+        const nO2 = 5 * c.nC3 + 6.5 * c.nC4;
+        const mMix = c.nC3 * 44 + c.nC4 * 58;
+        if (idx % 2 === 0) {
+          const vCO2 = nCO2 * VM;
+          const opts = buildNumericOptions(vCO2, "L", 3, [(c.nC3 + c.nC4) * VM, nO2 * VM, vCO2 * 0.5]);
+          pushCalc(
+            "V",
+            `Đốt cháy hoàn toàn ${fmt(mMix)} g hỗn hợp khí gas (LPG) gồm ${fmt(c.nC3)} mol propane (C₃H₈) và ${fmt(c.nC4)} mol butane (C₄H₁₀) trong oxygen dư. Thể tích khí CO₂ (đkc) sinh ra là:`,
+            opts,
+            `• Phương trình:\n  C₃H₈ + 5O₂ → (t°) 3CO₂ + 4H₂O\n  2C₄H₁₀ + 13O₂ → (t°) 8CO₂ + 10H₂O\n` +
+            `• Tổng số mol CO₂ = 3 × ${fmt(c.nC3)} + 4 × ${fmt(c.nC4)} = ${fmt(nCO2)} mol.\n` +
+            `• Thể tích khí CO₂ (đkc): V(CO₂) = ${fmt(nCO2)} × 24,79 = ${fmt(vCO2, 3)} L.`
+          );
+        } else {
+          const vO2 = nO2 * VM;
+          const opts = buildNumericOptions(vO2, "L", 3, [nCO2 * VM, (c.nC3 + c.nC4) * 5 * VM, vO2 * 2]);
+          pushCalc(
+            "V",
+            `Đốt cháy hoàn toàn hỗn hợp khí gas gồm ${fmt(c.nC3)} mol C₃H₈ và ${fmt(c.nC4)} mol C₄H₁₀. Thể tích khí O₂ (đkc) tối thiểu cần dùng cho quá trình cháy trên là:`,
+            opts,
+            `• C₃H₈ + 5O₂ → (t°) 3CO₂ + 4H₂O ⇒ n(O₂)₁ = 5 × ${fmt(c.nC3)} = ${fmt(5 * c.nC3)} mol.\n` +
+            `• C₄H₁₀ + 6,5O₂ → (t°) 4CO₂ + 5H₂O ⇒ n(O₂)₂ = 6,5 × ${fmt(c.nC4)} = ${fmt(6.5 * c.nC4)} mol.\n` +
+            `• Tổng số mol O₂ = ${fmt(nO2)} mol ⇒ V(O₂) = ${fmt(nO2)} × 24,79 = ${fmt(vO2, 3)} L.`
+          );
+        }
+      });
+
+      // Dạng V.4 (14 câu): Nhiên liệu chứa tạp chất lưu huỳnh (S) -> Tính V(SO₂) và khối lượng kết tủa CaSO₃
+      const vSulfurCases = [
+        { mFuel: 1000, pctS: 0.64 },
+        { mFuel: 2000, pctS: 0.8 },
+        { mFuel: 500, pctS: 1.28 },
+        { mFuel: 1000, pctS: 1.6 },
+        { mFuel: 1500, pctS: 0.64 },
+        { mFuel: 2500, pctS: 0.64 },
+        { mFuel: 800, pctS: 1.2 },
+        { mFuel: 1200, pctS: 0.8 },
+        { mFuel: 2000, pctS: 1.6 },
+        { mFuel: 400, pctS: 1.6 },
+        { mFuel: 3000, pctS: 0.64 },
+        { mFuel: 1000, pctS: 0.96 },
+        { mFuel: 500, pctS: 1.92 },
+        { mFuel: 1600, pctS: 1.0 }
+      ];
+      vSulfurCases.forEach((c, idx) => {
+        const mS = c.mFuel * (c.pctS / 100);
+        const nS = mS / 32;
+        if (idx % 2 === 0) {
+          const vSO2 = nS * VM;
+          const opts = buildNumericOptions(vSO2, "L", 3, [mS * VM, vSO2 * 2, vSO2 * 0.5]);
+          pushCalc(
+            "V",
+            `Một loại dầu mazut chứa ${fmt(c.pctS)}% tạp chất lưu huỳnh (S) về khối lượng. Khi đốt cháy hoàn toàn ${c.mFuel} g dầu mazut này, thể tích khí SO₂ (đkc) thoát ra là:`,
+            opts,
+            `• Khối lượng lưu huỳnh trong ${c.mFuel} g dầu: m(S) = ${c.mFuel} × ${fmt(c.pctS)}% = ${fmt(mS)} g.\n` +
+            `• Phương trình: S + O₂ → (t°) SO₂.\n` +
+            `• Số mol SO₂ = n(S) = ${fmt(mS)} / 32 = ${fmt(nS)} mol ⇒ V(SO₂) = ${fmt(nS)} × 24,79 = ${fmt(vSO2, 3)} L.`
+          );
+        } else {
+          const mCaSO3 = nS * 120;
+          const opts = buildNumericOptions(mCaSO3, "g", 2, [nS * 64, nS * 100, mCaSO3 * 0.5]);
+          pushCalc(
+            "V",
+            `Đốt cháy hoàn toàn ${c.mFuel} g than đá chứa ${fmt(c.pctS)}% tạp chất lưu huỳnh rồi dẫn toàn bộ khí SO₂ sinh ra vào dung dịch nước vôi trong dư. Khối lượng kết tủa CaSO₃ (M = 120 g/mol) thu được để xử lí khí thải là:`,
+            opts,
+            `• m(S) = ${c.mFuel} × ${fmt(c.pctS)}% = ${fmt(mS)} g ⇒ n(S) = ${fmt(mS)} / 32 = ${fmt(nS)} mol.\n` +
+            `• S + O₂ → (t°) SO₂; sau đó SO₂ + Ca(OH)₂ → CaSO₃↓ + H₂O.\n` +
+            `• Số mol CaSO₃ = n(S) = ${fmt(nS)} mol ⇒ m(CaSO₃) = ${fmt(nS)} × 120 = ${fmt(mCaSO3)} g.`
+          );
+        }
+      });
+
+      // Dạng V.5 (14 câu): Xăng sinh học E5 (tính thể tích ethanol nguyên chất & lượng CO₂ sinh ra từ ethanol)
+      const vE5Cases = [
+        { vE5: 1000, dEth: 0.8 },
+        { vE5: 2000, dEth: 0.8 },
+        { vE5: 2300, dEth: 0.8 },
+        { vE5: 4600, dEth: 0.8 },
+        { vE5: 500, dEth: 0.8 },
+        { vE5: 1150, dEth: 0.8 },
+        { vE5: 3450, dEth: 0.8 },
+        { vE5: 6900, dEth: 0.8 },
+        { vE5: 9200, dEth: 0.8 },
+        { vE5: 1380, dEth: 0.8 },
+        { vE5: 2760, dEth: 0.8 },
+        { vE5: 4140, dEth: 0.8 },
+        { vE5: 5750, dEth: 0.8 },
+        { vE5: 8050, dEth: 0.8 }
+      ];
+      vE5Cases.forEach((c, idx) => {
+        const vEth = c.vE5 * 0.05;
+        const mEth = vEth * c.dEth;
+        const nEth = mEth / 46;
+        if (idx % 2 === 0) {
+          const opts = buildNumericOptions(mEth, "g", 1, [vEth, mEth * 2, c.vE5 * 0.05]);
+          pushCalc(
+            "V",
+            `Xăng E5 chứa 5% thể tích ethanol sinh học (khối lượng riêng D = 0,8 g/mL). Khối lượng ethanol nguyên chất có trong ${c.vE5} mL xăng E5 là:`,
+            opts,
+            `• Thể tích ethanol trong ${c.vE5} mL xăng E5: V(C₂H₅OH) = ${c.vE5} × 5% = ${fmt(vEth)} mL.\n` +
+            `• Khối lượng ethanol: m(C₂H₅OH) = V × D = ${fmt(vEth)} × 0,8 = ${fmt(mEth, 1)} g.`
+          );
+        } else {
+          const vCO2 = nEth * 2 * VM;
+          const opts = buildNumericOptions(vCO2, "L", 3, [nEth * VM, vCO2 * 2, vCO2 * 0.5]);
+          pushCalc(
+            "V",
+            `Đốt cháy hoàn toàn phần ethanol (D = 0,8 g/mL) có trong ${c.vE5} mL xăng E5. Thể tích khí CO₂ (đkc) sinh ra từ lượng ethanol này là:`,
+            opts,
+            `• V(C₂H₅OH) = ${c.vE5} × 5% = ${fmt(vEth)} mL ⇒ m(C₂H₅OH) = ${fmt(vEth)} × 0,8 = ${fmt(mEth)} g.\n` +
+            `• n(C₂H₅OH) = ${fmt(mEth)} / 46 = ${fmt(nEth)} mol.\n` +
+            `• Phương trình: C₂H₅OH + 3O₂ → (t°) 2CO₂ + 3H₂O ⇒ n(CO₂) = 2 × ${fmt(nEth)} = ${fmt(2 * nEth)} mol ⇒ V(CO₂) = ${fmt(2 * nEth)} × 24,79 = ${fmt(vCO2, 3)} L.`
+          );
+        }
+      });
+
+      // =======================================================================
+      // 3. CHƯƠNG VI: ETHYLIC ALCOHOL VÀ ACETIC ACID -> ĐÚNG 90 CÂU (Câu 166 – Câu 255)
+      //    (12 câu phương trình + 78 câu bài tập tính toán)
+      // =======================================================================
+      EQUATION_BANK.VI.forEach((item) => pushEq("VI", item));
+
+      // Dạng VI.1 (16 câu): Độ cồn, pha loãng cồn và khối lượng riêng D = 0,8 g/mL
+      const viDegCases = [
+        { vSol: 250, deg: 40 },
+        { vSol: 500, deg: 45 },
+        { vSol: 150, deg: 70 },
+        { vSol: 300, deg: 90 },
+        { vSol: 400, deg: 30 },
+        { vSol: 200, deg: 96 },
+        { vSol: 120, deg: 75 },
+        { vSol: 600, deg: 35 },
+        { vSol: 100, deg: 96, targetDeg: 48 },
+        { vSol: 200, deg: 90, targetDeg: 45 },
+        { vSol: 150, deg: 80, targetDeg: 40 },
+        { vSol: 300, deg: 70, targetDeg: 35 },
+        { vSol: 250, deg: 96, targetDeg: 60 },
+        { vSol: 400, deg: 90, targetDeg: 72 },
+        { vSol: 500, deg: 70, targetDeg: 50 },
+        { vSol: 100, deg: 90, targetDeg: 30 }
+      ];
+      viDegCases.forEach((c) => {
+        const vPure = c.vSol * (c.deg / 100);
+        if (!c.targetDeg) {
+          const mPure = vPure * 0.8;
+          const opts = buildNumericOptions(mPure, "g", 1, [vPure, c.vSol * 0.8, mPure * 1.25]);
+          pushCalc(
+            "VI",
+            `Tính khối lượng ethylic alcohol nguyên chất có trong ${c.vSol} mL dung dịch rượu ${c.deg}°. Biết khối lượng riêng của ethylic alcohol nguyên chất là D = 0,8 g/mL.`,
+            opts,
+            `• Thể tích ethylic alcohol nguyên chất: V(C₂H₅OH) = ${c.vSol} × (${c.deg}/100) = ${fmt(vPure)} mL.\n` +
+            `• Khối lượng ethylic alcohol nguyên chất: m = V × D = ${fmt(vPure)} × 0,8 = ${fmt(mPure, 1)} g.`
+          );
+        } else {
+          const vNewTotal = (vPure * 100) / c.targetDeg;
+          const vWaterAdd = vNewTotal - c.vSol;
+          const opts = buildNumericOptions(vWaterAdd, "mL", 1, [vNewTotal, vPure, c.vSol]);
+          pushCalc(
+            "VI",
+            `Cần thêm bao nhiêu mL nước cất vào ${c.vSol} mL dung dịch cồn ${c.deg}° để pha chế được dung dịch cồn ${c.targetDeg}° (coi sự hao hụt thể tích khi pha trộn là không đáng kể)?`,
+            opts,
+            `• Thể tích ethylic alcohol nguyên chất không đổi: V(C₂H₅OH) = ${c.vSol} × ${c.deg}% = ${fmt(vPure)} mL.\n` +
+            `• Thể tích dung dịch cồn ${c.targetDeg}° thu được: V(dd mới) = (${fmt(vPure)} × 100) / ${c.targetDeg} = ${fmt(vNewTotal, 1)} mL.\n` +
+            `• Thể tích nước cất cần thêm: V(H₂O) = ${fmt(vNewTotal, 1)} - ${c.vSol} = ${fmt(vWaterAdd, 1)} mL.`
+          );
+        }
+      });
+
+      // Dạng VI.2 (16 câu): Phản ứng của C₂H₅OH (khan và dung dịch cồn độ cồn X°) với kim loại Na dư
+      const viNaCases = [
+        { kind: "pure", mol: 0.2 },
+        { kind: "pure", mol: 0.3 },
+        { kind: "pure", mol: 0.4 },
+        { kind: "pure", mol: 0.5 },
+        { kind: "pure", mol: 0.15 },
+        { kind: "pure", mol: 0.25 },
+        { kind: "pure", mol: 0.6 },
+        { kind: "pure", mol: 0.8 },
+        { kind: "sol", vSol: 100, deg: 46 }, // V_eth=46mL -> m=36.8g -> 0.8 mol; V_H2O=54mL -> 54g -> 3.0 mol
+        { kind: "sol", vSol: 50, deg: 46 },  // 0.4 mol eth + 1.5 mol H2O
+        { kind: "sol", vSol: 100, deg: 92 }, // V_eth=92mL -> m=73.6g -> 1.6 mol; V_H2O=8mL -> 8g -> 4/9 mol -> đổi sang 225 mL 92°
+        { kind: "sol", vSol: 225, deg: 92 }, // V_eth=207mL -> m=165.6g -> 3.6 mol; V_H2O=18mL -> 1.0 mol -> tổng 4.6 mol -> H2=2.3 mol
+        { kind: "sol", vSol: 25, deg: 46 },  // 0.2 mol eth + 0.75 mol H2O
+        { kind: "sol", vSol: 200, deg: 46 }, // 1.6 mol eth + 6.0 mol H2O
+        { kind: "sol", vSol: 75, deg: 46 },  // 0.6 mol eth + 2.25 mol H2O
+        { kind: "sol", vSol: 150, deg: 46 }  // 1.2 mol eth + 4.5 mol H2O
+      ];
+      viNaCases.forEach((c) => {
+        if (c.kind === "pure") {
+          const mEth = c.mol * 46;
+          const vH2 = (c.mol / 2) * VM;
+          const opts = buildNumericOptions(vH2, "L", 3, [c.mol * VM, vH2 * 0.5, (c.mol / 2) * 22.4]);
+          pushCalc(
+            "VI",
+            `Cho ${fmt(mEth)} g ethylic alcohol nguyên chất tác dụng hoàn toàn với kim loại natri (Na) dư. Thể tích khí H₂ (đkc) thoát ra là:`,
+            opts,
+            `• Số mol C₂H₅OH: n(C₂H₅OH) = ${fmt(mEth)} / 46 = ${fmt(c.mol)} mol.\n` +
+            `• Phương trình: 2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑\n` +
+            `• Số mol H₂ = 0,5 × ${fmt(c.mol)} = ${fmt(c.mol / 2, 3)} mol ⇒ V(H₂) = ${fmt(c.mol / 2, 3)} × 24,79 = ${fmt(vH2, 3)} L.`
+          );
+        } else {
+          const vEth = c.vSol * (c.deg / 100);
+          const vH2O = c.vSol - vEth;
+          const nEth = (vEth * 0.8) / 46;
+          const nH2O = (vH2O * 1.0) / 18;
+          const nH2 = 0.5 * (nEth + nH2O);
+          const vH2 = nH2 * VM;
+          const opts = buildNumericOptions(vH2, "L", 3, [0.5 * nEth * VM, 0.5 * nH2O * VM, nH2 * 2 * VM]);
+          pushCalc(
+            "VI",
+            `Cho ${c.vSol} mL dung dịch ethylic alcohol ${c.deg}° tác dụng với kim loại Na dư. Biết khối lượng riêng của ethylic alcohol nguyên chất là 0,8 g/mL và của nước là 1,0 g/mL. Thể tích khí H₂ (đkc) thu được là:`,
+            opts,
+            `• Trong ${c.vSol} mL cồn ${c.deg}°:\n` +
+            `  - V(C₂H₅OH) = ${fmt(vEth)} mL ⇒ m(C₂H₅OH) = ${fmt(vEth * 0.8)} g ⇒ n(C₂H₅OH) = ${fmt(nEth)} mol.\n` +
+            `  - V(H₂O) = ${c.vSol} - ${fmt(vEth)} = ${fmt(vH2O)} mL ⇒ m(H₂O) = ${fmt(vH2O)} g ⇒ n(H₂O) = ${fmt(nH2O)} mol.\n` +
+            `• Cả hai chất phản ứng với Na theo tỉ lệ mol tạo 0,5 H₂: n(H₂) = 0,5 × (${fmt(nEth)} + ${fmt(nH2O)}) = ${fmt(nH2)} mol.\n` +
+            `• Thể tích khí H₂ (đkc): V(H₂) = ${fmt(nH2)} × 24,79 = ${fmt(vH2, 3)} L.`
+          );
+        }
+      });
+
+      // Dạng VI.3 (16 câu): Phản ứng của CH₃COOH với NaOH (nồng độ mol, nồng độ %) và CaCO₃ / Mg
+      const viAcidCases = [
+        { kind: "naoh", vAcid: 100, cmAcid: 0.5, cmBase: 0.25 },
+        { kind: "naoh", vAcid: 200, cmAcid: 0.4, cmBase: 0.5 },
+        { kind: "naoh", vAcid: 150, cmAcid: 0.6, cmBase: 0.3 },
+        { kind: "naoh", vAcid: 250, cmAcid: 0.2, cmBase: 0.5 },
+        { kind: "naoh", vAcid: 120, cmAcid: 0.5, cmBase: 0.4 },
+        { kind: "naoh", vAcid: 300, cmAcid: 0.3, cmBase: 0.6 },
+        { kind: "caco3", mSol: 150, cPct: 4 },   // m_acid = 6g -> 0.1 mol -> CO2 = 0.05 mol
+        { kind: "caco3", mSol: 300, cPct: 4 },   // 0.2 mol -> CO2 = 0.1 mol
+        { kind: "caco3", mSol: 200, cPct: 3 },   // 0.1 mol -> CO2 = 0.05 mol
+        { kind: "caco3", mSol: 240, cPct: 5 },   // 0.2 mol -> CO2 = 0.1 mol
+        { kind: "caco3", mSol: 120, cPct: 5 },   // 0.1 mol -> CO2 = 0.05 mol
+        { kind: "mg", mAcid: 12 },               // 0.2 mol -> H2 = 0.1 mol
+        { kind: "mg", mAcid: 18 },               // 0.3 mol -> H2 = 0.15 mol
+        { kind: "mg", mAcid: 24 },               // 0.4 mol -> H2 = 0.2 mol
+        { kind: "mg", mAcid: 30 },               // 0.5 mol -> H2 = 0.25 mol
+        { kind: "mg", mAcid: 6 }                 // 0.1 mol -> H2 = 0.05 mol
+      ];
+      viAcidCases.forEach((c) => {
+        if (c.kind === "naoh") {
+          const nAcid = (c.vAcid / 1000) * c.cmAcid;
+          const vBaseMl = (nAcid / c.cmBase) * 1000;
+          const opts = buildNumericOptions(vBaseMl, "mL", 0, [c.vAcid, vBaseMl * 2, vBaseMl * 0.5]);
+          pushCalc(
+            "VI",
+            `Trung hòa hoàn toàn ${c.vAcid} mL dung dịch acetic acid ${fmt(c.cmAcid)} M bằng dung dịch NaOH ${fmt(c.cmBase)} M. Thể tích dung dịch NaOH đã dùng là:`,
+            opts,
+            `• Số mol CH₃COOH: n(CH₃COOH) = ${fmt(c.vAcid / 1000)} × ${fmt(c.cmAcid)} = ${fmt(nAcid)} mol.\n` +
+            `• Phương trình: CH₃COOH + NaOH → CH₃COONa + H₂O (tỉ lệ 1 : 1).\n` +
+            `• n(NaOH) = ${fmt(nAcid)} mol ⇒ V(dd NaOH) = (${fmt(nAcid)} / ${fmt(c.cmBase)}) × 1000 = ${fmt(vBaseMl, 0)} mL.`
+          );
+        } else if (c.kind === "caco3") {
+          const mAcid = c.mSol * (c.cPct / 100);
+          const nAcid = mAcid / 60;
+          const nCO2 = nAcid / 2;
+          const vCO2 = nCO2 * VM;
+          const opts = buildNumericOptions(vCO2, "L", 4, [nAcid * VM, vCO2 * 0.5, vCO2 * 2]);
+          pushCalc(
+            "VI",
+            `Cho ${c.mSol} g dung dịch giấm ăn chứa ${c.cPct}% acetic acid (M = 60 g/mol) tác dụng hoàn toàn với bột đá vôi (CaCO₃) dư. Thể tích khí CO₂ (đkc) thoát ra là:`,
+            opts,
+            `• Khối lượng CH₃COOH nguyên chất: m = ${c.mSol} × ${c.cPct}% = ${fmt(mAcid)} g ⇒ n(CH₃COOH) = ${fmt(mAcid)} / 60 = ${fmt(nAcid)} mol.\n` +
+            `• Phương trình: 2CH₃COOH + CaCO₃ → (CH₃COO)₂Ca + CO₂↑ + H₂O.\n` +
+            `• Số mol CO₂ = 0,5 × ${fmt(nAcid)} = ${fmt(nCO2)} mol ⇒ V(CO₂) = ${fmt(nCO2)} × 24,79 = ${fmt(vCO2, 4)} L.`
+          );
+        } else {
+          const nAcid = c.mAcid / 60;
+          const nH2 = nAcid / 2;
+          const mSalt = nH2 * 142; // (CH₃COO)₂Mg: 59*2 + 24 = 142
+          const opts = buildNumericOptions(mSalt, "g", 2, [nAcid * 142, mSalt * 0.5, c.mAcid]);
+          pushCalc(
+            "VI",
+            `Cho dung dịch chứa ${c.mAcid} g CH₃COOH tác dụng hoàn toàn với kim loại Mg dư. Cô cạn dung dịch sau phản ứng thu được bao nhiêu gam muối khan (CH₃COO)₂Mg (M = 142 g/mol)?`,
+            opts,
+            `• n(CH₃COOH) = ${c.mAcid} / 60 = ${fmt(nAcid)} mol.\n` +
+            `• Phương trình: 2CH₃COOH + Mg → (CH₃COO)₂Mg + H₂↑.\n` +
+            `• Số mol muối (CH₃COO)₂Mg = 0,5 × ${fmt(nAcid)} = ${fmt(nH2)} mol ⇒ m(muối) = ${fmt(nH2)} × 142 = ${fmt(mSalt)} g.`
+          );
+        }
+      });
+
+      // Dạng VI.4 (16 câu): Phản ứng ester hóa CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (tính theo chất hết & hiệu suất)
+      const viEsterCases = [
+        { mAcid: 6, mAlc: 9.2, H: 60 },    // 0.1 mol acid, 0.2 mol alc -> theo acid 0.1 mol
+        { mAcid: 12, mAlc: 13.8, H: 75 },  // 0.2 mol acid, 0.3 mol alc -> theo acid 0.2 mol
+        { mAcid: 18, mAlc: 9.2, H: 80 },   // 0.3 mol acid, 0.2 mol alc -> theo alc 0.2 mol
+        { mAcid: 24, mAlc: 13.8, H: 70 },  // 0.4 mol acid, 0.3 mol alc -> theo alc 0.3 mol
+        { mAcid: 15, mAlc: 11.5, H: 64 },  // 0.25 mol acid, 0.25 mol alc -> 0.25 mol
+        { mAcid: 30, mAlc: 23, H: 80 },    // 0.5 mol acid, 0.5 mol alc -> 0.5 mol
+        { mAcid: 9, mAlc: 9.2, H: 60 },    // 0.15 mol acid, 0.2 mol alc -> theo acid 0.15 mol
+        { mAcid: 12, mAlc: 6.9, H: 75 },   // 0.2 mol acid, 0.15 mol alc -> theo alc 0.15 mol
+        { mAcid: 36, mAlc: 23, H: 65 },    // 0.6 mol acid, 0.5 mol alc -> theo alc 0.5 mol
+        { mAcid: 24, mAlc: 23, H: 75 },    // 0.4 mol acid, 0.5 mol alc -> theo acid 0.4 mol
+        { mAcid: 60, mAlc: 46, H: 68 },    // 1.0 mol, 1.0 mol -> 1.0 mol
+        { mAcid: 45, mAlc: 46, H: 80 },    // 0.75 mol acid, 1.0 mol alc -> 0.75 mol
+        { mAcid: 60, mAlc: 34.5, H: 60 },  // 1.0 mol acid, 0.75 mol alc -> 0.75 mol
+        { mAcid: 18, mAlc: 18.4, H: 70 },  // 0.3 mol acid, 0.4 mol alc -> 0.3 mol
+        { mAcid: 30, mAlc: 18.4, H: 75 },  // 0.5 mol acid, 0.4 mol alc -> 0.4 mol
+        { mAcid: 12, mAlc: 9.2, H: 85 }    // 0.2 mol acid, 0.2 mol alc -> 0.2 mol
+      ];
+      viEsterCases.forEach((c) => {
+        const nAcid = c.mAcid / 60;
+        const nAlc = c.mAlc / 46;
+        const nLim = Math.min(nAcid, nAlc);
+        const mEster = nLim * (c.H / 100) * 88;
+        const mMax = Math.max(nAcid, nAlc) * (c.H / 100) * 88;
+        const opts = buildNumericOptions(mEster, "g", 2, [mMax, nLim * 88, mEster * 0.5]);
+        pushCalc(
+          "VI",
+          `Đun nóng hỗn hợp gồm ${fmt(c.mAcid)} g CH₃COOH (M = 60 g/mol) với ${fmt(c.mAlc)} g C₂H₅OH (M = 46 g/mol) có H₂SO₄ đặc làm xúc tác. Biết hiệu suất phản ứng ester hóa đạt ${c.H}%, khối lượng ethyl acetate (CH₃COOC₂H₅, M = 88 g/mol) thu được là:`,
+          opts,
+          `• n(CH₃COOH) = ${fmt(c.mAcid)} / 60 = ${fmt(nAcid)} mol; n(C₂H₅OH) = ${fmt(c.mAlc)} / 46 = ${fmt(nAlc)} mol.\n` +
+          `• Phương trình (tỉ lệ 1 : 1): CH₃COOH + C₂H₅OH ⇌ (H₂SO₄ đặc, t°) CH₃COOC₂H₅ + H₂O.\n` +
+          `• Hiệu suất tính theo chất có số mol nhỏ hơn: n(hạn chế) = ${fmt(nLim)} mol.\n` +
+          `• Khối lượng ester thu được: m(CH₃COOC₂H₅) = ${fmt(nLim)} × ${c.H}% × 88 = ${fmt(mEster)} g.`
+        );
+      });
+
+      // Dạng VI.5 (14 câu): Lên men giấm từ ethylic alcohol và bài toán hỗn hợp C₂H₅OH + CH₃COOH
+      const viMixCases = [
+        { nAlc: 0.1, nAcid: 0.1 },
+        { nAlc: 0.2, nAcid: 0.1 },
+        { nAlc: 0.1, nAcid: 0.2 },
+        { nAlc: 0.15, nAcid: 0.15 },
+        { nAlc: 0.2, nAcid: 0.2 },
+        { nAlc: 0.3, nAcid: 0.1 },
+        { nAlc: 0.1, nAcid: 0.3 },
+        { nAlc: 0.25, nAcid: 0.15 },
+        { nAlc: 0.15, nAcid: 0.25 },
+        { nAlc: 0.3, nAcid: 0.2 },
+        { nAlc: 0.2, nAcid: 0.3 },
+        { nAlc: 0.4, nAcid: 0.2 },
+        { nAlc: 0.2, nAcid: 0.4 },
+        { nAlc: 0.25, nAcid: 0.25 }
+      ];
+      viMixCases.forEach((c, idx) => {
+        const mMix = c.nAlc * 46 + c.nAcid * 60;
+        if (idx % 2 === 0) {
+          const nH2 = 0.5 * (c.nAlc + c.nAcid);
+          const vH2 = nH2 * VM;
+          const opts = buildNumericOptions(vH2, "L", 3, [0.5 * c.nAcid * VM, (c.nAlc + c.nAcid) * VM, vH2 * 0.5]);
+          pushCalc(
+            "VI",
+            `Cho ${fmt(mMix)} g hỗn hợp X gồm ${fmt(c.nAlc)} mol C₂H₅OH và ${fmt(c.nAcid)} mol CH₃COOH tác dụng hoàn toàn với kim loại Na dư. Thể tích khí H₂ (đkc) thoát ra là:`,
+            opts,
+            `• Cả C₂H₅OH và CH₃COOH đều tác dụng với Na giải phóng 0,5 mol H₂ trên mỗi mol chất:\n` +
+            `  2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑\n` +
+            `  2CH₃COOH + 2Na → 2CH₃COONa + H₂↑\n` +
+            `• Tổng số mol H₂ = 0,5 × (${fmt(c.nAlc)} + ${fmt(c.nAcid)}) = ${fmt(nH2)} mol ⇒ V(H₂) = ${fmt(nH2)} × 24,79 = ${fmt(vH2, 3)} L.`
+          );
+        } else {
+          const mPctAcid = ((c.nAcid * 60) / mMix) * 100;
+          const opts = buildNumericOptions(mPctAcid, "%", 1, [100 - mPctAcid, 50, mPctAcid * 0.5]);
+          pushCalc(
+            "VI",
+            `Cho ${fmt(mMix)} g hỗn hợp lỏng Y gồm C₂H₅OH và CH₃COOH tác dụng vừa đủ với ${fmt(c.nAcid * 1000)} mL dung dịch NaOH 1 M. Thành phần phần trăm theo khối lượng của CH₃COOH trong hỗn hợp Y là:`,
+            opts,
+            `• Chỉ có CH₃COOH phản ứng với NaOH: CH₃COOH + NaOH → CH₃COONa + H₂O.\n` +
+            `• n(CH₃COOH) = n(NaOH) = ${fmt(c.nAcid)} mol ⇒ m(CH₃COOH) = ${fmt(c.nAcid)} × 60 = ${fmt(c.nAcid * 60)} g.\n` +
+            `• Phần trăm khối lượng CH₃COOH = (${fmt(c.nAcid * 60)} / ${fmt(mMix)}) × 100% = ${fmt(mPctAcid, 1)}%.`
+          );
+        }
+      });
+
+      // =======================================================================
+      // 4. CHƯƠNG VII: LIPID VÀ CARBOHYDRATE -> ĐÚNG 85 CÂU (Câu 256 – Câu 340)
+      //    (10 câu phương trình + 75 câu bài tập tính toán)
+      // =======================================================================
+      EQUATION_BANK.VII.forEach((item) => pushEq("VII", item));
+
+      // Dạng VII.1 (15 câu): Xà phòng hóa chất béo (bảo toàn khối lượng & tính khối lượng xà phòng / glycerol)
+      const viiFatCases = [
+        { Mfat: 890, Msalt: 306, mol: 0.1 },  // Tristearin (C₁₇H₃₅COO)₃C₃H₅: 890; C₁₇H₃₅COONa: 306
+        { Mfat: 890, Msalt: 306, mol: 0.2 },
+        { Mfat: 890, Msalt: 306, mol: 0.05 },
+        { Mfat: 890, Msalt: 306, mol: 0.15 },
+        { Mfat: 884, Msalt: 304, mol: 0.1 },  // Triolein (C₁₇H₃₃COO)₃C₃H₅: 884; C₁₇H₃₃COONa: 304
+        { Mfat: 884, Msalt: 304, mol: 0.2 },
+        { Mfat: 884, Msalt: 304, mol: 0.05 },
+        { Mfat: 884, Msalt: 304, mol: 0.25 },
+        { Mfat: 806, Msalt: 278, mol: 0.1 },  // Tripalmitin (C₁₅H₃₁COO)₃C₃H₅: 806; C₁₅H₃₁COONa: 278
+        { Mfat: 806, Msalt: 278, mol: 0.2 },
+        { Mfat: 806, Msalt: 278, mol: 0.05 },
+        { Mfat: 806, Msalt: 278, mol: 0.15 },
+        { Mfat: 890, Msalt: 306, mol: 0.3 },
+        { Mfat: 884, Msalt: 304, mol: 0.3 },
+        { Mfat: 806, Msalt: 278, mol: 0.25 }
+      ];
+      viiFatCases.forEach((c, idx) => {
+        const mFat = c.mol * c.Mfat;
+        const mNaOH = 3 * c.mol * 40;
+        const mGly = c.mol * 92;
+        const mSoap = 3 * c.mol * c.Msalt;
+        if (idx % 2 === 0) {
+          const opts = buildNumericOptions(mSoap, "g", 2, [mFat + mNaOH, mSoap / 3, mFat - mGly]);
+          pushCalc(
+            "VII",
+            `Thủy phân hoàn toàn ${fmt(mFat)} g một loại chất béo (M = ${c.Mfat} g/mol) bằng dung dịch chứa ${fmt(mNaOH)} g NaOH vừa đủ, thu được ${fmt(mGly)} g glycerol (C₃H₅(OH)₃) và m gam muối của acid béo (xà phòng). Giá trị của m là:`,
+            opts,
+            `• Phương trình xà phòng hóa: Chất béo + 3NaOH → (t°) Xà phòng + Glycerol.\n` +
+            `• Áp dụng định luật bảo toàn khối lượng:\n` +
+            `  m(chất béo) + m(NaOH) = m(xà phòng) + m(glycerol)\n` +
+            `  ⇒ m(xà phòng) = ${fmt(mFat)} + ${fmt(mNaOH)} - ${fmt(mGly)} = ${fmt(mSoap)} g.`
+          );
+        } else {
+          const opts = buildNumericOptions(mGly, "g", 2, [3 * mGly, mNaOH, mFat * 0.1]);
+          pushCalc(
+            "VII",
+            `Đun nóng ${fmt(mFat)} g chất béo X (M = ${c.Mfat} g/mol) với dung dịch NaOH dư đến khi phản ứng xảy ra hoàn toàn. Khối lượng glycerol (C₃H₅(OH)₃, M = 92 g/mol) thu được là:`,
+            opts,
+            `• Số mol chất béo: n(X) = ${fmt(mFat)} / ${c.Mfat} = ${fmt(c.mol)} mol.\n` +
+            `• Phương trình: (RCOO)₃C₃H₅ + 3NaOH → (t°) 3RCOONa + C₃H₅(OH)₃ (tỉ lệ 1 : 1).\n` +
+            `• Số mol glycerol = n(X) = ${fmt(c.mol)} mol ⇒ m(glycerol) = ${fmt(c.mol)} × 92 = ${fmt(mGly)} g.`
+          );
+        }
+      });
+
+      // Dạng VII.2 (15 câu): Phản ứng tráng bạc của glucose (C₆H₁₂O₆ -> 2Ag)
+      const viiAgCases = [
+        { mol: 0.05, H: 100 },
+        { mol: 0.1, H: 100 },
+        { mol: 0.15, H: 100 },
+        { mol: 0.2, H: 100 },
+        { mol: 0.25, H: 100 },
+        { mol: 0.02, H: 100 },
+        { mol: 0.3, H: 100 },
+        { mol: 0.1, H: 80 },
+        { mol: 0.2, H: 75 },
+        { mol: 0.15, H: 80 },
+        { mol: 0.25, H: 80 },
+        { mol: 0.05, H: 90 },
+        { mol: 0.3, H: 70 },
+        { mol: 0.4, H: 75 },
+        { mol: 0.5, H: 80 }
+      ];
+      viiAgCases.forEach((c) => {
+        const mGlu = c.mol * 180;
+        const mAg = 2 * c.mol * (c.H / 100) * 108;
+        const opts = buildNumericOptions(mAg, "g", 2, [mAg * 0.5, 2 * c.mol * 108, mAg * 2]);
+        const hText = c.H === 100 ? "phản ứng hoàn toàn" : `hiệu suất phản ứng đạt ${c.H}%`;
+        pushCalc(
+          "VII",
+          `Đun nóng dung dịch chứa ${fmt(mGlu)} g glucose (C₆H₁₂O₆, M = 180 g/mol) với lượng dư dung dịch AgNO₃ trong NH₃ (${hText}). Khối lượng kim loại bạc (Ag, M = 108 g/mol) thu được là:`,
+          opts,
+          `• Số mol glucose: n(C₆H₁₂O₆) = ${fmt(mGlu)} / 180 = ${fmt(c.mol)} mol.\n` +
+          `• Sơ đồ tráng bạc: 1 mol C₆H₁₂O₆ → 2 mol Ag.\n` +
+          `• Số mol Ag thu được: n(Ag) = 2 × ${fmt(c.mol)} × ${c.H}% = ${fmt(2 * c.mol * c.H / 100, 3)} mol.\n` +
+          `• Khối lượng bạc: m(Ag) = ${fmt(2 * c.mol * c.H / 100, 3)} × 108 = ${fmt(mAg)} g.`
+        );
+      });
+
+      // Dạng VII.3 (15 câu): Lên men glucose tạo C₂H₅OH và khí CO₂ (có hiệu suất)
+      const viiFermCases = [
+        { mGlu: 90, H: 80 },
+        { mGlu: 180, H: 75 },
+        { mGlu: 360, H: 80 },
+        { mGlu: 45, H: 80 },
+        { mGlu: 270, H: 70 },
+        { mGlu: 540, H: 75 },
+        { mGlu: 90, H: 90 },
+        { mGlu: 180, H: 85 },
+        { mGlu: 72, H: 75 },
+        { mGlu: 144, H: 80 },
+        { mGlu: 216, H: 75 },
+        { mGlu: 36, H: 80 },
+        { mGlu: 450, H: 80 },
+        { mGlu: 630, H: 70 },
+        { mGlu: 900, H: 75 }
+      ];
+      viiFermCases.forEach((c, idx) => {
+        const nGlu = c.mGlu / 180;
+        const nEth = 2 * nGlu * (c.H / 100);
+        if (idx % 2 === 0) {
+          const mEth = nEth * 46;
+          const opts = buildNumericOptions(mEth, "g", 2, [mEth * 0.5, 2 * nGlu * 46, mEth * 2]);
+          pushCalc(
+            "VII",
+            `Lên men ${c.mGlu} g glucose (M = 180 g/mol) thành ethylic alcohol (M = 46 g/mol) với hiệu suất toàn quá trình đạt ${c.H}%. Khối lượng ethylic alcohol thu được là:`,
+            opts,
+            `• Số mol glucose: n(C₆H₁₂O₆) = ${c.mGlu} / 180 = ${fmt(nGlu)} mol.\n` +
+            `• Phương trình: C₆H₁₂O₆ → (enzyme) 2C₂H₅OH + 2CO₂↑.\n` +
+            `• Với hiệu suất ${c.H}%: n(C₂H₅OH) = 2 × ${fmt(nGlu)} × ${c.H}% = ${fmt(nEth)} mol ⇒ m(C₂H₅OH) = ${fmt(nEth)} × 46 = ${fmt(mEth)} g.`
+          );
+        } else {
+          const vCO2 = nEth * VM;
+          const opts = buildNumericOptions(vCO2, "L", 3, [vCO2 * 0.5, 2 * nGlu * VM, vCO2 * 2]);
+          pushCalc(
+            "VII",
+            `Lên men ${c.mGlu} g glucose với hiệu suất đạt ${c.H}%. Thể tích khí CO₂ (đkc) thoát ra là:`,
+            opts,
+            `• n(C₆H₁₂O₆) = ${c.mGlu} / 180 = ${fmt(nGlu)} mol.\n` +
+            `• C₆H₁₂O₆ → (enzyme) 2C₂H₅OH + 2CO₂↑ ⇒ n(CO₂) = 2 × ${fmt(nGlu)} × ${c.H}% = ${fmt(nEth)} mol.\n` +
+            `• Thể tích khí CO₂ (đkc): V(CO₂) = ${fmt(nEth)} × 24,79 = ${fmt(vCO2, 3)} L.`
+          );
+        }
+      });
+
+      // Dạng VII.4 (15 câu): Thủy phân tinh bột (C₆H₁₀O₅)ₙ và saccharose C₁₂H₂₂O₁₁ (có hiệu suất)
+      const viiHydroCases = [
+        { kind: "starch", mIn: 162, H: 80 },
+        { kind: "starch", mIn: 324, H: 75 },
+        { kind: "starch", mIn: 81, H: 80 },
+        { kind: "starch", mIn: 486, H: 70 },
+        { kind: "starch", mIn: 648, H: 85 },
+        { kind: "starch", mIn: 162, H: 90 },
+        { kind: "starch", mIn: 243, H: 80 },
+        { kind: "starch", mIn: 405, H: 75 },
+        { kind: "sacc", mIn: 342, H: 80 },
+        { kind: "sacc", mIn: 171, H: 80 },
+        { kind: "sacc", mIn: 68.4, H: 75 },
+        { kind: "sacc", mIn: 34.2, H: 90 },
+        { kind: "sacc", mIn: 513, H: 80 },
+        { kind: "sacc", mIn: 102.6, H: 75 },
+        { kind: "sacc", mIn: 273.6, H: 85 }
+      ];
+      viiHydroCases.forEach((c) => {
+        if (c.kind === "starch") {
+          const nUnit = c.mIn / 162;
+          const mGlu = nUnit * (c.H / 100) * 180;
+          const opts = buildNumericOptions(mGlu, "g", 1, [nUnit * 180, c.mIn * (c.H / 100), mGlu * 0.5]);
+          pushCalc(
+            "VII",
+            `Thủy phân ${c.mIn} g tinh bột (M mắt xích C₆H₁₀O₅ = 162 g/mol) trong môi trường acid loãng đun nóng với hiệu suất đạt ${c.H}%. Khối lượng glucose (M = 180 g/mol) thu được là:`,
+            opts,
+            `• Sơ đồ chuyển hóa: (C₆H₁₀O₅)ₙ + nH₂O → (H⁺, t°) nC₆H₁₂O₆ (162 g tinh bột tạo 180 g glucose).\n` +
+            `• Số mol mắt xích tinh bột: n(C₆H₁₀O₅) = ${c.mIn} / 162 = ${fmt(nUnit)} mol.\n` +
+            `• Với hiệu suất ${c.H}%: m(glucose) = ${fmt(nUnit)} × ${c.H}% × 180 = ${fmt(mGlu, 1)} g.`
+          );
+        } else {
+          const nSacc = c.mIn / 342;
+          const mGlu = nSacc * (c.H / 100) * 180;
+          const opts = buildNumericOptions(mGlu, "g", 2, [2 * mGlu, nSacc * 180, c.mIn * (c.H / 100)]);
+          pushCalc(
+            "VII",
+            `Thủy phân ${fmt(c.mIn)} g saccharose (C₁₂H₂₂O₁₁, M = 342 g/mol) trong môi trường acid đun nóng với hiệu suất đạt ${c.H}%. Khối lượng glucose (M = 180 g/mol) thu được là:`,
+            opts,
+            `• Phương trình: C₁₂H₂₂O₁₁ + H₂O → (H⁺, t°) C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose).\n` +
+            `• Số mol saccharose: n(C₁₂H₂₂O₁₁) = ${fmt(c.mIn)} / 342 = ${fmt(nSacc)} mol.\n` +
+            `• Với hiệu suất ${c.H}%: n(glucose) = ${fmt(nSacc)} × ${c.H}% = ${fmt(nSacc * c.H / 100, 3)} mol ⇒ m(glucose) = ${fmt(nSacc * c.H / 100, 3)} × 180 = ${fmt(mGlu)} g.`
+          );
+        }
+      });
+
+      // Dạng VII.5 (15 câu): Quang hợp cây xanh & chuỗi điều chế rượu từ gạo/sắn chứa tinh bột
+      const viiChainCases = [
+        { mRice: 10, pctStarch: 81, H: 80 }, // 8.1 kg tinh bột = 50 mol mắt xích -> 100 * 0.8 = 80 mol C2H5OH -> 3.68 kg
+        { mRice: 20, pctStarch: 81, H: 75 },
+        { mRice: 5, pctStarch: 81, H: 80 },
+        { mRice: 10, pctStarch: 64.8, H: 75 },
+        { mRice: 15, pctStarch: 81, H: 80 },
+        { mRice: 25, pctStarch: 64.8, H: 80 },
+        { mRice: 30, pctStarch: 81, H: 70 },
+        { mRice: 40, pctStarch: 81, H: 75 },
+        { mRice: 50, pctStarch: 64.8, H: 80 },
+        { mRice: 12, pctStarch: 81, H: 75 },
+        { mRice: 8, pctStarch: 81, H: 90 },
+        { mRice: 16, pctStarch: 81, H: 75 },
+        { mRice: 20, pctStarch: 72.9, H: 80 },
+        { mRice: 10, pctStarch: 72.9, H: 80 },
+        { mRice: 30, pctStarch: 64.8, H: 75 }
+      ];
+      viiChainCases.forEach((c) => {
+        const mStarch = c.mRice * (c.pctStarch / 100);
+        const kmolUnit = mStarch / 162;
+        const mEth = kmolUnit * 2 * (c.H / 100) * 46;
+        const opts = buildNumericOptions(mEth, "kg", 3, [mEth * 0.5, kmolUnit * 2 * 46, mStarch * (c.H / 100)]);
+        pushCalc(
+          "VII",
+          `Từ ${c.mRice} kg gạo chứa ${fmt(c.pctStarch)}% tinh bột về khối lượng, người ta tiến hành thủy phân và lên men điều chế ethylic alcohol với hiệu suất chung của cả quá trình đạt ${c.H}%. Khối lượng ethylic alcohol thu được là:`,
+          opts,
+          `• Khối lượng tinh bột nguyên chất: m(tinh bột) = ${c.mRice} × ${fmt(c.pctStarch)}% = ${fmt(mStarch)} kg.\n` +
+          `• Sơ đồ chuyển hóa: (C₆H₁₀O₅)ₙ → nC₆H₁₂O₆ → 2nC₂H₅OH (162 kg tinh bột tạo tối đa 2 × 46 = 92 kg C₂H₅OH).\n` +
+          `• Với hiệu suất H = ${c.H}%: m(C₂H₅OH) = (${fmt(mStarch)} / 162) × 92 × ${c.H}% = ${fmt(mEth, 3)} kg.`
+        );
+      });
+
+      // =======================================================================
+      // 5. CHƯƠNG VIII: PROTEIN VÀ POLYMER -> ĐÚNG 75 CÂU (Câu 341 – Câu 415)
+      //    (9 câu phương trình + 66 câu bài tập tính toán)
+      // =======================================================================
+      EQUATION_BANK.VIII.forEach((item) => pushEq("VIII", item));
+
+      // Dạng VIII.1 (14 câu): Tính hệ số trùng hợp n và phân tử khối polymer (PE, PVC, PP, PS, Teflon)
+      const viiiPolyCases = [
+        { name: "polyethylene (PE)", mUnit: 28, n: 1200 },
+        { name: "polyethylene (PE)", mUnit: 28, n: 2500 },
+        { name: "poly(vinyl chloride) (PVC)", mUnit: 62.5, n: 800 },
+        { name: "poly(vinyl chloride) (PVC)", mUnit: 62.5, n: 1600 },
+        { name: "polypropylene (PP)", mUnit: 42, n: 1500 },
+        { name: "polypropylene (PP)", mUnit: 42, n: 2000 },
+        { name: "polystyrene (PS)", mUnit: 104, n: 500 },
+        { name: "polystyrene (PS)", mUnit: 104, n: 1200 },
+        { name: "polytetrafluoroethylene (Teflon, (–CF₂–CF₂–)ₙ)", mUnit: 100, n: 1000 },
+        { name: "polytetrafluoroethylene (Teflon, (–CF₂–CF₂–)ₙ)", mUnit: 100, n: 1800 },
+        { name: "poly(methyl methacrylate) (thủy tinh hữu cơ, C₅H₈O₂)", mUnit: 100, n: 900 },
+        { name: "polyacrylonitrile (tơ nitron, C₃H₃N)", mUnit: 53, n: 1000 },
+        { name: "cao su buna ((–CH₂–CH=CH–CH₂–)ₙ)", mUnit: 54, n: 1500 },
+        { name: "cao su thiên nhiên ((–CH₂–C(CH₃)=CH–CH₂–)ₙ)", mUnit: 68, n: 2000 }
+      ];
+      viiiPolyCases.forEach((c, idx) => {
+        const mTotal = c.mUnit * c.n;
+        if (idx % 2 === 0) {
+          const opts = buildNumericOptions(c.n, "mắt xích", 0, [c.n * 2, c.n * 0.5, c.n + 500]);
+          pushCalc(
+            "VIII",
+            `Một mẫu polymer ${c.name} có phân tử khối trung bình bằng ${mTotal.toLocaleString("vi-VN")} amu. Biết khối lượng phân tử của một mắt xích là ${fmt(c.mUnit)} amu, hệ số trùng hợp n trung bình của mẫu polymer này là:`,
+            opts,
+            `• Hệ số trùng hợp n = Phân tử khối polymer / Khối lượng một mắt xích.\n` +
+            `• n = ${mTotal.toLocaleString("vi-VN")} / ${fmt(c.mUnit)} = ${c.n} mắt xích.`
+          );
+        } else {
+          const opts = buildNumericOptions(mTotal, "amu", 0, [mTotal * 2, mTotal * 0.5, mTotal + 10000]);
+          pushCalc(
+            "VIII",
+            `Một đại phân tử polymer ${c.name} có hệ số trùng hợp n = ${c.n}. Biết khối lượng một mắt xích bằng ${fmt(c.mUnit)} amu, phân tử khối của đại phân tử polymer này bằng:`,
+            opts,
+            `• Phân tử khối polymer = n × Khối lượng một mắt xích.\n` +
+            `• M(polymer) = ${c.n} × ${fmt(c.mUnit)} = ${mTotal.toLocaleString("vi-VN")} amu.`
+          );
+        }
+      });
+
+      // Dạng VIII.2 (14 câu): Hiệu suất chuỗi phản ứng trùng hợp PVC, PP, PS từ monomer (và hiệu suất nhiều giai đoạn)
+      const viiiYieldCases = [
+        { mono: "vinyl chloride (C₂H₃Cl)", mIn: 125, H1: 80, H2: 75 },
+        { mono: "vinyl chloride (C₂H₃Cl)", mIn: 250, H1: 90, H2: 80 },
+        { mono: "vinyl chloride (C₂H₃Cl)", mIn: 500, H1: 80, H2: 80 },
+        { mono: "propene (C₃H₆)", mIn: 100, H1: 85, H2: 80 },
+        { mono: "propene (C₃H₆)", mIn: 200, H1: 75, H2: 80 },
+        { mono: "styrene (C₈H₈)", mIn: 150, H1: 80, H2: 90 },
+        { mono: "styrene (C₈H₈)", mIn: 300, H1: 70, H2: 80 },
+        { mono: "ethylene (C₂H₄)", mIn: 200, H1: 85, H2: 90 },
+        { mono: "ethylene (C₂H₄)", mIn: 400, H1: 75, H2: 80 },
+        { mono: "vinyl chloride (C₂H₃Cl)", mIn: 625, H1: 80, H2: 90 },
+        { mono: "propene (C₃H₆)", mIn: 250, H1: 80, H2: 85 },
+        { mono: "styrene (C₈H₈)", mIn: 200, H1: 75, H2: 80 },
+        { mono: "ethylene (C₂H₄)", mIn: 500, H1: 80, H2: 85 },
+        { mono: "vinyl chloride (C₂H₃Cl)", mIn: 1000, H1: 75, H2: 80 }
+      ];
+      viiiYieldCases.forEach((c) => {
+        const mPoly = c.mIn * (c.H1 / 100) * (c.H2 / 100);
+        const opts = buildNumericOptions(mPoly, "kg", 2, [c.mIn * (c.H1 / 100), c.mIn * (c.H2 / 100), c.mIn]);
+        pushCalc(
+          "VIII",
+          `Từ ${c.mIn} kg nguyên liệu ban đầu, người ta tổng hợp monomer ${c.mono} với hiệu suất ${c.H1}%, sau đó trùng hợp monomer thu được thành nhựa polymer với hiệu suất ${c.H2}% (biết trong phản ứng trùng hợp khối lượng được bảo toàn nếu hiệu suất 100%). Khối lượng nhựa polymer thu được là:`,
+          opts,
+          `• Hiệu suất chung của cả 2 giai đoạn: H(chung) = ${c.H1}% × ${c.H2}% = ${fmt((c.H1 * c.H2) / 100)}%.\n` +
+          `• Khối lượng polymer thu được: m(polymer) = ${c.mIn} × ${c.H1}% × ${c.H2}% = ${fmt(mPoly)} kg.`
+        );
+      });
+
+      // Dạng VIII.3 (13 câu): Thủy phân hoàn toàn chuỗi peptide (tính số mol H₂O, khối lượng amino acid)
+      const viiiPeptideCases = [
+        { k: 4, molPep: 0.1, mPep: 30.3 },   // Tetrapeptide -> + 3 H₂O -> m_aa = 30.3 + 0.3*18 = 35.7 g
+        { k: 5, molPep: 0.1, mPep: 37.4 },   // Pentapeptide -> + 4 H₂O -> m_aa = 37.4 + 0.4*18 = 44.6 g
+        { k: 3, molPep: 0.2, mPep: 45.0 },   // Tripeptide -> + 2 H₂O -> m_aa = 45.0 + 0.4*18 = 52.2 g
+        { k: 6, molPep: 0.05, mPep: 22.5 },  // Hexapeptide -> + 5 H₂O -> m_aa = 22.5 + 0.25*18 = 27.0 g
+        { k: 2, molPep: 0.25, mPep: 33.0 },  // Dipeptide -> + 1 H₂O -> m_aa = 33.0 + 0.25*18 = 37.5 g
+        { k: 4, molPep: 0.2, mPep: 60.6 },
+        { k: 5, molPep: 0.2, mPep: 74.8 },
+        { k: 3, molPep: 0.1, mPep: 22.5 },
+        { k: 10, molPep: 0.05, mPep: 40.0 },
+        { k: 8, molPep: 0.1, mPep: 65.0 },
+        { k: 4, molPep: 0.15, mPep: 45.45 },
+        { k: 5, molPep: 0.08, mPep: 29.92 },
+        { k: 6, molPep: 0.1, mPep: 45.0 }
+      ];
+      viiiPeptideCases.forEach((c) => {
+        const nH2O = c.molPep * (c.k - 1);
+        const mAA = c.mPep + nH2O * 18;
+        const opts = buildNumericOptions(mAA, "g", 2, [c.mPep + c.molPep * c.k * 18, c.mPep - nH2O * 18, c.mPep]);
+        pushCalc(
+          "VIII",
+          `Thủy phân hoàn toàn ${fmt(c.molPep)} mol một chuỗi peptide mạch hở (nặng ${fmt(c.mPep)} g) được tạo thành từ ${c.k} gốc amino acid. Tổng khối lượng hỗn hợp các amino acid thu được sau thủy phân là:`,
+          opts,
+          `• Một phân tử peptide mạch hở gồm ${c.k} gốc amino acid có (${c.k} - 1) = ${c.k - 1} liên kết peptide.\n` +
+          `• Số mol H₂O cần dùng cho phản ứng thủy phân: n(H₂O) = ${c.k - 1} × ${fmt(c.molPep)} = ${fmt(nH2O)} mol.\n` +
+          `• Bảo toàn khối lượng: m(amino acid) = m(peptide) + m(H₂O) = ${fmt(c.mPep)} + ${fmt(nH2O)} × 18 = ${fmt(mAA)} g.`
+        );
+      });
+
+      // Dạng VIII.4 (13 câu): Bài toán phần trăm khối lượng nguyên tố N, Cl, S trong amino acid / polymer
+      const viiiPctCases = [
+        { name: "glycine (H₂N–CH₂–COOH, C₂H₅O₂N)", M: 75, el: "nitrogen (N)", mEl: 14 },
+        { name: "alanine (CH₃–CH(NH₂)–COOH, C₃H₇O₂N)", M: 89, el: "nitrogen (N)", mEl: 14 },
+        { name: "valine (C₅H₁₁O₂N)", M: 117, el: "nitrogen (N)", mEl: 14 },
+        { name: "lysine (C₆H₁₄O₂N₂)", M: 146, el: "nitrogen (N)", mEl: 28 },
+        { name: "glutamic acid (C₅H₉O₄N)", M: 147, el: "nitrogen (N)", mEl: 14 },
+        { name: "cysteine (C₃H₇O₂NS)", M: 121, el: "lưu huỳnh (S)", mEl: 32 },
+        { name: "methionine (C₅H₁₁O₂NS)", M: 149, el: "lưu huỳnh (S)", mEl: 32 },
+        { name: "mắt xích poly(vinyl chloride) (–CH₂–CHCl–)", M: 62.5, el: "chlorine (Cl)", mEl: 35.5 },
+        { name: "mắt xích polyethylene (–CH₂–CH₂–)", M: 28, el: "carbon (C)", mEl: 24 },
+        { name: "mắt xích polypropylene (–CH₂–CH(CH₃)–)", M: 42, el: "carbon (C)", mEl: 36 },
+        { name: "mắt xích polystyrene (–CH₂–CH(C₆H₅)–)", M: 104, el: "carbon (C)", mEl: 96 },
+        { name: "mắt xích Teflon (–CF₂–CF₂–)", M: 100, el: "fluorine (F)", mEl: 76 },
+        { name: "mắt xích tơ nitron (–CH₂–CH(CN)–)", M: 53, el: "nitrogen (N)", mEl: 14 }
+      ];
+      viiiPctCases.forEach((c) => {
+        const pct = (c.mEl / c.M) * 100;
+        const opts = buildNumericOptions(pct, "%", 2, [100 - pct, pct * 0.5, pct * 1.5]);
+        pushCalc(
+          "VIII",
+          `Tính thành phần phần trăm theo khối lượng của nguyên tố ${c.el} trong ${c.name} (biết M = ${fmt(c.M)} g/mol):`,
+          opts,
+          `• Khối lượng của ${c.el} trong 1 mol chất = ${fmt(c.mEl)} g.\n` +
+          `• Phần trăm khối lượng ${c.el}: %m = (${fmt(c.mEl)} / ${fmt(c.M)}) × 100% = ${fmt(pct, 2)}%.`
+        );
+      });
+
+      // Dạng VIII.5 (12 câu): Tỉ lệ khí Cl₂ và C₂H₄ trong công nghiệp sản xuất nhựa PVC và lưu hóa cao su
+      const viiiPvcCases = [
+        { kind: "pvc", molVcm: 0.2 },
+        { kind: "pvc", molVcm: 0.4 },
+        { kind: "pvc", molVcm: 0.5 },
+        { kind: "pvc", molVcm: 0.8 },
+        { kind: "pvc", molVcm: 1.0 },
+        { kind: "pvc", molVcm: 1.2 },
+        { kind: "sulfur", mRubber: 108, pctS: 2.0 },
+        { kind: "sulfur", mRubber: 216, pctS: 1.5 },
+        { kind: "sulfur", mRubber: 540, pctS: 2.0 },
+        { kind: "sulfur", mRubber: 1000, pctS: 1.6 },
+        { kind: "sulfur", mRubber: 2000, pctS: 2.4 },
+        { kind: "sulfur", mRubber: 500, pctS: 3.2 }
+      ];
+      viiiPvcCases.forEach((c) => {
+        if (c.kind === "pvc") {
+          const mPvc = c.molVcm * 62.5;
+          const vHCl = c.molVcm * VM;
+          const opts = buildNumericOptions(vHCl, "L", 3, [vHCl * 2, vHCl * 0.5, c.molVcm * 22.4]);
+          pushCalc(
+            "VIII",
+            `Để sản xuất được ${fmt(mPvc)} g nhựa poly(vinyl chloride) (PVC, M mắt xích = 62,5 g/mol) từ phản ứng trùng hợp vinyl chloride (hiệu suất 100%), thể tích khí vinyl chloride (CH₂=CHCl, đkc) đã tham gia phản ứng là:`,
+            opts,
+            `• Số mol mắt xích PVC = số mol monomer CH₂=CHCl = ${fmt(mPvc)} / 62,5 = ${fmt(c.molVcm)} mol.\n` +
+            `• Thể tích khí vinyl chloride (đkc): V = ${fmt(c.molVcm)} × 24,79 = ${fmt(vHCl, 3)} L.`
+          );
+        } else {
+          const mS = c.mRubber * (c.pctS / 100);
+          const nS = mS / 32;
+          const opts = buildNumericOptions(mS, "g", 1, [mS * 2, mS * 0.5, c.mRubber * 0.1]);
+          pushCalc(
+            "VIII",
+            `Khi lưu hóa ${c.mRubber} g cao su thô, người ta trộn thêm lưu huỳnh để tạo cầu nối disulfide (–S–S–). Biết hàm lượng lưu huỳnh chiếm ${fmt(c.pctS)}% khối lượng cao su ban đầu (coi lưu huỳnh phản ứng hết), khối lượng lưu huỳnh đã dùng là:`,
+            opts,
+            `• Khối lượng lưu huỳnh cần dùng: m(S) = ${c.mRubber} × ${fmt(c.pctS)}% = ${fmt(mS, 1)} g (tương đương ${fmt(nS)} mol S).`
+          );
+        }
+      });
+
+      // =======================================================================
+      // 6. CHƯƠNG IX: KHAI THÁC TÀI NGUYÊN TỪ VỎ TRÁI ĐẤT -> ĐÚNG 85 CÂU (Câu 416 – Câu 500)
+      //    (10 câu phương trình + 75 câu bài tập tính toán)
+      // =======================================================================
+      EQUATION_BANK.IX.forEach((item) => pushEq("IX", item));
+
+      // Dạng IX.1 (15 câu): Nhiệt phân đá vôi chứa tạp chất trơ (tính m(CaO), V(CO₂), độ tinh khiết đá vôi)
+      const ixLimeCases = [
+        { mStone: 200, pct: 80, H: 100 },
+        { mStone: 250, pct: 80, H: 100 },
+        { mStone: 500, pct: 90, H: 100 },
+        { mStone: 1000, pct: 85, H: 100 },
+        { mStone: 125, pct: 80, H: 100 },
+        { mStone: 200, pct: 75, H: 80 },
+        { mStone: 250, pct: 80, H: 90 },
+        { mStone: 500, pct: 80, H: 75 },
+        { mStone: 400, pct: 90, H: 80 },
+        { mStone: 1000, pct: 80, H: 85 },
+        { mStone: 150, pct: 80, H: 75 },
+        { mStone: 300, pct: 90, H: 80 },
+        { mStone: 600, pct: 75, H: 80 },
+        { mStone: 800, pct: 85, H: 90 },
+        { mStone: 1200, pct: 75, H: 80 }
+      ];
+      ixLimeCases.forEach((c, idx) => {
+        const mCaCO3 = c.mStone * (c.pct / 100);
+        const nCaCO3 = mCaCO3 / 100;
+        const nReact = nCaCO3 * (c.H / 100);
+        if (idx % 2 === 0) {
+          const mCaO = nReact * 56;
+          const opts = buildNumericOptions(mCaO, "g", 2, [nReact * 44, (c.mStone / 100) * 56, mCaO * 0.5]);
+          pushCalc(
+            "IX",
+            `Nung ${c.mStone} g một mẫu đá vôi chứa ${c.pct}% CaCO₃ về khối lượng (tạp chất trơ không bị phân hủy) với hiệu suất phản ứng nhiệt phân đạt ${c.H}%. Khối lượng vôi sống (CaO, M = 56 g/mol) thu được là:`,
+            opts,
+            `• Khối lượng CaCO₃ trong mẫu đá vôi: m(CaCO₃) = ${c.mStone} × ${c.pct}% = ${fmt(mCaCO3)} g ⇒ n(CaCO₃) = ${fmt(nCaCO3)} mol.\n` +
+            `• Phương trình: CaCO₃ → (t°) CaO + CO₂↑.\n` +
+            `• Với hiệu suất ${c.H}%: n(CaO) = ${fmt(nCaCO3)} × ${c.H}% = ${fmt(nReact)} mol ⇒ m(CaO) = ${fmt(nReact)} × 56 = ${fmt(mCaO)} g.`
+          );
+        } else {
+          const vCO2 = nReact * VM;
+          const opts = buildNumericOptions(vCO2, "L", 3, [vCO2 * 2, vCO2 * 0.5, nCaCO3 * VM]);
+          pushCalc(
+            "IX",
+            `Nung ${c.mStone} g đá vôi chứa ${c.pct}% CaCO₃ với hiệu suất phản ứng đạt ${c.H}%. Thể tích khí CO₂ (đkc) thoát ra là:`,
+            opts,
+            `• m(CaCO₃) = ${c.mStone} × ${c.pct}% = ${fmt(mCaCO3)} g ⇒ n(CaCO₃) = ${fmt(nCaCO3)} mol.\n` +
+            `• CaCO₃ → (t°) CaO + CO₂↑ ⇒ n(CO₂) = ${fmt(nCaCO3)} × ${c.H}% = ${fmt(nReact)} mol.\n` +
+            `• Thể tích khí CO₂ (đkc): V(CO₂) = ${fmt(nReact)} × 24,79 = ${fmt(vCO2, 3)} L.`
+          );
+        }
+      });
+
+      // Dạng IX.2 (15 câu): Đá vôi (CaCO₃) tác dụng với dung dịch acid HCl (tính V(CO₂), C% HCl, khối lượng muối CaCl₂)
+      const ixHclCases = [
+        { mCaCO3: 10, mSolHCl: 100 },
+        { mCaCO3: 15, mSolHCl: 150 },
+        { mCaCO3: 20, mSolHCl: 200 },
+        { mCaCO3: 25, mSolHCl: 250 },
+        { mCaCO3: 30, mSolHCl: 200 },
+        { mCaCO3: 5, mSolHCl: 100 },
+        { mCaCO3: 40, mSolHCl: 250 },
+        { mCaCO3: 50, mSolHCl: 400 },
+        { mCaCO3: 12, mSolHCl: 120 },
+        { mCaCO3: 18, mSolHCl: 150 },
+        { mCaCO3: 24, mSolHCl: 200 },
+        { mCaCO3: 35, mSolHCl: 250 },
+        { mCaCO3: 45, mSolHCl: 300 },
+        { mCaCO3: 8, mSolHCl: 80 },
+        { mCaCO3: 16, mSolHCl: 160 }
+      ];
+      ixHclCases.forEach((c, idx) => {
+        const nCaCO3 = c.mCaCO3 / 100;
+        const nHCl = 2 * nCaCO3;
+        const mHCl = nHCl * 36.5;
+        if (idx % 2 === 0) {
+          const cPctHCl = (mHCl / c.mSolHCl) * 100;
+          const opts = buildNumericOptions(cPctHCl, "%", 2, [cPctHCl * 0.5, cPctHCl * 2, (c.mCaCO3 / c.mSolHCl) * 100]);
+          pushCalc(
+            "IX",
+            `Hòa tan hoàn toàn ${c.mCaCO3} g CaCO₃ tinh khiết cần dùng vừa đủ ${c.mSolHCl} g dung dịch HCl. Nồng độ phần trăm (C%) của dung dịch HCl đã dùng là:`,
+            opts,
+            `• n(CaCO₃) = ${c.mCaCO3} / 100 = ${fmt(nCaCO3)} mol.\n` +
+            `• Phương trình: CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O.\n` +
+            `• n(HCl) = 2 × ${fmt(nCaCO3)} = ${fmt(nHCl)} mol ⇒ m(HCl) = ${fmt(nHCl)} × 36,5 = ${fmt(mHCl)} g.\n` +
+            `• Nồng độ phần trăm: C%(HCl) = (${fmt(mHCl)} / ${c.mSolHCl}) × 100% = ${fmt(cPctHCl, 2)}%.`
+          );
+        } else {
+          const mCaCl2 = nCaCO3 * 111;
+          const opts = buildNumericOptions(mCaCl2, "g", 2, [nCaCO3 * 75.5, mCaCl2 * 2, mCaCl2 * 0.5]);
+          pushCalc(
+            "IX",
+            `Cho ${c.mCaCO3} g CaCO₃ tác dụng hoàn toàn với dung dịch HCl dư. Cô cạn dung dịch sau phản ứng thu được bao nhiêu gam muối khan CaCl₂ (M = 111 g/mol)?`,
+            opts,
+            `• n(CaCO₃) = ${c.mCaCO3} / 100 = ${fmt(nCaCO3)} mol.\n` +
+            `• CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O (tỉ lệ 1 : 1).\n` +
+            `• n(CaCl₂) = ${fmt(nCaCO3)} mol ⇒ m(CaCl₂) = ${fmt(nCaCO3)} × 111 = ${fmt(mCaCl2)} g.`
+          );
+        }
+      });
+
+      // Dạng IX.3 (15 câu): Khai thác muối ăn NaCl từ nước biển (hiệu suất kết tinh) & điện phân dung dịch NaCl
+      const ixSaltCases = [
+        { kind: "sea", mSea: 1000, pctSalt: 3.2, H: 80 },
+        { kind: "sea", mSea: 2000, pctSalt: 3.0, H: 75 },
+        { kind: "sea", mSea: 5000, pctSalt: 2.8, H: 85 },
+        { kind: "sea", mSea: 10000, pctSalt: 3.5, H: 80 },
+        { kind: "sea", mSea: 4000, pctSalt: 3.2, H: 75 },
+        { kind: "sea", mSea: 8000, pctSalt: 3.0, H: 90 },
+        { kind: "sea", mSea: 2500, pctSalt: 3.2, H: 80 },
+        { kind: "elec", molNaCl: 0.2 },
+        { kind: "elec", molNaCl: 0.4 },
+        { kind: "elec", molNaCl: 0.5 },
+        { kind: "elec", molNaCl: 0.8 },
+        { kind: "elec", molNaCl: 1.0 },
+        { kind: "elec", molNaCl: 1.2 },
+        { kind: "elec", molNaCl: 1.5 },
+        { kind: "elec", molNaCl: 2.0 }
+      ];
+      ixSaltCases.forEach((c, idx) => {
+        if (c.kind === "sea") {
+          const mSalt = c.mSea * (c.pctSalt / 100) * (c.H / 100);
+          const opts = buildNumericOptions(mSalt, "kg", 2, [c.mSea * (c.pctSalt / 100), mSalt * 0.5, mSalt * 2]);
+          pushCalc(
+            "IX",
+            `Một vùng nước biển chứa ${fmt(c.pctSalt)}% muối ăn (NaCl) về khối lượng. Khi làm bay hơi ${c.mSea} kg nước biển này trên ruộng muối với hiệu suất thu hồi muối đạt ${c.H}%, khối lượng muối NaCl thu được là:`,
+            opts,
+            `• Tổng lượng NaCl có trong ${c.mSea} kg nước biển = ${c.mSea} × ${fmt(c.pctSalt)}% = ${fmt(c.mSea * c.pctSalt / 100)} kg.\n` +
+            `• Với hiệu suất thu hồi ${c.H}%: m(NaCl) thu được = ${fmt(c.mSea * c.pctSalt / 100)} × ${c.H}% = ${fmt(mSalt)} kg.`
+          );
+        } else {
+          const mNaCl = c.molNaCl * 58.5;
+          const nGas = c.molNaCl / 2; // Mỗi khí Cl₂ và H₂ đều có số mol = 0,5 * n(NaCl)
+          if (idx % 2 === 0) {
+            const vTotalGas = (nGas + nGas) * VM;
+            const opts = buildNumericOptions(vTotalGas, "L", 3, [nGas * VM, vTotalGas * 2, c.molNaCl * 22.4]);
+            pushCalc(
+              "IX",
+              `Điện phân hoàn toàn dung dịch chứa ${fmt(mNaCl)} g NaCl (M = 58,5 g/mol) có màng ngăn xốp giữa hai điện cực. Tổng thể tích hỗn hợp khí (Cl₂ và H₂, ở đkc) thu được ở cả hai điện cực là:`,
+              opts,
+              `• Số mol NaCl: n(NaCl) = ${fmt(mNaCl)} / 58,5 = ${fmt(c.molNaCl)} mol.\n` +
+              `• Phương trình: 2NaCl + 2H₂O → (đpdd, màng ngăn) 2NaOH + Cl₂↑ + H₂↑.\n` +
+              `• Tổng số mol khí = n(Cl₂) + n(H₂) = 0,5 × ${fmt(c.molNaCl)} + 0,5 × ${fmt(c.molNaCl)} = ${fmt(c.molNaCl)} mol.\n` +
+              `• Tổng thể tích khí (đkc): V = ${fmt(c.molNaCl)} × 24,79 = ${fmt(vTotalGas, 3)} L.`
+            );
+          } else {
+            const mNaOH = c.molNaCl * 40;
+            const opts = buildNumericOptions(mNaOH, "g", 1, [nGas * 40, mNaCl, mNaOH * 2]);
+            pushCalc(
+              "IX",
+              `Điện phân hoàn toàn dung dịch chứa ${fmt(mNaCl)} g NaCl có màng ngăn xốp. Khối lượng chất tan NaOH (M = 40 g/mol) tạo thành trong dung dịch sau điện phân là:`,
+              opts,
+              `• n(NaCl) = ${fmt(mNaCl)} / 58,5 = ${fmt(c.molNaCl)} mol.\n` +
+              `• 2NaCl + 2H₂O → (đpdd, màng ngăn) 2NaOH + Cl₂↑ + H₂↑ (tỉ lệ NaCl : NaOH = 1 : 1).\n` +
+              `• n(NaOH) = ${fmt(c.molNaCl)} mol ⇒ m(NaOH) = ${fmt(c.molNaCl)} × 40 = ${fmt(mNaOH, 1)} g.`
+            );
+          }
+        }
+      });
+
+      // Dạng IX.4 (15 câu): Luyện nhôm từ quặng bauxite (Al₂O₃) và luyện gang từ quặng hematite (Fe₂O₃)
+      const ixOreCases = [
+        { kind: "al", mOre: 1000, pct: 51, H: 80 },   // 510 kg Al2O3 = 5 kmol -> 10 kmol Al * 0.8 = 8 kmol = 216 kg
+        { kind: "al", mOre: 2000, pct: 51, H: 75 },
+        { kind: "al", mOre: 500, pct: 61.2, H: 80 },
+        { kind: "al", mOre: 1000, pct: 61.2, H: 90 },
+        { kind: "al", mOre: 1500, pct: 51, H: 80 },
+        { kind: "al", mOre: 2500, pct: 40.8, H: 80 },
+        { kind: "al", mOre: 3000, pct: 51, H: 75 },
+        { kind: "fe", mOre: 1000, pct: 64, H: 80 },   // 640 kg Fe2O3 = 4 kmol -> 8 kmol Fe * 0.8 = 6.4 kmol = 358.4 kg
+        { kind: "fe", mOre: 2000, pct: 64, H: 75 },
+        { kind: "fe", mOre: 500, pct: 80, H: 80 },
+        { kind: "fe", mOre: 1000, pct: 80, H: 90 },
+        { kind: "fe", mOre: 1500, pct: 64, H: 80 },
+        { kind: "fe", mOre: 2500, pct: 64, H: 85 },
+        { kind: "fe", mOre: 800, pct: 80, H: 75 },
+        { kind: "fe", mOre: 1200, pct: 80, H: 80 }
+      ];
+      ixOreCases.forEach((c) => {
+        if (c.kind === "al") {
+          const mOx = c.mOre * (c.pct / 100);
+          const kmolOx = mOx / 102;
+          const mAl = kmolOx * 2 * (c.H / 100) * 27;
+          const opts = buildNumericOptions(mAl, "kg", 2, [mAl * 0.5, kmolOx * 2 * 27, mOx * (c.H / 100)]);
+          pushCalc(
+            "IX",
+            `Từ ${c.mOre} kg quặng bauxite chứa ${fmt(c.pct)}% Al₂O₃ (M = 102 g/mol), người ta tinh chế và điện phân nóng chảy điều chế kim loại nhôm (Al, M = 27 g/mol) với hiệu suất toàn quá trình đạt ${c.H}%. Khối lượng nhôm thu được là:`,
+            opts,
+            `• Khối lượng Al₂O₃ trong quặng: m(Al₂O₃) = ${c.mOre} × ${fmt(c.pct)}% = ${fmt(mOx)} kg.\n` +
+            `• Sơ đồ bảo toàn nguyên tố Al: Al₂O₃ → 2Al (102 kg Al₂O₃ tạo tối đa 2 × 27 = 54 kg Al).\n` +
+            `• Với hiệu suất ${c.H}%: m(Al) = (${fmt(mOx)} / 102) × 54 × ${c.H}% = ${fmt(mAl)} kg.`
+          );
+        } else {
+          const mOx = c.mOre * (c.pct / 100);
+          const kmolOx = mOx / 160;
+          const mFe = kmolOx * 2 * (c.H / 100) * 56;
+          const opts = buildNumericOptions(mFe, "kg", 2, [mFe * 0.5, kmolOx * 2 * 56, mOx * (c.H / 100)]);
+          pushCalc(
+            "IX",
+            `Luyện gang từ ${c.mOre} kg quặng hematite chứa ${fmt(c.pct)}% Fe₂O₃ (M = 160 g/mol) với hiệu suất thu hồi sắt đạt ${c.H}%. Khối lượng sắt nguyên chất (Fe, M = 56 g/mol) thu được trong gang là:`,
+            opts,
+            `• Khối lượng Fe₂O₃ trong quặng: m(Fe₂O₃) = ${c.mOre} × ${fmt(c.pct)}% = ${fmt(mOx)} kg.\n` +
+            `• Phương trình: Fe₂O₃ + 3CO → (t°) 2Fe + 3CO₂↑ (160 kg Fe₂O₃ tạo tối đa 2 × 56 = 112 kg Fe).\n` +
+            `• Với hiệu suất ${c.H}%: m(Fe) = (${fmt(mOx)} / 160) × 112 × ${c.H}% = ${fmt(mFe)} kg.`
+          );
+        }
+      });
+
+      // Dạng IX.5 (15 câu): Bón vôi cải tạo đất chua (CaO / Ca(OH)₂) & bài toán hấp thụ CO₂ vào nước vôi trong dư
+      const ixSoilCases = [
+        { kind: "soil", nHCl: 0.2 },
+        { kind: "soil", nHCl: 0.4 },
+        { kind: "soil", nHCl: 0.5 },
+        { kind: "soil", nHCl: 0.8 },
+        { kind: "soil", nHCl: 1.0 },
+        { kind: "soil", nHCl: 1.5 },
+        { kind: "soil", nHCl: 2.0 },
+        { kind: "co2", molCO2: 0.05 },
+        { kind: "co2", molCO2: 0.1 },
+        { kind: "co2", molCO2: 0.15 },
+        { kind: "co2", molCO2: 0.2 },
+        { kind: "co2", molCO2: 0.25 },
+        { kind: "co2", molCO2: 0.3 },
+        { kind: "co2", molCO2: 0.4 },
+        { kind: "co2", molCO2: 0.5 }
+      ];
+      ixSoilCases.forEach((c) => {
+        if (c.kind === "soil") {
+          const nCaO = c.nHCl / 2;
+          const mCaO = nCaO * 56;
+          const opts = buildNumericOptions(mCaO, "g", 1, [c.nHCl * 56, nCaO * 74, mCaO * 0.5]);
+          pushCalc(
+            "IX",
+            `Một mẫu đất trồng bị chua chứa lượng acid tương đương ${fmt(c.nHCl)} mol HCl. Để trung hòa vừa đủ lượng acid này bằng vôi sống (CaO, M = 56 g/mol), khối lượng CaO cần dùng là:`,
+            opts,
+            `• Phương trình phản ứng trung hòa: CaO + 2HCl → CaCl₂ + H₂O (tỉ lệ CaO : HCl = 1 : 2).\n` +
+            `• Số mol CaO cần dùng: n(CaO) = 0,5 × ${fmt(c.nHCl)} = ${fmt(nCaO)} mol.\n` +
+            `• Khối lượng vôi sống: m(CaO) = ${fmt(nCaO)} × 56 = ${fmt(mCaO, 1)} g.`
+          );
+        } else {
+          const vCO2 = c.molCO2 * VM;
+          const mCaCO3 = c.molCO2 * 100;
+          const opts = buildNumericOptions(mCaCO3, "g", 1, [mCaCO3 * 0.5, mCaCO3 * 2, c.molCO2 * 56]);
+          pushCalc(
+            "IX",
+            `Dẫn từ từ ${fmt(vCO2, 3)} L khí CO₂ (đkc) vào bình đựng dung dịch nước vôi trong (Ca(OH)₂) dư. Khối lượng kết tủa trắng CaCO₃ (M = 100 g/mol) thu được là:`,
+            opts,
+            `• Số mol khí CO₂: n(CO₂) = ${fmt(vCO2, 3)} / 24,79 = ${fmt(c.molCO2)} mol.\n` +
+            `• Phương trình: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O (tỉ lệ 1 : 1).\n` +
+            `• Số mol kết tủa CaCO₃ = ${fmt(c.molCO2)} mol ⇒ m(CaCO₃) = ${fmt(c.molCO2)} × 100 = ${fmt(mCaCO3, 1)} g.`
+          );
+        }
+      });
+
+      return all;
+    }
+
+    const QUESTIONS = generateAll500Questions();
+
+    // =========================================================================
+    // QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE RIÊNG CHO BỘ 500 CÂU
+    // =========================================================================
+    const STORAGE_KEY = "khtn9_500_calc_eq_v1";
+    const CHUNK_SIZE = 50;
+
+    let state = {
+      currentIndex: 0,          // Vị trí câu hỏi trong mảng QUESTIONS (0..499)
+      answers: {},              // { [questionId]: selectedOptionIndex }
+      chapterFilter: "all",     // "all" | "IV" | "V" | "VI" | "VII" | "VIII" | "IX"
+      typeFilter: "all",        // "all" | "equation" | "calculation"
+      statusFilter: "all",      // "all" | "unanswered" | "wrong" | "correct"
+      activeChunk: 0            // Cụm 50 câu đang xem trong danh sách đã lọc
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            state.answers = parsed.answers || {};
+            if (typeof parsed.currentIndex === "number" && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTIONS.length) {
+              state.currentIndex = parsed.currentIndex;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Lỗi đọc localStorage:", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          currentIndex: state.currentIndex
+        }));
+      } catch (e) {
+        console.warn("Lỗi ghi localStorage:", e);
+      }
+    }
+
+    // =========================================================================
+    // TRUY XUẤT PHẦN TỬ DOM
+    // =========================================================================
+    const els = {
+      statAnswered: document.getElementById("stat-answered"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statUnanswered: document.getElementById("stat-unanswered"),
+      statScore: document.getElementById("stat-score"),
+
+      mStatAnswered: document.getElementById("m-stat-answered"),
+      mStatCorrect: document.getElementById("m-stat-correct"),
+      mStatWrong: document.getElementById("m-stat-wrong"),
+      mStatUnanswered: document.getElementById("m-stat-unanswered"),
+      mStatScore: document.getElementById("m-stat-score"),
+
+      chapterFilter: document.getElementById("chapter-filter"),
+      typeFilter: document.getElementById("type-filter"),
+      statusFilter: document.getElementById("status-filter"),
+
+      filterProgressLabel: document.getElementById("filter-progress-label"),
+      filterProgressText: document.getElementById("filter-progress-text"),
+      filterProgressBar: document.getElementById("filter-progress-bar"),
+
+      filteredCountLabel: document.getElementById("filtered-count-label"),
+      chunkTabs: document.getElementById("chunk-tabs"),
+      questionGrid: document.getElementById("question-grid"),
+      emptyFilterMsg: document.getElementById("empty-filter-msg"),
+
+      qNumberBadge: document.getElementById("q-number-badge"),
+      qTypeBadge: document.getElementById("q-type-badge"),
+      qChapterBadge: document.getElementById("q-chapter-badge"),
+      qText: document.getElementById("q-text"),
+      optionsContainer: document.getElementById("options-container"),
+      explanationBox: document.getElementById("explanation-box"),
+      resultIcon: document.getElementById("result-icon"),
+      resultTitle: document.getElementById("result-title"),
+      correctLetterPill: document.getElementById("correct-letter-pill"),
+      explanationText: document.getElementById("explanation-text"),
+
+      prevBtn: document.getElementById("prev-btn"),
+      nextBtn: document.getElementById("next-btn"),
+      nextUnansweredBtn: document.getElementById("next-unanswered-btn"),
+
+      mobileDrawerBtn: document.getElementById("mobile-drawer-btn"),
+      closeDrawerBtn: document.getElementById("close-drawer-btn"),
+      sidebarDrawer: document.getElementById("sidebar-drawer"),
+      drawerBackdrop: document.getElementById("drawer-backdrop"),
+
+      resetBtn: document.getElementById("reset-btn"),
+      resetModal: document.getElementById("reset-modal"),
+      cancelResetBtn: document.getElementById("cancel-reset-btn"),
+      confirmResetBtn: document.getElementById("confirm-reset-btn"),
+      toastMsg: document.getElementById("toast-msg")
+    };
+
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    function showToast(message) {
+      els.toastMsg.textContent = message;
+      els.toastMsg.classList.remove("hidden");
+      clearTimeout(els.toastMsg._timer);
+      els.toastMsg._timer = setTimeout(() => {
+        els.toastMsg.classList.add("hidden");
+      }, 2400);
+    }
+
+    // Lọc danh sách câu hỏi theo cả 3 tiêu chí: Chương + Dạng bài + Trạng thái
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.chapterFilter !== "all" && q.chapter !== state.chapterFilter) return false;
+        if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
+
+        const ans = state.answers[q.id];
+        if (state.statusFilter === "unanswered") return ans === undefined;
+        if (state.statusFilter === "wrong") return ans !== undefined && ans !== q.correct;
+        if (state.statusFilter === "correct") return ans !== undefined && ans === q.correct;
+
+        return true;
+      });
+    }
+
+    // Cập nhật thống kê điểm số & thanh tiến độ
+    function updateStats() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let totalWrong = 0;
+
+      QUESTIONS.forEach((q) => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          totalAnswered++;
+          if (ans === q.correct) totalCorrect++;
+          else totalWrong++;
+        }
+      });
+
+      const totalUnanswered = QUESTIONS.length - totalAnswered;
+      const score10 = (totalCorrect / QUESTIONS.length) * 10;
+      const scoreStr = score10.toFixed(2).replace(".", ",");
+
+      els.statAnswered.textContent = `${totalAnswered}/${QUESTIONS.length}`;
+      els.statCorrect.textContent = totalCorrect;
+      els.statWrong.textContent = totalWrong;
+      els.statUnanswered.textContent = totalUnanswered;
+      els.statScore.textContent = scoreStr;
+
+      els.mStatAnswered.textContent = `${totalAnswered}/${QUESTIONS.length}`;
+      els.mStatCorrect.textContent = totalCorrect;
+      els.mStatWrong.textContent = totalWrong;
+      els.mStatUnanswered.textContent = totalUnanswered;
+      els.mStatScore.textContent = scoreStr;
+
+      // Tiến độ theo Chương + Dạng bài đang lọc
+      const scopePool = QUESTIONS.filter((q) => {
+        if (state.chapterFilter !== "all" && q.chapter !== state.chapterFilter) return false;
+        if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
+        return true;
+      });
+      const scopeAnswered = scopePool.filter((q) => state.answers[q.id] !== undefined).length;
+      const pct = scopePool.length > 0 ? Math.round((scopeAnswered / scopePool.length) * 100) : 0;
+
+      let label = "Tiến độ bộ lọc hiện tại";
+      if (state.chapterFilter === "all" && state.typeFilter === "all") label = "Tiến độ toàn bộ 500 câu";
+      else if (state.chapterFilter !== "all") label = `Tiến độ Chương ${state.chapterFilter}`;
+
+      els.filterProgressLabel.textContent = label;
+      els.filterProgressText.textContent = `${scopeAnswered} / ${scopePool.length} (${pct}%)`;
+      els.filterProgressBar.style.width = `${pct}%`;
+    }
+
+    // Render thanh chọn cụm 50 câu & lưới nút câu hỏi
+    function renderGrid() {
+      const filtered = getFilteredQuestions();
+      els.filteredCountLabel.textContent = `${filtered.length} câu`;
+      els.questionGrid.innerHTML = "";
+      els.chunkTabs.innerHTML = "";
+
+      if (filtered.length === 0) {
+        els.emptyFilterMsg.classList.remove("hidden");
+        return;
+      }
+      els.emptyFilterMsg.classList.add("hidden");
+
+      const currentQ = QUESTIONS[state.currentIndex];
+      const posInFiltered = filtered.findIndex((item) => item.id === currentQ.id);
+      const totalChunks = Math.ceil(filtered.length / CHUNK_SIZE);
+
+      // Đồng bộ cụm đang xem theo câu hiện tại nếu câu hiện tại nằm trong danh sách lọc
+      if (posInFiltered !== -1) {
+        state.activeChunk = Math.floor(posInFiltered / CHUNK_SIZE);
+      } else if (state.activeChunk >= totalChunks) {
+        state.activeChunk = 0;
+      }
+
+      // Render các nút cụm 50 câu (1-50, 51-100, ...)
+      for (let c = 0; c < totalChunks; c++) {
+        const startIdx = c * CHUNK_SIZE;
+        const endIdx = Math.min(startIdx + CHUNK_SIZE, filtered.length);
+        const firstId = filtered[startIdx].id;
+        const lastId = filtered[endIdx - 1].id;
+
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.textContent = `${firstId}–${lastId}`;
+        const isSelected = c === state.activeChunk;
+        tab.className = isSelected
+          ? "px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold shadow-2xs transition"
+          : "px-2 py-1 rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-semibold transition";
+
+        tab.addEventListener("click", () => {
+          state.activeChunk = c;
+          renderGrid();
+        });
+        els.chunkTabs.appendChild(tab);
+      }
+
+      // Render 50 câu thuộc cụm đang chọn
+      const start = state.activeChunk * CHUNK_SIZE;
+      const end = Math.min(start + CHUNK_SIZE, filtered.length);
+      const slice = filtered.slice(start, end);
+
+      const fragment = document.createDocumentFragment();
+      slice.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.dataset.qid = q.id;
+
+        const userAns = state.answers[q.id];
+        const isCurrent = currentQ && currentQ.id === q.id;
+
+        let baseClass = "h-9 rounded-xl text-xs font-bold transition flex items-center justify-center border ";
+
+        if (userAns === undefined) {
+          baseClass += isCurrent
+            ? "bg-indigo-50 text-indigo-700 border-indigo-600 ring-2 ring-indigo-600/30"
+            : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100";
+        } else if (userAns === q.correct) {
+          baseClass += isCurrent
+            ? "bg-emerald-600 text-white border-emerald-700 ring-2 ring-indigo-600"
+            : "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600";
+        } else {
+          baseClass += isCurrent
+            ? "bg-rose-600 text-white border-rose-700 ring-2 ring-indigo-600"
+            : "bg-rose-500 text-white border-rose-600 hover:bg-rose-600";
+        }
+
+        btn.className = baseClass;
+        btn.addEventListener("click", () => {
+          state.currentIndex = q.id - 1;
+          saveProgress();
+          renderAll();
+          closeMobileDrawer();
+        });
+
+        fragment.appendChild(btn);
+      });
+
+      els.questionGrid.appendChild(fragment);
+    }
+
+    // Render nội dung câu hỏi hiện tại
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      if (!q) return;
+
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      els.qNumberBadge.textContent = `Câu ${q.id} / ${QUESTIONS.length}`;
+      els.qChapterBadge.textContent = CHAPTER_NAMES[q.chapter] || `Chương ${q.chapter}`;
+
+      if (q.type === "equation") {
+        els.qTypeBadge.textContent = "Phương trình hóa học";
+        els.qTypeBadge.className = "px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold";
+      } else {
+        els.qTypeBadge.textContent = "Bài tập tính toán";
+        els.qTypeBadge.className = "px-2.5 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold";
+      }
+
+      els.qText.textContent = q.question;
+
+      // Render 4 phương án lựa chọn
+      els.optionsContainer.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const letter = OPTION_LETTERS[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cardClass = "w-full text-left p-4 sm:p-4.5 rounded-2xl border-2 transition-all flex items-start gap-3.5 ";
+        let badgeClass = "w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ";
+        let statusTag = "";
+
+        if (!isAnswered) {
+          cardClass += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 active:scale-[0.995] cursor-pointer";
+          badgeClass += "bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white";
+        } else {
+          if (idx === q.correct) {
+            cardClass += "border-emerald-500 bg-emerald-50/85 text-emerald-950 shadow-2xs";
+            badgeClass += "bg-emerald-600 text-white";
+            statusTag = `<span class="ml-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">Đáp án đúng</span>`;
+          } else if (idx === userAns) {
+            cardClass += "border-rose-500 bg-rose-50/85 text-rose-950";
+            badgeClass += "bg-rose-600 text-white";
+            statusTag = `<span class="ml-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-600 text-white">Bạn chọn</span>`;
+          } else {
+            cardClass += "border-slate-200/70 bg-slate-50/50 text-slate-400 opacity-75";
+            badgeClass += "bg-slate-200/70 text-slate-400";
+          }
+        }
+
+        btn.className = `group ${cardClass}`;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="chem-eq text-sm sm:text-base font-medium leading-relaxed pt-0.5 flex-1">${optText}</span>
+          ${statusTag}
+        `;
+
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectOption(idx));
+        }
+
+        els.optionsContainer.appendChild(btn);
+      });
+
+      // Khung lời giải chi tiết từng bước
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        els.explanationBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+
+        if (isCorrect) {
+          els.explanationBox.classList.add("bg-emerald-50", "border-emerald-200");
+          els.resultIcon.className = "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 font-bold text-white bg-emerald-600";
+          els.resultIcon.textContent = "✓";
+          els.resultTitle.className = "font-bold text-sm sm:text-base text-emerald-800";
+          els.resultTitle.textContent = "Chính xác! Lời giải hoàn toàn khớp.";
+          els.correctLetterPill.className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200";
+        } else {
+          els.explanationBox.classList.add("bg-rose-50", "border-rose-200");
+          els.resultIcon.className = "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 font-bold text-white bg-rose-600";
+          els.resultIcon.textContent = "✕";
+          els.resultTitle.className = "font-bold text-sm sm:text-base text-rose-800";
+          els.resultTitle.textContent = `Chưa chính xác! Bạn đã chọn ${OPTION_LETTERS[userAns]}.`;
+          els.correctLetterPill.className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white text-emerald-700 border border-emerald-300";
+        }
+
+        els.correctLetterPill.textContent = `Đáp án đúng: ${OPTION_LETTERS[q.correct]}`;
+        // Hiển thị từng dòng giải rõ ràng
+        els.explanationText.innerHTML = q.explanation
+          .split("\n")
+          .map((line) => `<p class="chem-eq">${line}</p>`)
+          .join("");
+      } else {
+        els.explanationBox.classList.add("hidden");
+      }
+
+      // Trạng thái nút Câu trước / Câu tiếp theo
+      const filtered = getFilteredQuestions();
+      const posInFiltered = filtered.findIndex((item) => item.id === q.id);
+
+      if (filtered.length > 0 && posInFiltered !== -1) {
+        els.prevBtn.disabled = posInFiltered === 0;
+        els.nextBtn.disabled = posInFiltered === filtered.length - 1;
+      } else {
+        els.prevBtn.disabled = state.currentIndex === 0;
+        els.nextBtn.disabled = state.currentIndex === QUESTIONS.length - 1;
+      }
+    }
+
+    function selectOption(optionIndex) {
+      const q = QUESTIONS[state.currentIndex];
+      if (!q || state.answers[q.id] !== undefined) return;
+
+      state.answers[q.id] = optionIndex;
+      saveProgress();
+      renderAll();
+    }
+
+    function navigateStep(delta) {
+      const filtered = getFilteredQuestions();
+      const currentQ = QUESTIONS[state.currentIndex];
+
+      if (filtered.length > 0) {
+        const pos = filtered.findIndex((item) => item.id === currentQ.id);
+        if (pos !== -1) {
+          const targetPos = pos + delta;
+          if (targetPos >= 0 && targetPos < filtered.length) {
+            state.currentIndex = filtered[targetPos].id - 1;
+            saveProgress();
+            renderAll();
+          }
+          return;
+        }
+      }
+
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        state.currentIndex = nextIdx;
+        saveProgress();
+        renderAll();
+      }
+    }
+
+    function goToNextUnanswered() {
+      const scopePool = QUESTIONS.filter((q) => {
+        if (state.chapterFilter !== "all" && q.chapter !== state.chapterFilter) return false;
+        if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
+        return true;
+      });
+      if (scopePool.length === 0) return;
+
+      const currentId = QUESTIONS[state.currentIndex].id;
+      const after = scopePool.find((q) => q.id > currentId && state.answers[q.id] === undefined);
+      const anyUnanswered = after || scopePool.find((q) => state.answers[q.id] === undefined);
+
+      if (anyUnanswered) {
+        if (state.statusFilter !== "all" && state.statusFilter !== "unanswered") {
+          state.statusFilter = "all";
+          els.statusFilter.value = "all";
+        }
+        state.currentIndex = anyUnanswered.id - 1;
+        saveProgress();
+        renderAll();
+      } else {
+        showToast("Bạn đã hoàn thành tất cả câu hỏi trong mục này!");
+      }
+    }
+
+    function renderAll() {
+      updateStats();
+      renderGrid();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // SỰ KIỆN GIAO DIỆN & PHÍM TẮT
+    // =========================================================================
+    function openMobileDrawer() {
+      els.sidebarDrawer.classList.remove("-translate-x-full");
+      els.drawerBackdrop.classList.remove("hidden");
+    }
+
+    function closeMobileDrawer() {
+      els.sidebarDrawer.classList.add("-translate-x-full");
+      els.drawerBackdrop.classList.add("hidden");
+    }
+
+    els.mobileDrawerBtn.addEventListener("click", openMobileDrawer);
+    els.closeDrawerBtn.addEventListener("click", closeMobileDrawer);
+    els.drawerBackdrop.addEventListener("click", closeMobileDrawer);
+
+    function handleFilterChange() {
+      state.chapterFilter = els.chapterFilter.value;
+      state.typeFilter = els.typeFilter.value;
+      state.statusFilter = els.statusFilter.value;
+      state.activeChunk = 0;
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0 && !filtered.some((q) => q.id === QUESTIONS[state.currentIndex].id)) {
+        state.currentIndex = filtered[0].id - 1;
+      } else if (filtered.length === 0) {
+        showToast("Không có câu hỏi nào khớp với điều kiện lọc vừa chọn.");
+      }
+      renderAll();
+    }
+
+    els.chapterFilter.addEventListener("change", handleFilterChange);
+    els.typeFilter.addEventListener("change", handleFilterChange);
+    els.statusFilter.addEventListener("change", handleFilterChange);
+
+    els.prevBtn.addEventListener("click", () => navigateStep(-1));
+    els.nextBtn.addEventListener("click", () => navigateStep(1));
+    els.nextUnansweredBtn.addEventListener("click", goToNextUnanswered);
+
+    els.resetBtn.addEventListener("click", () => {
+      els.resetModal.classList.remove("hidden");
+      els.resetModal.classList.add("flex");
+    });
+
+    els.cancelResetBtn.addEventListener("click", () => {
+      els.resetModal.classList.add("hidden");
+      els.resetModal.classList.remove("flex");
+    });
+
+    els.confirmResetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.chapterFilter = "all";
+      state.typeFilter = "all";
+      state.statusFilter = "all";
+      state.activeChunk = 0;
+
+      els.chapterFilter.value = "all";
+      els.typeFilter.value = "all";
+      els.statusFilter.value = "all";
+
+      saveProgress();
+      renderAll();
+      els.resetModal.classList.add("hidden");
+      els.resetModal.classList.remove("flex");
+      showToast("Đã đặt lại toàn bộ 500 câu hỏi!");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!els.resetModal.classList.contains("hidden")) return;
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+
+      const key = e.key.toUpperCase();
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigateStep(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigateStep(1);
+      } else if (key === "A" || key === "1") {
+        selectOption(0);
+      } else if (key === "B" || key === "2") {
+        selectOption(1);
+      } else if (key === "C" || key === "3") {
+        selectOption(2);
+      } else if (key === "D" || key === "4") {
+        selectOption(3);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

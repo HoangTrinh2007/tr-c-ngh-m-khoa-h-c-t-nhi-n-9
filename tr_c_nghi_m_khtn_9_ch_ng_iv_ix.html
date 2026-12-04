@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm KHTN 9 (Chương IV – Chương IX) | 200 Câu Hỏi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Tùy chỉnh thanh cuộn gọn gàng */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-explanation {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Thanh tiêu đề trên cùng -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          K9
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-slate-900 text-sm sm:text-base md:text-lg truncate">
+            Trắc Nghiệm Khoa Học Tự Nhiên 9 (Chương IV – IX)
+          </h1>
+          <p class="text-xs text-slate-500 truncate hidden sm:block">
+            Chương trình GDPT 2018 • 200 câu hỏi có đáp án & cách giải chi tiết
+          </p>
+        </div>
+      </div>
+
+      <!-- Thống kê nhanh trên Header -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden md:flex items-center gap-3 bg-slate-100 px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+          <span class="text-slate-600">Đã làm: <strong id="stat-answered" class="text-slate-900">0/200</strong></span>
+          <span class="text-slate-300">|</span>
+          <span class="text-emerald-600">Đúng: <strong id="stat-correct">0</strong></span>
+          <span class="text-rose-600">Sai: <strong id="stat-wrong">0</strong></span>
+          <span class="text-indigo-600">Chính xác: <strong id="stat-accuracy">0%</strong></span>
+        </div>
+
+        <!-- Nút mở bảng danh sách câu hỏi trên Mobile -->
+        <button
+          id="mobile-drawer-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs sm:text-sm font-semibold transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Bảng câu hỏi</span>
+        </button>
+
+        <!-- Nút làm lại -->
+        <button
+          id="reset-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-xs sm:text-sm font-semibold transition"
+          title="Xóa toàn bộ kết quả để làm lại từ đầu"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Làm lại</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh thống kê dành riêng cho Mobile -->
+    <div class="md:hidden bg-slate-50 border-t border-slate-200 px-4 py-1.5 flex items-center justify-between text-xs font-semibold">
+      <span class="text-slate-600">Đã làm: <strong id="m-stat-answered" class="text-slate-900">0/200</strong></span>
+      <span class="text-emerald-600">Đúng: <strong id="m-stat-correct">0</strong></span>
+      <span class="text-rose-600">Sai: <strong id="m-stat-wrong">0</strong></span>
+      <span class="text-indigo-600">Tỉ lệ: <strong id="m-stat-accuracy">0%</strong></span>
+    </div>
+  </header>
+
+  <!-- Bố cục chính toàn màn hình -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col lg:flex-row relative">
+
+    <!-- Lớp phủ nền cho Drawer Mobile -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- Cột bên trái: Bộ lọc chương + Bảng chọn câu hỏi nhanh -->
+    <aside
+      id="sidebar-drawer"
+      class="fixed lg:static inset-y-0 left-0 z-50 w-80 sm:w-96 lg:w-[360px] xl:w-[390px] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 lg:h-[calc(100vh-4rem)] lg:sticky lg:top-16"
+    >
+      <!-- Tiêu đề sidebar trên mobile -->
+      <div class="lg:hidden px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="font-bold text-slate-800 text-sm">Danh mục & Bảng câu hỏi</span>
+        <button id="close-drawer-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bộ lọc theo Chương & Trạng thái -->
+      <div class="p-4 border-b border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <label for="chapter-filter" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Lọc theo chương
+          </label>
+          <button
+            id="wrong-only-toggle"
+            type="button"
+            class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition flex items-center gap-1"
+          >
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span>Chỉ câu làm sai (<span id="wrong-count-badge">0</span>)</span>
+          </button>
+        </div>
+
+        <select
+          id="chapter-filter"
+          class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        >
+          <option value="all">Tất cả các chương (200 câu)</option>
+          <option value="IV">Chương IV: Alkane và Alkene (Câu 1 – 34)</option>
+          <option value="V">Chương V: Nguồn nhiên liệu (Câu 35 – 67)</option>
+          <option value="VI">Chương VI: Ethylic Alcohol & Acetic Acid (Câu 68 – 100)</option>
+          <option value="VII">Chương VII: Lipid và Carbohydrate (Câu 101 – 133)</option>
+          <option value="VIII">Chương VIII: Protein và Polymer (Câu 134 – 166)</option>
+          <option value="IX">Chương IX: Khai thác tài nguyên vỏ Trái Đất (Câu 167 – 200)</option>
+        </select>
+
+        <!-- Thanh tiến độ chương đang chọn -->
+        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+            <span id="filter-progress-label">Tiến độ toàn bộ</span>
+            <span id="filter-progress-text" class="text-indigo-600">0 / 200</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="filter-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chú thích màu sắc -->
+      <div class="px-4 py-2.5 bg-slate-50/70 border-b border-slate-200 flex items-center justify-between text-[11px] font-medium text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> Chưa làm</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-indigo-600 bg-indigo-50 inline-block"></span> Đang xem</span>
+      </div>
+
+      <!-- Lưới chọn câu hỏi nhanh -->
+      <div class="flex-1 overflow-y-auto p-4">
+        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2">
+          <!-- Render động các nút từ 1 đến 200 -->
+        </div>
+        <div id="empty-filter-msg" class="hidden text-center py-10 px-4">
+          <p class="text-sm font-semibold text-slate-600">Không có câu hỏi nào phù hợp bộ lọc!</p>
+          <p class="text-xs text-slate-400 mt-1">Bạn chưa làm sai câu nào trong mục này hoặc hãy chuyển bộ lọc khác.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Khu vực làm bài chính ở giữa -->
+    <main class="flex-1 flex flex-col min-w-0 p-4 sm:p-6 lg:p-8 xl:px-12 max-w-4xl mx-auto w-full">
+
+      <!-- Thẻ thông tin câu hỏi hiện tại -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 lg:p-8 flex-1 flex flex-col">
+
+        <!-- Nhãn chương + Số thứ tự câu + Gợi ý phím tắt -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-xs">
+              Câu 1 / 200
+            </span>
+            <span id="q-chapter-badge" class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold">
+              Chương IV: Alkane và Alkene
+            </span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400">
+            <span>Phím tắt:</span>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">A-D</kbd>
+            <span>chọn đáp án,</span>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">←</kbd>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">→</kbd>
+            <span>chuyển câu</span>
+          </div>
+        </div>
+
+        <!-- Nội dung câu hỏi -->
+        <div class="mb-6">
+          <h2 id="q-text" class="text-base sm:text-lg md:text-xl font-bold text-slate-900 leading-relaxed">
+            Đang tải nội dung câu hỏi...
+          </h2>
+        </div>
+
+        <!-- Danh sách 4 phương án A, B, C, D -->
+        <div id="options-container" class="space-y-3 mb-6">
+          <!-- Render động các nút lựa chọn -->
+        </div>
+
+        <!-- Khung phản hồi Đúng/Sai và Cách giải chi tiết -->
+        <div id="explanation-box" class="hidden rounded-2xl border p-4 sm:p-5 mb-6 animate-explanation">
+          <div class="flex items-start gap-3">
+            <div id="result-icon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 font-bold text-white">
+              ✓
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 id="result-title" class="font-bold text-sm sm:text-base">
+                  Chính xác!
+                </h3>
+                <span id="correct-letter-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white/80 border">
+                  Đáp án đúng: A
+                </span>
+              </div>
+              <div class="text-xs font-bold uppercase tracking-wider opacity-75 mb-1">
+                Cách giải chi tiết:
+              </div>
+              <p id="explanation-text" class="text-sm sm:text-[15px] leading-relaxed text-slate-800">
+                Lời giải chi tiết sẽ hiển thị tại đây.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh nút điều hướng dưới cùng của thẻ câu hỏi -->
+        <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button
+            id="prev-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Câu trước</span>
+          </button>
+
+          <button
+            id="next-unanswered-btn"
+            type="button"
+            class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition"
+            title="Chuyển nhanh tới câu chưa làm tiếp theo"
+          >
+            <span>Câu chưa làm tiếp theo</span>
+          </button>
+
+          <button
+            id="next-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span>Câu tiếp theo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Hộp thoại xác nhận làm lại (Thay thế confirm() theo chuẩn UI) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-explanation">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 mb-1">Làm lại toàn bộ 200 câu?</h3>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Tất cả đáp án bạn đã chọn và điểm thống kê hiện tại sẽ được đặt lại về 0. Bạn có chắc chắn muốn bắt đầu lại không?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          id="cancel-reset-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
+        >
+          Hủy bỏ
+        </button>
+        <button
+          id="confirm-reset-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition"
+        >
+          Đồng ý làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhỏ -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg">
+    Thông báo
+  </div>
+
+  <script>
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 200 CÂU HỎI KHTN 9 (CHƯƠNG IV ĐẾN CHƯƠNG IX)
+    // =========================================================================
+    const CHAPTER_NAMES = {
+      IV: "Chương IV: Alkane và Alkene",
+      V: "Chương V: Nguồn nhiên liệu",
+      VI: "Chương VI: Ethylic Alcohol và Acetic Acid",
+      VII: "Chương VII: Lipid và Carbohydrate",
+      VIII: "Chương VIII: Protein và Polymer",
+      IX: "Chương IX: Khai thác tài nguyên từ vỏ Trái Đất"
+    };
+
+    const QUESTIONS = [
+      // ==================== CHƯƠNG IV: ALKANE VÀ ALKENE (Câu 1 - Câu 34) ====================
+      {
+        id: 1, chapter: "IV",
+        question: "Hydrocarbon là hợp chất hữu cơ trong phân tử chỉ chứa các nguyên tố nào sau đây?",
+        options: ["Carbon và hydrogen.", "Carbon, hydrogen và oxygen.", "Carbon, hydrogen và nitrogen.", "Carbon và oxygen."],
+        correct: 0,
+        explanation: "Theo định nghĩa, hydrocarbon là những hợp chất hữu cơ mà phân tử chỉ được cấu tạo từ hai nguyên tố là carbon (C) và hydrogen (H)."
+      },
+      {
+        id: 2, chapter: "IV",
+        question: "Alkane là những hydrocarbon mạch hở, trong phân tử chỉ chứa:",
+        options: ["Liên kết đôi C=C.", "Liên kết ba C≡C.", "Các liên kết đơn C–C và C–H.", "Vòng benzene."],
+        correct: 2,
+        explanation: "Alkane là hydrocarbon no mạch hở, trong phân tử chỉ có các liên kết đơn bền vững giữa các nguyên tử carbon với nhau (C–C) và với hydrogen (C–H)."
+      },
+      {
+        id: 3, chapter: "IV",
+        question: "Công thức phân tử chung của dãy đồng đẳng alkane (với n ≥ 1) là:",
+        options: ["CₙH₂ₙ", "CₙH₂ₙ₊₂", "CₙH₂ₙ₋₂", "CₙH₂ₙ₋₆"],
+        correct: 1,
+        explanation: "Alkane mạch hở chỉ chứa liên kết đơn nên có công thức tổng quát là CₙH₂ₙ₊₂ (với n là số nguyên dương ≥ 1)."
+      },
+      {
+        id: 4, chapter: "IV",
+        question: "Chất đầu tiên, đơn giản nhất trong dãy đồng đẳng alkane là:",
+        options: ["Ethane (C₂H₆).", "Methane (CH₄).", "Propane (C₃H₈).", "Butane (C₄H₁₀)."],
+        correct: 1,
+        explanation: "Ứng với n = 1 trong công thức CₙH₂ₙ₊₂ ta thu được methane có công thức phân tử là CH₄."
+      },
+      {
+        id: 5, chapter: "IV",
+        question: "Công thức phân tử của methane là:",
+        options: ["C₂H₆", "C₃H₈", "CH₄", "C₄H₁₀"],
+        correct: 2,
+        explanation: "Methane gồm 1 nguyên tử C liên kết đơn với 4 nguyên tử H, công thức phân tử là CH₄."
+      },
+      {
+        id: 6, chapter: "IV",
+        question: "Phản ứng hóa học đặc trưng của các alkane là:",
+        options: ["Phản ứng cộng.", "Phản ứng thế.", "Phản ứng trùng hợp.", "Phản ứng tráng bạc."],
+        correct: 1,
+        explanation: "Do chỉ có các liên kết đơn bền vững, alkane khó tham gia phản ứng cộng mà đặc trưng là phản ứng thế nguyên tử H bằng nguyên tử halogen (như Cl₂, Br₂) khi chiếu sáng."
+      },
+      {
+        id: 7, chapter: "IV",
+        question: "Khi cho khí methane tác dụng với khí chlorine (Cl₂) có ánh sáng khuếch tán (tỉ lệ mol 1 : 1), sản phẩm thu được là:",
+        options: ["CH₂Cl₂ và HCl.", "CH₃Cl và HCl.", "CHCl₃ và HCl.", "CCl₄ và HCl."],
+        correct: 1,
+        explanation: "Phương trình hóa học (tỉ lệ 1 : 1): CH₄ + Cl₂ → (ánh sáng) CH₃Cl + HCl. Một nguyên tử H trong CH₄ bị thế bởi một nguyên tử Cl."
+      },
+      {
+        id: 8, chapter: "IV",
+        question: "Đốt cháy hoàn toàn bất kì alkane nào trong khí oxygen dư luôn tạo ra sản phẩm là:",
+        options: ["CO và H₂O.", "C và H₂O.", "CO₂ và H₂O.", "CO₂ và H₂."],
+        correct: 2,
+        explanation: "Phương trình tổng quát: CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → (t°) nCO₂ + (n+1)H₂O. Sản phẩm cháy hoàn toàn của hydrocarbon luôn là CO₂ và H₂O."
+      },
+      {
+        id: 9, chapter: "IV",
+        question: "Ở điều kiện thường, các alkane mạch thẳng từ C₁ đến C₄ tồn tại ở trạng thái nào?",
+        options: ["Rắn.", "Lỏng.", "Khí.", "Keo đặc."],
+        correct: 2,
+        explanation: "Các alkane từ CH₄ (C₁) đến C₄H₁₀ (C₄) có phân tử khối nhỏ nên ở điều kiện thường đều là chất khí không màu."
+      },
+      {
+        id: 10, chapter: "IV",
+        question: "Khí thiên nhiên và khí mỏ dầu có thành phần chính là:",
+        options: ["Ethane.", "Methane.", "Ethylene.", "Acetylene."],
+        correct: 1,
+        explanation: "Methane (CH₄) chiếm tỉ lệ lớn nhất (khoảng 70–95%) trong khí thiên nhiên và là thành phần chủ yếu của khí bùn ao, khí biogas."
+      },
+      {
+        id: 11, chapter: "IV",
+        question: "Alkene là những hydrocarbon mạch hở, trong phân tử có chứa:",
+        options: ["Một liên kết ba C≡C.", "Một liên kết đôi C=C.", "Toàn liên kết đơn.", "Hai liên kết đôi."],
+        correct: 1,
+        explanation: "Theo chương trình KHTN 9, alkene là những hydrocarbon mạch hở, trong phân tử có chứa một liên kết đôi C=C."
+      },
+      {
+        id: 12, chapter: "IV",
+        question: "Công thức phân tử chung của alkene mạch hở (với n ≥ 2) là:",
+        options: ["CₙH₂ₙ₊₂", "CₙH₂ₙ₋₂", "CₙH₂ₙ", "CₙH₂ₙ₊₁"],
+        correct: 2,
+        explanation: "Do có 1 liên kết đôi C=C (giảm 2 nguyên tử H so với alkane tương ứng), công thức chung của alkene là CₙH₂ₙ (n ≥ 2)."
+      },
+      {
+        id: 13, chapter: "IV",
+        question: "Alkene đơn giản nhất là ethylene (ethene), có công thức phân tử là:",
+        options: ["C₂H₆", "C₂H₄", "C₂H₂", "C₃H₆"],
+        correct: 1,
+        explanation: "Ứng với n = 2 trong CₙH₂ₙ, alkene đầu tiên là ethylene có công thức phân tử C₂H₄ (công thức cấu tạo: CH₂=CH₂)."
+      },
+      {
+        id: 14, chapter: "IV",
+        question: "Liên kết đôi C=C trong phân tử alkene có đặc điểm cấu tạo gồm:",
+        options: ["Hai liên kết kém bền như nhau.", "Một liên kết bền và một liên kết kém bền (dễ đứt ra trong phản ứng cộng).", "Hai liên kết bền như nhau.", "Một liên kết đơn và một liên kết ion."],
+        correct: 1,
+        explanation: "Trong liên kết đôi C=C có một liên kết bền và một liên kết kém bền. Khi tham gia phản ứng cộng hoặc trùng hợp, liên kết kém bền dễ dàng bị đứt ra."
+      },
+      {
+        id: 15, chapter: "IV",
+        question: "Phản ứng hóa học đặc trưng của alkene là:",
+        options: ["Phản ứng thế.", "Phản ứng cộng.", "Phản ứng thủy phân.", "Phản ứng ester hóa."],
+        correct: 1,
+        explanation: "Nhờ có liên kết đôi C=C chứa một liên kết kém bền, alkene dễ dàng tham gia phản ứng cộng với Br₂, H₂,... và phản ứng trùng hợp."
+      },
+      {
+        id: 16, chapter: "IV",
+        question: "Dấu hiệu nhận biết khi dẫn từ từ khí ethylene vào dung dịch bromine (Br₂) màu vàng cam là:",
+        options: ["Xuất hiện kết tủa trắng.", "Dung dịch bromine bị nhạt màu hoặc mất màu.", "Có khí màu nâu đỏ thoát ra.", "Dung dịch chuyển sang màu xanh lam."],
+        correct: 1,
+        explanation: "Ethylene cộng hợp với bromine theo tỉ lệ 1 : 1 tạo thành dibromoethane không màu: CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br, làm dung dịch Br₂ mất màu."
+      },
+      {
+        id: 17, chapter: "IV",
+        question: "Sản phẩm tạo thành khi cho ethylene tác dụng với dung dịch bromine là:",
+        options: ["C₂H₅Br", "C₂H₄Br₂", "C₂H₃Br", "CH₃Br"],
+        correct: 1,
+        explanation: "Phương trình phản ứng cộng: C₂H₄ + Br₂ → C₂H₄Br₂ (1,2-dibromoethane)."
+      },
+      {
+        id: 18, chapter: "IV",
+        question: "Phản ứng trùng hợp nhiều phân tử ethylene ở nhiệt độ, áp suất và xúc tác thích hợp tạo ra:",
+        options: ["Poly(vinyl chloride) (PVC).", "Polyethylene (PE).", "Polystyrene (PS).", "Tinh bột."],
+        correct: 1,
+        explanation: "Phương trình trùng hợp: nCH₂=CH₂ → (t°, p, xt) (–CH₂–CH₂–)ₙ. Sản phẩm là nhựa polyethylene (PE)."
+      },
+      {
+        id: 19, chapter: "IV",
+        question: "Ứng dụng nào sau đây KHÔNG phải của ethylene?",
+        options: ["Sản xuất nhựa PE.", "Kích thích trái cây mau chín.", "Điều chế ethylic alcohol.", "Làm nhiên liệu khí đốt dân dụng chủ yếu thay thế khí gas."],
+        correct: 3,
+        explanation: "Ethylene dùng để sản xuất nhựa PE, điều chế ethylic alcohol, acetic acid và kích thích quả mau chín; không dùng làm khí đốt dân dụng đại trà như gas (propane/butane)."
+      },
+      {
+        id: 20, chapter: "IV",
+        question: "Propane và propene lần lượt có công thức phân tử là:",
+        options: ["C₃H₈ và C₃H₆.", "C₃H₆ và C₃H₈.", "C₂H₆ và C₂H₄.", "C₄H₁₀ và C₄H₈."],
+        correct: 0,
+        explanation: "Propane là alkane có 3 nguyên tử C nên công thức là C₃H₈; propene là alkene có 3 nguyên tử C nên công thức là C₃H₆."
+      },
+      {
+        id: 21, chapter: "IV",
+        question: "Để phân biệt khí methane (CH₄) và khí ethylene (C₂H₄) đựng trong hai lọ mất nhãn, ta dùng thuốc thử nào sau đây?",
+        options: ["Nước vôi trong.", "Dung dịch bromine (Br₂).", "Quỳ tím ẩm.", "Dung dịch NaCl."],
+        correct: 1,
+        explanation: "Dẫn từng khí qua dung dịch Br₂: khí làm mất màu dung dịch Br₂ là ethylene (C₂H₄), khí không làm mất màu dung dịch Br₂ là methane (CH₄)."
+      },
+      {
+        id: 22, chapter: "IV",
+        question: "Đốt cháy hoàn toàn 0,1 mol CH₄ trong khí oxygen dư thu được số mol CO₂ là:",
+        options: ["0,1 mol.", "0,2 mol.", "0,05 mol.", "0,3 mol."],
+        correct: 0,
+        explanation: "Phương trình: CH₄ + 2O₂ → (t°) CO₂ + 2H₂O. Theo tỉ lệ mol 1 : 1, số mol CO₂ tạo thành bằng số mol CH₄ = 0,1 mol."
+      },
+      {
+        id: 23, chapter: "IV",
+        question: "Khi đốt cháy hoàn toàn một alkane bất kì, mối quan hệ giữa số mol H₂O và số mol CO₂ luôn là:",
+        options: ["n(H₂O) < n(CO₂)", "n(H₂O) = n(CO₂)", "n(H₂O) > n(CO₂)", "n(H₂O) = 0,5 · n(CO₂)"],
+        correct: 2,
+        explanation: "Từ phương trình CₙH₂ₙ₊₂ → nCO₂ + (n+1)H₂O, ta luôn có n + 1 > n nên số mol H₂O luôn lớn hơn số mol CO₂."
+      },
+      {
+        id: 24, chapter: "IV",
+        question: "Khi đốt cháy hoàn toàn một alkene mạch hở, mối quan hệ giữa số mol H₂O và số mol CO₂ luôn là:",
+        options: ["n(H₂O) > n(CO₂)", "n(H₂O) = n(CO₂)", "n(H₂O) < n(CO₂)", "n(H₂O) = 2 · n(CO₂)"],
+        correct: 1,
+        explanation: "Từ phương trình CₙH₂ₙ + (3n/2)O₂ → (t°) nCO₂ + nH₂O, hệ số của CO₂ và H₂O đều bằng n nên n(H₂O) = n(CO₂)."
+      },
+      {
+        id: 25, chapter: "IV",
+        question: "Công thức cấu tạo thu gọn của ethane là:",
+        options: ["CH₃–CH₃", "CH₂=CH₂", "CH≡CH", "CH₃–CH₂–CH₃"],
+        correct: 0,
+        explanation: "Ethane có công thức phân tử C₂H₆, gồm 2 nhóm –CH₃ liên kết đơn với nhau: CH₃–CH₃."
+      },
+      {
+        id: 26, chapter: "IV",
+        question: "Công thức cấu tạo thu gọn của propene là:",
+        options: ["CH₃–CH₂–CH₃", "CH₂=CH–CH₃", "CH≡C–CH₃", "CH₂=CH₂"],
+        correct: 1,
+        explanation: "Propene có 3 nguyên tử carbon và 1 liên kết đôi C=C ở đầu mạch: CH₂=CH–CH₃ (C₃H₆)."
+      },
+      {
+        id: 27, chapter: "IV",
+        question: "Khí biogas được tạo ra từ quá trình ủ phân hủy chất thải hữu cơ trong hầm kín có thành phần chính là:",
+        options: ["CH₄", "C₂H₄", "CO", "SO₂"],
+        correct: 0,
+        explanation: "Quá trình phân hủy kị khí chất hữu cơ sinh ra hỗn hợp khí biogas chứa chủ yếu là khí methane (CH₄), dùng làm nhiên liệu đun nấu rất hiệu quả."
+      },
+      {
+        id: 28, chapter: "IV",
+        question: "Vì sao không nên thải bừa bãi túi nilon làm từ nhựa PE ra môi trường đất và nước?",
+        options: ["Làm tăng độ màu mỡ của đất.", "Nhựa PE rất khó phân hủy sinh học, gây ô nhiễm môi trường và hại sinh vật.", "Làm giảm nhiệt độ Trái Đất.", "Giúp cây trồng quang hợp mạnh hơn."],
+        correct: 1,
+        explanation: "Nhựa PE có mạch carbon bền vững, mất hàng trăm năm mới phân hủy nên gây ô nhiễm đất, tắc nghẽn cống rãnh và đe dọa sinh vật biển."
+      },
+      {
+        id: 29, chapter: "IV",
+        question: "Khi cho khí ethylene tác dụng với khí hydrogen (xúc tác Ni, đun nóng), sản phẩm thu được là:",
+        options: ["Methane.", "Ethane.", "Acetylene.", "Propane."],
+        correct: 1,
+        explanation: "Phương trình phản ứng cộng hydrogen: CH₂=CH₂ + H₂ → (Ni, t°) CH₃–CH₃ (ethane)."
+      },
+      {
+        id: 30, chapter: "IV",
+        question: "Thể tích khí O₂ (ở đkc, 1 mol khí = 24,79 L) cần dùng để đốt cháy hoàn toàn 24,79 L khí C₂H₄ (đkc) là:",
+        options: ["24,79 L.", "49,58 L.", "74,37 L.", "99,16 L."],
+        correct: 2,
+        explanation: "n(C₂H₄) = 24,79 / 24,79 = 1 mol. Phương trình: C₂H₄ + 3O₂ → (t°) 2CO₂ + 2H₂O. Số mol O₂ = 3 × 1 = 3 mol → V(O₂) = 3 × 24,79 = 74,37 L."
+      },
+      {
+        id: 31, chapter: "IV",
+        question: "Alkane có khối lượng mol phân tử bằng 30 g/mol là:",
+        options: ["Methane.", "Ethane.", "Propane.", "Butane."],
+        correct: 1,
+        explanation: "Ta có M = 14n + 2 = 30 ⇒ 14n = 28 ⇒ n = 2. Công thức phân tử là C₂H₆ (ethane)."
+      },
+      {
+        id: 32, chapter: "IV",
+        question: "Alkene có khối lượng mol phân tử bằng 42 g/mol là:",
+        options: ["Ethylene.", "Propene.", "Butene.", "Pentene."],
+        correct: 1,
+        explanation: "Ta có M = 14n = 42 ⇒ n = 3. Công thức phân tử là C₃H₆ (propene)."
+      },
+      {
+        id: 33, chapter: "IV",
+        question: "Phát biểu nào sau đây đúng về tính chất vật lí chung của alkane và alkene?",
+        options: ["Đều tan rất tốt trong nước.", "Đều không tan hoặc ít tan trong nước, nhẹ hơn nước và tan tốt trong dung môi hữu cơ.", "Đều có màu vàng và mùi hắc.", "Đều dẫn điện tốt ở trạng thái lỏng."],
+        correct: 1,
+        explanation: "Alkane và alkene là các hợp chất không phân cực nên hầu như không tan trong nước, nhẹ hơn nước và tan tốt trong các dung môi hữu cơ."
+      },
+      {
+        id: 34, chapter: "IV",
+        question: "Để làm mất màu hoàn toàn dung dịch chứa 0,1 mol Br₂, số mol khí ethylene cần dùng tối thiểu là:",
+        options: ["0,05 mol.", "0,1 mol.", "0,2 mol.", "0,3 mol."],
+        correct: 1,
+        explanation: "Theo phương trình: C₂H₄ + Br₂ → C₂H₄Br₂, tỉ lệ phản ứng là 1 : 1 nên n(C₂H₄) = n(Br₂) = 0,1 mol."
+      },
+
+      // ==================== CHƯƠNG V: NGUỒN NHIÊN LIỆU (Câu 35 - Câu 67) ====================
+      {
+        id: 35, chapter: "V",
+        question: "Nhiên liệu là những chất cháy được, khi cháy tỏa ra:",
+        options: ["Nhiệt và ánh sáng.", "Khói và bụi mịn.", "Dòng điện xoay chiều.", "Từ trường mạnh."],
+        correct: 0,
+        explanation: "Nhiên liệu là các chất cháy được (như than, củi, xăng, dầu, gas...), khi cháy tỏa nhiều nhiệt và phát sáng, dùng để cung cấp năng lượng."
+      },
+      {
+        id: 36, chapter: "V",
+        question: "Dựa vào trạng thái tồn tại ở điều kiện thường, nhiên liệu được phân loại thành:",
+        options: ["Nhiên liệu rắn, nhiên liệu lỏng, nhiên liệu khí.", "Nhiên liệu hữu cơ và nhiên liệu vô cơ.", "Nhiên liệu dẫn điện và cách điện.", "Nhiên liệu kim loại và phi kim."],
+        correct: 0,
+        explanation: "Theo trạng thái vật lí, nhiên liệu gồm 3 nhóm: rắn (than, củi), lỏng (xăng, dầu hỏa, diesel, cồn) và khí (khí thiên nhiên, LPG, biogas)."
+      },
+      {
+        id: 37, chapter: "V",
+        question: "Than mỏ, dầu mỏ và khí thiên nhiên thuộc nhóm nhiên liệu nào?",
+        options: ["Nhiên liệu tái tạo nhanh.", "Nhiên liệu hóa thạch.", "Nhiên liệu sinh học.", "Nhiên liệu hạt nhân."],
+        correct: 1,
+        explanation: "Than mỏ, dầu mỏ và khí thiên nhiên được hình thành từ xác sinh vật bị vùi lấp qua hàng triệu năm nên được gọi là nhiên liệu hóa thạch."
+      },
+      {
+        id: 38, chapter: "V",
+        question: "Thành phần hóa học chủ yếu của dầu mỏ tự nhiên là hỗn hợp phức tạp của nhiều loại:",
+        options: ["Muối vô cơ.", "Hydrocarbon và một lượng nhỏ các hợp chất hữu cơ khác.", "Acid vô cơ mạnh.", "Kim loại kiềm."],
+        correct: 1,
+        explanation: "Dầu mỏ là chất lỏng sánh, màu nâu đen, không tan trong nước, thành phần chủ yếu là hỗn hợp nhiều hydrocarbon thuộc các dãy khác nhau."
+      },
+      {
+        id: 39, chapter: "V",
+        question: "Trong công nghiệp lọc dầu, để tách dầu mỏ thành các phân đoạn khác nhau (khí, xăng, dầu hỏa, diesel...) dựa vào sự khác nhau về nhiệt độ sôi, người ta dùng phương pháp:",
+        options: ["Lọc qua màng.", "Chưng cất phân đoạn.", "Chiết lỏng – lỏng.", "Kết tinh phân đoạn."],
+        correct: 1,
+        explanation: "Các hydrocarbon trong dầu mỏ có nhiệt độ sôi khác nhau nên được tách riêng bằng tháp chưng cất phân đoạn."
+      },
+      {
+        id: 40, chapter: "V",
+        question: "Khí mỏ dầu (khí đồng hành) khai thác cùng với dầu mỏ có thành phần chính là:",
+        options: ["CO₂.", "Methane và các alkane mạch ngắn (C₂H₆, C₃H₈, C₄H₁₀).", "SO₂.", "NH₃."],
+        correct: 1,
+        explanation: "Khí mỏ dầu có thành phần tương tự khí thiên nhiên, chủ yếu là methane (khoảng 50–75%) cùng với ethane, propane, butane."
+      },
+      {
+        id: 41, chapter: "V",
+        question: "Nhiên liệu nào sau đây thuộc loại nhiên liệu rắn?",
+        options: ["Xăng RON 95.", "Dầu diesel.", "Than đá.", "Khí hóa lỏng (LPG)."],
+        correct: 2,
+        explanation: "Than đá, than nâu, than bùn, củi gỗ là các nhiên liệu rắn."
+      },
+      {
+        id: 42, chapter: "V",
+        question: "Nhiên liệu nào sau đây thuộc loại nhiên liệu lỏng?",
+        options: ["Than cốc.", "Củi khô.", "Xăng.", "Khí thiên nhiên."],
+        correct: 2,
+        explanation: "Xăng, dầu hỏa, dầu diesel, ethanol là các nhiên liệu ở trạng thái lỏng."
+      },
+      {
+        id: 43, chapter: "V",
+        question: "Nhiên liệu nào sau đây thuộc loại nhiên liệu khí?",
+        options: ["Dầu hỏa.", "Than bùn.", "Khí thiên nhiên (CNG/LNG).", "Nhựa đường."],
+        correct: 2,
+        explanation: "Khí thiên nhiên (CNG, LNG), khí mỏ dầu, khí biogas là các nhiên liệu ở trạng thái khí."
+      },
+      {
+        id: 44, chapter: "V",
+        question: "Việc đốt cháy nhiên liệu hóa thạch không hoàn toàn hoặc chứa tạp chất sulfur sinh ra những khí độc hại nào?",
+        options: ["CO, SO₂.", "N₂, O₂.", "He, Ne.", "H₂, Ar."],
+        correct: 0,
+        explanation: "Cháy thiếu oxygen tạo khí độc CO; đốt nhiên liệu lẫn lưu huỳnh (S) tạo khí SO₂ gây hại đường hô hấp và gây mưa acid."
+      },
+      {
+        id: 45, chapter: "V",
+        question: "Khí SO₂ và các oxide của nitrogen (NOₓ) thải ra từ quá trình đốt nhiên liệu hóa thạch là nguyên nhân chính gây ra hiện tượng:",
+        options: ["Mưa acid.", "Nhật thực toàn phần.", "Thủy triều lên xuống.", "Động đất."],
+        correct: 0,
+        explanation: "SO₂ và NOₓ kết hợp với hơi nước và oxygen trong khí quyển tạo thành H₂SO₄ và HNO₃ rơi xuống theo nước mưa gây mưa acid."
+      },
+      {
+        id: 46, chapter: "V",
+        question: "Khí nào sau đây là khí nhà kính chủ yếu sinh ra từ hoạt động đốt cháy nhiên liệu hóa thạch?",
+        options: ["CO₂", "H₂", "Ar", "He"],
+        correct: 0,
+        explanation: "Khí carbon dioxide (CO₂) sinh ra ồ ạt từ việc đốt than, xăng, dầu làm gia tăng hiệu ứng nhà kính, gây biến đổi khí hậu toàn cầu."
+      },
+      {
+        id: 47, chapter: "V",
+        question: "Biện pháp nào sau đây giúp sử dụng nhiên liệu an toàn, hiệu quả và tiết kiệm trong gia đình?",
+        options: ["Đốt than tổ ong trong phòng ngủ đóng kín cửa.", "Cung cấp đủ không khí (oxygen) cho quá trình cháy, điều chỉnh ngọn lửa vừa đủ và tắt bếp khi không sử dụng.", "Luôn bật lửa lớn tối đa cho mọi món nấu.", "Đặt bình gas sát cạnh bếp than đang cháy."],
+        correct: 1,
+        explanation: "Cung cấp đủ oxygen giúp nhiên liệu cháy hoàn toàn, tỏa nhiều nhiệt nhất, tránh tạo khí độc CO và tiết kiệm nhiên liệu."
+      },
+      {
+        id: 48, chapter: "V",
+        question: "Khi đun nấu bằng bếp gas, nếu thấy ngọn lửa có màu vàng đỏ, nhiều khói và làm đen đáy nồi thì nguyên nhân chính là:",
+        options: ["Thiếu không khí (oxygen) nên gas cháy không hoàn toàn tạo muội than.", "Thừa quá nhiều oxygen.", "Bình gas bị đóng băng.", "Nước trong nồi quá lạnh."],
+        correct: 0,
+        explanation: "Khi thiếu oxygen, hydrocarbon cháy không hoàn toàn tạo ra muội than (C) phát sáng vàng đỏ và bám đen đáy nồi. Cần chỉnh lại khe lấy gió của bếp."
+      },
+      {
+        id: 49, chapter: "V",
+        question: "Nhiên liệu sinh học (như xăng sinh học E5, biodiesel) có ưu điểm nổi bật nào so với nhiên liệu hóa thạch?",
+        options: ["Hoàn toàn không sinh ra CO₂ khi cháy.", "Được sản xuất từ nguồn sinh khối tái tạo, cháy sạch hơn và góp phần giảm phát thải khí nhà kính.", "Không bao giờ bắt lửa.", "Có thể uống thay nước."],
+        correct: 1,
+        explanation: "Nhiên liệu sinh học có nguồn gốc thực vật/động vật tái tạo được, giúp giảm phụ thuộc vào dầu mỏ và giảm ô nhiễm khí thải."
+      },
+      {
+        id: 50, chapter: "V",
+        question: "Xăng sinh học E5 là hỗn hợp nhiên liệu gồm:",
+        options: ["5% thể tích ethanol sinh học và 95% thể tích xăng khoáng truyền thống.", "95% thể tích ethanol và 5% xăng.", "5% nước cất và 95% xăng.", "50% ethanol và 50% dầu diesel."],
+        correct: 0,
+        explanation: "Kí hiệu E5 nghĩa là trong 100 thể tích xăng có 5% thể tích là cồn sinh học (ethanol) và 95% thể tích là xăng thông thường."
+      },
+      {
+        id: 51, chapter: "V",
+        question: "Các loại than mỏ được xếp theo thứ tự hàm lượng carbon tăng dần (và tuổi địa chất tăng dần) là:",
+        options: ["Than bùn → than nâu → than đá → than antraxit.", "Than antraxit → than đá → than nâu → than bùn.", "Than đá → than bùn → than nâu → than antraxit.", "Than nâu → than bùn → than đá → than antraxit."],
+        correct: 0,
+        explanation: "Quá trình biến đổi thực vật trong lòng đất tạo than theo thứ tự tăng dần hàm lượng carbon: than bùn → than nâu → than đá → than antraxit (than gầy)."
+      },
+      {
+        id: 52, chapter: "V",
+        question: "Khi xảy ra đám cháy nhỏ do xăng, dầu trên mặt đất, cách xử lí đúng và an toàn là:",
+        options: ["Xối thật nhiều nước máy vào đám cháy.", "Dùng bình chữa cháy bột/khí CO₂, phủ cát hoặc chăn dày thấm ướt để cách li oxygen.", "Dùng quạt điện thổi mạnh cho tắt lửa.", "Đổ thêm dầu hỏa vào."],
+        correct: 1,
+        explanation: "Phủ cát, chăn ướt hoặc phun CO₂/bột chữa cháy giúp ngăn cách xăng dầu với khí oxygen trong không khí, làm ngọn lửa tắt nhanh."
+      },
+      {
+        id: 53, chapter: "V",
+        question: "Tại sao KHÔNG được dùng nước thông thường để dập tắt đám cháy xăng, dầu?",
+        options: ["Vì nước phản ứng hóa học gây nổ với xăng.", "Vì xăng dầu nhẹ hơn nước và không tan trong nước nên nổi lên trên mặt nước, khiến đám cháy lan rộng hơn.", "Vì nước làm tăng nhiệt độ sôi của xăng.", "Vì nước biến xăng thành khí độc."],
+        correct: 1,
+        explanation: "Khối lượng riêng của xăng dầu nhỏ hơn nước (khoảng 0,7–0,85 g/cm³) và không tan trong nước nên nổi lên trên và tiếp tục cháy lan theo dòng nước."
+      },
+      {
+        id: 54, chapter: "V",
+        question: "Quá trình hình thành nhiên liệu hóa thạch trong tự nhiên diễn ra trong điều kiện nào?",
+        options: ["Vài ngày trong phòng thí nghiệm.", "Hàng triệu năm dưới tác dụng của nhiệt độ, áp suất cao và vi sinh vật trong lòng đất.", "Vài tuần ngoài ánh sáng mặt trời.", "Trong lò phản ứng hạt nhân."],
+        correct: 1,
+        explanation: "Xác động thực vật cổ đại bị vùi lấp sâu dưới các lớp trầm tích hàng triệu năm, chịu nhiệt độ và áp suất cao mới biến đổi thành than, dầu mỏ, khí đốt."
+      },
+      {
+        id: 55, chapter: "V",
+        question: "Đặc điểm nào sau đây đúng với nguồn nhiên liệu hóa thạch?",
+        options: ["Là nguồn tài nguyên vô tận.", "Là nguồn tài nguyên hữu hạn, không thể tái tạo trong thời gian ngắn.", "Không chứa nguyên tố carbon.", "Khi cháy không cần oxygen."],
+        correct: 1,
+        explanation: "Nhiên liệu hóa thạch mất hàng triệu năm để hình thành nên trữ lượng có hạn và đang dần cạn kiệt trước tốc độ khai thác hiện nay."
+      },
+      {
+        id: 56, chapter: "V",
+        question: "Khí gas dân dụng (LPG) vốn không mùi, nhưng khi đóng bình người ta thường pha thêm một lượng rất nhỏ chất tạo mùi hắc đặc trưng nhằm mục đích:",
+        options: ["Tăng nhiệt lượng khi đốt.", "Giúp con người dễ dàng phát hiện sớm khi khí gas bị rò rỉ để phòng tránh cháy nổ, ngạt khí.", "Làm giảm giá thành khí gas.", "Làm ngọn lửa có màu tím."],
+        correct: 1,
+        explanation: "Chất tạo mùi (thường là hợp chất chứa lưu huỳnh như ethanethiol) giúp cảnh báo khứu giác ngay khi rò rỉ một lượng gas rất nhỏ."
+      },
+      {
+        id: 57, chapter: "V",
+        question: "Phát biểu nào sau đây SAI?",
+        options: ["Tiết kiệm nhiên liệu giúp giảm chi phí sinh hoạt và giảm phát thải khí nhà kính.", "Phát triển điện mặt trời, điện gió là hướng đi bền vững.", "Đốt càng nhiều than đá thì không khí càng trong lành.", "Cần khóa van bình gas sau khi đun nấu xong."],
+        correct: 2,
+        explanation: "Đốt than đá sinh ra nhiều khí CO₂, SO₂, CO và bụi mịn gây ô nhiễm không khí nghiêm trọng chứ không làm không khí trong lành."
+      },
+      {
+        id: 58, chapter: "V",
+        question: "Sản phẩm nào sau đây KHÔNG thu được từ quá trình chế biến dầu mỏ?",
+        options: ["Xăng.", "Dầu diesel.", "Nhựa đường.", "Đường mía (saccharose)."],
+        correct: 3,
+        explanation: "Đường mía (saccharose) được chiết xuất từ cây mía hoặc củ cải đường, không liên quan đến dầu mỏ."
+      },
+      {
+        id: 59, chapter: "V",
+        question: "Khi đốt cháy hoàn toàn 1 mol khí propane (C₃H₈) trong oxygen dư thu được bao nhiêu mol khí CO₂?",
+        options: ["1 mol.", "2 mol.", "3 mol.", "4 mol."],
+        correct: 2,
+        explanation: "Phương trình: C₃H₈ + 5O₂ → (t°) 3CO₂ + 4H₂O. Đốt 1 mol C₃H₈ thu được 3 mol CO₂."
+      },
+      {
+        id: 60, chapter: "V",
+        question: "Vai trò chủ yếu của nhiên liệu trong đời sống và sản xuất hiện đại là:",
+        options: ["Cung cấp nhiệt năng và cơ năng/điện năng cho đun nấu, giao thông vận tải và công nghiệp.", "Thay thế hoàn toàn nguồn nước ngọt.", "Tạo ra tầng ozone bảo vệ Trái Đất.", "Làm tăng độ mặn của đại dương."],
+        correct: 0,
+        explanation: "Nhiên liệu là nguồn cung cấp năng lượng thiết yếu cho sưởi ấm, nấu ăn, vận hành động cơ xe cộ và các nhà máy nhiệt điện, luyện kim."
+      },
+      {
+        id: 61, chapter: "V",
+        question: "Đốt cháy hoàn toàn 0,2 mol khí ethane (C₂H₆) tạo ra số mol H₂O là:",
+        options: ["0,2 mol.", "0,4 mol.", "0,6 mol.", "0,8 mol."],
+        correct: 2,
+        explanation: "Phương trình: C₂H₆ + 3,5O₂ → (t°) 2CO₂ + 3H₂O. Số mol H₂O = 3 × n(C₂H₆) = 3 × 0,2 = 0,6 mol."
+      },
+      {
+        id: 62, chapter: "V",
+        question: "Khi đốt cháy than (chứa chủ yếu nguyên tố carbon) trong điều kiện cung cấp đủ khí oxygen, sản phẩm chính thu được là:",
+        options: ["CO₂", "CO", "CH₄", "H₂S"],
+        correct: 0,
+        explanation: "Khi đủ oxygen, carbon cháy hoàn toàn tạo khí carbon dioxide: C + O₂ → (t°) CO₂."
+      },
+      {
+        id: 63, chapter: "V",
+        question: "Vì sao sưởi ấm bằng than củi hoặc than tổ ong trong phòng kín dễ gây tử vong do ngộ độc khí CO?",
+        options: ["Khí CO có màu tím gây chói mắt.", "Khí CO không màu, không mùi, liên kết chặt với hemoglobin trong máu làm mất khả năng vận chuyển oxygen đi nuôi cơ thể.", "Khí CO làm đóng băng phổi.", "Khí CO nặng hơn đá nên đè lên người."],
+        correct: 1,
+        explanation: "CO không màu, không mùi nên nạn nhân không nhận biết được; CO kết hợp với hemoglobin bền gấp ~200 lần oxygen gây thiếu oxygen não và tử vong."
+      },
+      {
+        id: 64, chapter: "V",
+        question: "Hành động nào sau đây góp phần bảo vệ môi trường và tiết kiệm nhiên liệu?",
+        options: ["Ưu tiên đi bộ, xe đạp, phương tiện công cộng cho quãng đường phù hợp.", "Đốt rác thải nhựa ngoài trời.", "Chặt phá rừng tự nhiên lấy củi.", "Đổ dầu nhớt thải xuống cống thoát nước."],
+        correct: 0,
+        explanation: "Sử dụng phương tiện công cộng hoặc xe đạp giúp giảm tiêu thụ xăng dầu và giảm lượng khí thải CO₂, bụi mịn ra đô thị."
+      },
+      {
+        id: 65, chapter: "V",
+        question: "Trong tháp chưng cất phân đoạn dầu mỏ, phân đoạn nào có nhiệt độ sôi thấp nhất và bay lên đỉnh tháp trước tiên?",
+        options: ["Khí dầu mỏ (C₁ – C₄).", "Dầu hỏa.", "Dầu mazut.", "Nhựa đường."],
+        correct: 0,
+        explanation: "Các hydrocarbon mạch ngắn từ C₁ đến C₄ có phân tử khối nhỏ nhất nên nhiệt độ sôi thấp nhất, bay hơi lên đỉnh tháp trước."
+      },
+      {
+        id: 66, chapter: "V",
+        question: "Phần cặn nặng nhất còn lại ở đáy tháp sau khi chưng cất dầu mỏ ở áp suất thường được dùng để sản xuất:",
+        options: ["Nhựa đường rải đường giao thông và dầu bôi trơn.", "Khí bật lửa.", "Cồn y tế 70°.", "Nước tinh khiết."],
+        correct: 0,
+        explanation: "Cặn mazut tiếp tục được chưng cất chân không để thu dầu bôi trơn, parafin và nhựa đường (bitum) dùng trải mặt đường."
+      },
+      {
+        id: 67, chapter: "V",
+        question: "Lý do cấp thiết nhất thúc đẩy nhân loại chuyển dịch từ nhiên liệu hóa thạch sang năng lượng tái tạo (mặt trời, gió, sinh khối) là:",
+        options: ["Nhiên liệu hóa thạch đang cạn kiệt dần và việc đốt cháy chúng gây biến đổi khí hậu, ô nhiễm môi trường.", "Năng lượng tái tạo không cần bất kì thiết bị thu nhận nào.", "Nhiên liệu hóa thạch không thể cháy được nữa.", "Năng lượng mặt trời chỉ hoạt động vào ban đêm."],
+        correct: 0,
+        explanation: "Chuyển dịch sang năng lượng sạch, tái tạo giúp đảm bảo an ninh năng lượng lâu dài và giảm phát thải khí nhà kính bảo vệ Trái Đất."
+      },
+
+      // ==================== CHƯƠNG VI: ETHYLIC ALCOHOL VÀ ACETIC ACID (Câu 68 - Câu 100) ====================
+      {
+        id: 68, chapter: "VI",
+        question: "Công thức phân tử của ethylic alcohol (ethanol) là:",
+        options: ["CH₄O", "C₂H₆O", "C₂H₄O₂", "C₃H₈O"],
+        correct: 1,
+        explanation: "Ethylic alcohol có 2 nguyên tử C, 6 nguyên tử H và 1 nguyên tử O, công thức phân tử là C₂H₆O."
+      },
+      {
+        id: 69, chapter: "VI",
+        question: "Công thức cấu tạo thu gọn của ethylic alcohol là:",
+        options: ["CH₃–O–CH₃", "CH₃–CH₂–OH", "CH₃–COOH", "CH₂=CH–OH"],
+        correct: 1,
+        explanation: "Trong phân tử ethylic alcohol có một nguyên tử H liên kết với nguyên tử O tạo thành nhóm –OH: CH₃–CH₂–OH (hay C₂H₅OH)."
+      },
+      {
+        id: 70, chapter: "VI",
+        question: "Nhóm nguyên tử đặc trưng quyết định tính chất hóa học đặc trưng của ethylic alcohol là:",
+        options: ["–COOH", "–OH (nhóm hydroxyl)", "–CHO", "–NH₂"],
+        correct: 1,
+        explanation: "Nhóm hydroxyl (–OH) liên kết với gốc hydrocarbon no C₂H₅– gây ra tính chất hóa học đặc trưng của ethylic alcohol (như phản ứng với Na)."
+      },
+      {
+        id: 71, chapter: "VI",
+        question: "Ở điều kiện thường, ethylic alcohol nguyên chất có tính chất vật lí nào sau đây?",
+        options: ["Chất lỏng không màu, mùi đặc trưng, vị cay, nhẹ hơn nước và tan vô hạn trong nước.", "Chất lỏng màu nâu đỏ, không tan trong nước.", "Chất rắn màu trắng, vị chua.", "Chất khí không màu, nặng hơn nước."],
+        correct: 0,
+        explanation: "Ethylic alcohol là chất lỏng không màu, sôi ở 78,3 °C, nhẹ hơn nước (D ≈ 0,789 g/cm³) và hòa tan vô hạn trong nước theo bất kì tỉ lệ nào."
+      },
+      {
+        id: 72, chapter: "VI",
+        question: "Độ cồn 45° có ý nghĩa là:",
+        options: ["Có 45 g ethylic alcohol nguyên chất trong 100 mL dung dịch.", "Có 45 mL ethylic alcohol nguyên chất trong 100 mL dung dịch rượu ở 20 °C.", "Có 45 mL nước trong 100 mL ethylic alcohol.", "Nhiệt độ sôi của dung dịch là 45 °C."],
+        correct: 1,
+        explanation: "Độ cồn là số mililít (mL) ethylic alcohol nguyên chất có trong 100 mL dung dịch ở 20 °C."
+      },
+      {
+        id: 73, chapter: "VI",
+        question: "Thể tích ethylic alcohol nguyên chất có trong 200 mL dung dịch cồn 70° là:",
+        options: ["70 mL.", "140 mL.", "100 mL.", "20 mL."],
+        correct: 1,
+        explanation: "Áp dụng công thức: V(alcohol) = (V(dung dịch) × Độ cồn) / 100 = (200 × 70) / 100 = 140 mL."
+      },
+      {
+        id: 74, chapter: "VI",
+        question: "Khi thả một mẩu kim loại natri (Na) vào ống nghiệm đựng ethylic alcohol khan, hiện tượng quan sát được là:",
+        options: ["Không có hiện tượng gì xảy ra.", "Mẩu Na chìm xuống, tan dần và có sủi bọt khí không màu (H₂) thoát ra.", "Xuất hiện kết tủa màu xanh lam.", "Dung dịch chuyển sang màu tím."],
+        correct: 1,
+        explanation: "Na thay thế nguyên tử H trong nhóm –OH của C₂H₅OH tạo ra sodium ethoxide (C₂H₅ONa) và giải phóng khí hydrogen (H₂)."
+      },
+      {
+        id: 75, chapter: "VI",
+        question: "Phương trình hóa học đúng của phản ứng giữa ethylic alcohol và kim loại Na là:",
+        options: ["2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑", "C₂H₅OH + Na → C₂H₅ONa + H₂↑", "C₂H₅OH + NaOH → C₂H₅ONa + H₂O", "2C₂H₅OH + Na → C₂H₅ONa + H₂↑"],
+        correct: 0,
+        explanation: "Mỗi phân tử C₂H₅OH chỉ có 1 nguyên tử H linh động ở nhóm –OH bị thế bởi Na nên 2 phân tử C₂H₅OH phản ứng với 2Na tạo 1 phân tử H₂."
+      },
+      {
+        id: 76, chapter: "VI",
+        question: "Đốt cháy hoàn toàn ethylic alcohol trong không khí tạo ra ngọn lửa màu xanh mờ và sản phẩm là:",
+        options: ["CO và H₂O.", "CO₂ và H₂O.", "C và H₂.", "CH₄ và O₂."],
+        correct: 1,
+        explanation: "Phương trình phản ứng cháy: C₂H₅OH + 3O₂ → (t°) 2CO₂ + 3H₂O. Phản ứng tỏa nhiều nhiệt."
+      },
+      {
+        id: 77, chapter: "VI",
+        question: "Phương pháp truyền thống và phổ biến để sản xuất ethylic alcohol từ tinh bột (gạo, ngô, sắn) hoặc đường là:",
+        options: ["Điện phân dung dịch.", "Lên men rượu nhờ tác dụng của enzyme từ men rượu.", "Nhiệt phân đá vôi.", "Cho ethylene tác dụng với NaOH."],
+        correct: 1,
+        explanation: "Tinh bột được thủy phân thành glucose, sau đó glucose lên men dưới tác dụng của enzyme tạo ethylic alcohol và khí CO₂."
+      },
+      {
+        id: 78, chapter: "VI",
+        question: "Công thức phân tử của acetic acid là:",
+        options: ["C₂H₆O", "C₂H₄O₂", "CH₂O₂", "C₃H₆O₂"],
+        correct: 1,
+        explanation: "Acetic acid gồm 2 nguyên tử C, 4 nguyên tử H và 2 nguyên tử O, có công thức phân tử là C₂H₄O₂."
+      },
+      {
+        id: 79, chapter: "VI",
+        question: "Công thức cấu tạo thu gọn của acetic acid là:",
+        options: ["CH₃–COOH", "CH₃–CH₂–OH", "H–COOH", "CH₃–COO–CH₃"],
+        correct: 0,
+        explanation: "Trong phân tử acetic acid có nhóm methyl (CH₃–) liên kết với nhóm carboxyl (–COOH): CH₃–COOH."
+      },
+      {
+        id: 80, chapter: "VI",
+        question: "Nhóm nguyên tử đặc trưng gây nên tính acid của phân tử acetic acid là:",
+        options: ["–OH", "–COOH (nhóm carboxyl)", "–NO₂", "–Cl"],
+        correct: 1,
+        explanation: "Nhóm –COOH (carboxyl) có nguyên tử H linh động dễ tách ra tạo ion H⁺ trong dung dịch nước, làm acetic acid mang đầy đủ tính chất của một acid."
+      },
+      {
+        id: 81, chapter: "VI",
+        question: "Giấm ăn dùng trong chế biến thực phẩm là dung dịch acetic acid có nồng độ khoảng:",
+        options: ["2% – 5%.", "40% – 50%.", "80% – 90%.", "96% – 99%."],
+        correct: 0,
+        explanation: "Giấm ăn thông thường là dung dịch loãng chứa từ 2% đến 5% acetic acid, có vị chua dịu."
+      },
+      {
+        id: 82, chapter: "VI",
+        question: "Khi nhỏ vài giọt dung dịch acetic acid lên mẩu giấy quỳ tím, giấy quỳ tím chuyển sang màu:",
+        options: ["Xanh.", "Đỏ (hồng đỏ).", "Tím đậm.", "Không đổi màu."],
+        correct: 1,
+        explanation: "Acetic acid là một acid nên làm giấy quỳ tím chuyển sang màu đỏ."
+      },
+      {
+        id: 83, chapter: "VI",
+        question: "Dung dịch acetic acid có thể tác dụng được với dãy các chất nào sau đây?",
+        options: ["NaOH, CaCO₃, Mg, C₂H₅OH.", "Cu (không có O₂), NaCl, BaSO₄.", "SiO₂, Au, Ag.", "N₂, He, CO₂."],
+        correct: 0,
+        explanation: "CH₃COOH tác dụng với base (NaOH), muối carbonate (CaCO₃), kim loại đứng trước H (Mg) và phản ứng ester hóa với ethylic alcohol (C₂H₅OH)."
+      },
+      {
+        id: 84, chapter: "VI",
+        question: "Khi nhỏ dung dịch acetic acid vào mẩu đá vôi (CaCO₃), hiện tượng quan sát được là:",
+        options: ["Đá vôi tan dần và có bọt khí không màu (CO₂) sủi lên.", "Xuất hiện kết tủa màu trắng đục.", "Dung dịch chuyển sang màu xanh.", "Không có hiện tượng gì."],
+        correct: 0,
+        explanation: "Phương trình: 2CH₃COOH + CaCO₃ → (CH₃COO)₂Ca + CO₂↑ + H₂O. Khí CO₂ thoát ra gây hiện tượng sủi bọt khí."
+      },
+      {
+        id: 85, chapter: "VI",
+        question: "Phản ứng giữa acetic acid và ethylic alcohol (có H₂SO₄ đặc xúc tác, đun nóng) được gọi là phản ứng:",
+        options: ["Trùng hợp.", "Ester hóa, tạo ra ethyl acetate có mùi thơm dễ chịu và nước.", "Xà phòng hóa.", "Nhiệt phân."],
+        correct: 1,
+        explanation: "Phương trình: CH₃COOH + C₂H₅OH ⇌ (H₂SO₄ đặc, t°) CH₃COOC₂H₅ + H₂O. Sản phẩm CH₃COOC₂H₅ là một ester có mùi thơm dịu."
+      },
+      {
+        id: 86, chapter: "VI",
+        question: "Công thức cấu tạo thu gọn của ester ethyl acetate là:",
+        options: ["CH₃COOC₂H₅", "C₂H₅COOCH₃", "CH₃COOCH₃", "HCOOC₂H₅"],
+        correct: 0,
+        explanation: "Ethyl acetate được tạo từ gốc acid CH₃COO– và gốc ethyl –C₂H₅ nên công thức là CH₃COOC₂H₅."
+      },
+      {
+        id: 87, chapter: "VI",
+        question: "Việc lạm dụng đồ uống có cồn (rượu, bia) gây ra tác hại nghiêm trọng nào?",
+        options: ["Tăng cường chức năng gan vĩnh viễn.", "Gây tổn thương gan, dạ dày, hệ thần kinh, giảm khả năng phản xạ và gây tai nạn giao thông.", "Làm tăng thị lực ban đêm.", "Giúp cơ thể không cần nghỉ ngơi."],
+        correct: 1,
+        explanation: "Ethanol chuyển hóa ở gan tạo chất độc acetaldehyde gây viêm gan, xơ gan, ức chế thần kinh trung ương và tiềm ẩn nguy cơ tai nạn giao thông."
+      },
+      {
+        id: 88, chapter: "VI",
+        question: "Cho 0,1 mol CH₃COOH tác dụng hoàn toàn với dung dịch NaOH dư, số mol NaOH đã phản ứng là:",
+        options: ["0,05 mol.", "0,1 mol.", "0,2 mol.", "0,3 mol."],
+        correct: 1,
+        explanation: "Phương trình: CH₃COOH + NaOH → CH₃COONa + H₂O. Theo tỉ lệ 1 : 1, n(NaOH) = n(CH₃COOH) = 0,1 mol."
+      },
+      {
+        id: 89, chapter: "VI",
+        question: "Cho 0,1 mol CH₃COOH tác dụng hoàn toàn với kim loại Mg dư, thể tích khí H₂ (đkc, 24,79 L/mol) thu được là:",
+        options: ["1,2395 L.", "2,479 L.", "4,958 L.", "0,61975 L."],
+        correct: 0,
+        explanation: "Phương trình: 2CH₃COOH + Mg → (CH₃COO)₂Mg + H₂↑. n(H₂) = 0,5 × 0,1 = 0,05 mol ⇒ V(H₂) = 0,05 × 24,79 = 1,2395 L."
+      },
+      {
+        id: 90, chapter: "VI",
+        question: "Cho 4,6 g ethylic alcohol (M = 46 g/mol) tác dụng hoàn toàn với kim loại Na dư, số mol khí H₂ thu được là:",
+        options: ["0,05 mol.", "0,1 mol.", "0,2 mol.", "0,25 mol."],
+        correct: 0,
+        explanation: "n(C₂H₅OH) = 4,6 / 46 = 0,1 mol. Từ 2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑ ⇒ n(H₂) = 0,1 / 2 = 0,05 mol."
+      },
+      {
+        id: 91, chapter: "VI",
+        question: "Phương trình hóa học đúng của phản ứng trung hòa giữa CH₃COOH và NaOH là:",
+        options: ["CH₃COOH + NaOH → CH₃COONa + H₂O", "CH₃COOH + NaOH → CH₃COONa + H₂↑", "2CH₃COOH + NaOH → (CH₃COO)₂Na + H₂O", "CH₃COOH + NaOH → CH₄ + Na₂CO₃"],
+        correct: 0,
+        explanation: "Acid tác dụng với base tạo muối (sodium acetate: CH₃COONa) và nước (H₂O)."
+      },
+      {
+        id: 92, chapter: "VI",
+        question: "Để tẩy sạch lớp cặn vôi (CaCO₃) bám dưới đáy ấm đun nước lâu ngày một cách an toàn tại nhà, ta nên dùng:",
+        options: ["Giấm ăn (dung dịch acetic acid loãng).", "Xăng A95.", "Dầu ăn.", "Nước muối bão hòa."],
+        correct: 0,
+        explanation: "Acetic acid trong giấm ăn hòa tan kết tủa CaCO₃ tạo muối tan calcium acetate, khí CO₂ và nước mà không làm hỏng ấm."
+      },
+      {
+        id: 93, chapter: "VI",
+        question: "Ở điều kiện thường, acetic acid tinh khiết có tính chất vật lí là:",
+        options: ["Chất lỏng không màu, vị chua, mùi hắc đặc trưng và tan vô hạn trong nước.", "Chất rắn màu xanh lam, không mùi.", "Chất khí màu vàng lục, độc hại.", "Chất lỏng màu đen, không tan trong nước."],
+        correct: 0,
+        explanation: "Acetic acid là chất lỏng không màu, vị chua, mùi đặc trưng của giấm và hòa tan vô hạn trong nước."
+      },
+      {
+        id: 94, chapter: "VI",
+        question: "Đâu là tính chất hóa học đúng của ethylic alcohol?",
+        options: ["Tác dụng với kim loại mạnh như Na giải phóng H₂, tham gia phản ứng cháy và phản ứng ester hóa.", "Làm giấy quỳ tím chuyển sang màu xanh.", "Tác dụng với Na₂CO₃ giải phóng khí CO₂.", "Tác dụng với NaCl tạo kết tủa trắng."],
+        correct: 0,
+        explanation: "Ethylic alcohol là chất trung tính (không đổi màu quỳ tím), không tác dụng với muối carbonate, nhưng phản ứng với Na, cháy tỏa nhiều nhiệt và ester hóa với acid."
+      },
+      {
+        id: 95, chapter: "VI",
+        question: "Phản ứng ester hóa giữa acetic acid và ethylic alcohol có đặc điểm là:",
+        options: ["Phản ứng thuận nghịch (xảy ra theo hai chiều).", "Phản ứng một chiều hoàn toàn 100%.", "Phản ứng phân hủy nhiệt.", "Phản ứng điện phân nóng chảy."],
+        correct: 0,
+        explanation: "Phản ứng ester hóa luôn là phản ứng thuận nghịch (kí hiệu ⇌), do đó hỗn hợp sau phản ứng luôn còn dư cả acid, alcohol, ester và nước."
+      },
+      {
+        id: 96, chapter: "VI",
+        question: "Để nhận biết hai lọ mất nhãn đựng riêng biệt dung dịch CH₃COOH và dung dịch C₂H₅OH, thuốc thử đơn giản nhất là:",
+        options: ["Giấy quỳ tím (hoặc bột đá vôi CaCO₃ / baking soda NaHCO₃).", "Nước cất.", "Khí oxygen.", "Dầu thực vật."],
+        correct: 0,
+        explanation: "Dung dịch CH₃COOH làm quỳ tím hóa đỏ (hoặc sủi bọt khí với CaCO₃), còn dung dịch C₂H₅OH không làm đổi màu quỳ tím."
+      },
+      {
+        id: 97, chapter: "VI",
+        question: "Đốt cháy hoàn toàn 9,2 g ethylic alcohol (0,2 mol), khối lượng khí CO₂ thu được là:",
+        options: ["8,8 g.", "17,6 g.", "4,4 g.", "22,0 g."],
+        correct: 1,
+        explanation: "C₂H₅OH + 3O₂ → (t°) 2CO₂ + 3H₂O. Số mol CO₂ = 2 × 0,2 = 0,4 mol ⇒ m(CO₂) = 0,4 × 44 = 17,6 g."
+      },
+      {
+        id: 98, chapter: "VI",
+        question: "Trong phản ứng điều chế ethyl acetate: CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O, dung dịch H₂SO₄ đặc đóng vai trò:",
+        options: ["Vừa làm chất xúc tác tăng tốc độ phản ứng, vừa hút nước giúp cân bằng chuyển dịch theo chiều tạo ester.", "Làm chất khử màu ester.", "Tạo kết tủa trắng với alcohol.", "Ngăn cản phản ứng xảy ra."],
+        correct: 0,
+        explanation: "H₂SO₄ đặc có tính háo nước mạnh nên hút H₂O sinh ra, thúc đẩy phản ứng thuận nghịch chuyển dịch sang phải để tăng hiệu suất tạo ester."
+      },
+      {
+        id: 99, chapter: "VI",
+        question: "Cồn y tế dùng để sát khuẩn ngoài da và dụng cụ y tế hiệu quả nhất thường có độ cồn khoảng:",
+        options: ["70° – 75°.", "5°.", "10°.", "20°."],
+        correct: 0,
+        explanation: "Cồn 70° có tốc độ bay hơi vừa phải, đủ thời gian thấm sâu qua màng tế bào vi khuẩn để làm biến tính protein và tiêu diệt vi khuẩn hiệu quả nhất."
+      },
+      {
+        id: 100, chapter: "VI",
+        question: "Khi trộn 50 mL ethylic alcohol nguyên chất với 50 mL nước cất ở cùng điều kiện, thể tích hỗn hợp thu được thực tế sẽ:",
+        options: ["Bằng đúng 100 mL.", "Nhỏ hơn 100 mL do giữa các phân tử nước và alcohol có khoảng cách nên chúng xen kẽ vào nhau.", "Lớn hơn 120 mL.", "Tách thành hai lớp riêng biệt không hòa tan."],
+        correct: 1,
+        explanation: "Vì các phân tử chất lỏng luôn có khoảng cách nên khi hòa tan vào nhau, phân tử alcohol và nước đan xen vào khoảng trống của nhau làm tổng thể tích giảm nhẹ (< 100 mL)."
+      },
+
+      // ==================== CHƯƠNG VII: LIPID VÀ CARBOHYDRATE (Câu 101 - Câu 133) ====================
+      {
+        id: 101, chapter: "VII",
+        question: "Lipid là nhóm hợp chất hữu cơ có trong tế bào sống, có đặc điểm tính chất vật lí chung là:",
+        options: ["Tan rất tốt trong nước, không tan trong dung môi hữu cơ.", "Không tan trong nước, tan được trong một số dung môi hữu cơ (như xăng, benzene, ether).", "Luôn ở thể khí ở điều kiện thường.", "Luôn có vị ngọt sắc."],
+        correct: 1,
+        explanation: "Lipid (gồm chất béo, sáp, steroid, phospholipid...) đều không tan trong nước và tan tốt trong các dung môi hữu cơ không phân cực."
+      },
+      {
+        id: 102, chapter: "VII",
+        question: "Về mặt cấu tạo hóa học, chất béo (dầu thực vật, mỡ động vật) là triester của:",
+        options: ["Tinh bột và glucose.", "Glycerol (C₃H₅(OH)₃) và các acid béo.", "Glucose và fructose.", "Cellulose và acetic acid."],
+        correct: 1,
+        explanation: "Chất béo được tạo thành từ 1 phân tử glycerol liên kết với 3 gốc acid béo (các acid carboxylic mạch dài, không phân nhánh)."
+      },
+      {
+        id: 103, chapter: "VII",
+        question: "Dầu thực vật (dầu lạc, dầu vừng, dầu đậu nành...) thường ở trạng thái lỏng ở điều kiện thường vì thành phần chứa nhiều gốc acid béo:",
+        options: ["Không no (có liên kết đôi C=C).", "No.", "Vô cơ.", "Chứa vòng thơm."],
+        correct: 0,
+        explanation: "Các gốc acid béo không no làm phân tử chất béo khó xếp khít vào nhau nên có nhiệt độ nóng chảy thấp, tồn tại ở thể lỏng."
+      },
+      {
+        id: 104, chapter: "VII",
+        question: "Mỡ động vật (mỡ lợn, mỡ bò, mỡ cừu...) thường ở trạng thái rắn ở điều kiện thường vì chứa nhiều gốc acid béo:",
+        options: ["No.", "Không no.", "Có mùi thơm đặc trưng.", "Tan tốt trong nước lạnh."],
+        correct: 0,
+        explanation: "Các gốc acid béo no có mạch thẳng dễ xếp khít nên mỡ động vật có nhiệt độ nóng chảy cao hơn nhiệt độ phòng, ở trạng thái rắn."
+      },
+      {
+        id: 105, chapter: "VII",
+        question: "Phản ứng thủy phân chất béo trong dung dịch kiềm (NaOH hoặc KOH) khi đun nóng được gọi là:",
+        options: ["Phản ứng ester hóa.", "Phản ứng xà phòng hóa.", "Phản ứng lên men.", "Phản ứng trùng hợp."],
+        correct: 1,
+        explanation: "Đun nóng chất béo với dung dịch NaOH hoặc KOH tạo ra glycerol và muối sodium/potassium của acid béo (dùng làm xà phòng) nên gọi là phản ứng xà phòng hóa."
+      },
+      {
+        id: 106, chapter: "VII",
+        question: "Sản phẩm thu được khi đun nóng chất béo với dung dịch NaOH là:",
+        options: ["Glycerol và muối của các acid béo (thành phần chính của xà phòng).", "Glucose và ethylic alcohol.", "Acetic acid và khí CO₂.", "Methane và nước."],
+        correct: 0,
+        explanation: "Phương trình tổng quát: (RCOO)₃C₃H₅ + 3NaOH → (t°) 3RCOONa + C₃H₅(OH)₃."
+      },
+      {
+        id: 107, chapter: "VII",
+        question: "Vai trò sinh học quan trọng của chất béo (lipid) đối với cơ thể người và động vật là:",
+        options: ["Dự trữ và cung cấp năng lượng cao, cấu tạo màng tế bào, giúp hòa tan và hấp thu các vitamin A, D, E, K.", "Vận chuyển khí oxygen từ phổi tới các mô.", "Lưu giữ và truyền đạt thông tin di truyền.", "Tạo sắc tố xanh cho da."],
+        correct: 0,
+        explanation: "1 gam chất béo cung cấp khoảng 9 kcal (gấp hơn 2 lần carbohydrate/protein), đồng thời là dung môi hòa tan nhóm vitamin tan trong dầu (A, D, E, K)."
+      },
+      {
+        id: 108, chapter: "VII",
+        question: "Carbohydrate là những hợp chất hữu cơ tạp chức thường được cấu tạo từ 3 nguyên tố nào?",
+        options: ["C, H, O (thường có công thức dạng Cₙ(H₂O)ₘ).", "C, H, N.", "C, H, S.", "H, O, Cl."],
+        correct: 0,
+        explanation: "Carbohydrate chỉ gồm 3 nguyên tố C, H, O, trong đó tỉ lệ số nguyên tử H : O thường là 2 : 1 giống phân tử nước."
+      },
+      {
+        id: 109, chapter: "VII",
+        question: "Nhóm chất nào sau đây đều thuộc loại carbohydrate?",
+        options: ["Glucose, saccharose, tinh bột, cellulose.", "Dầu lạc, mỡ lợn, sáp ong.", "Ethylic alcohol, acetic acid.", "Methane, ethylene, acetylene."],
+        correct: 0,
+        explanation: "Glucose (đường đơn), saccharose (đường đôi), tinh bột và cellulose (đường đa) là 4 carbohydrate tiêu biểu trong chương trình KHTN 9."
+      },
+      {
+        id: 110, chapter: "VII",
+        question: "Công thức phân tử của glucose là:",
+        options: ["C₆H₁₂O₆", "C₁₂H₂₂O₁₁", "(C₆H₁₀O₅)ₙ", "C₂H₆O"],
+        correct: 0,
+        explanation: "Glucose là một monosaccharide gồm 6 nguyên tử C, 12 nguyên tử H và 6 nguyên tử O: C₆H₁₂O₆."
+      },
+      {
+        id: 111, chapter: "VII",
+        question: "Trong tự nhiên, glucose có hàm lượng cao nhất trong:",
+        options: ["Các loại quả chín (đặc biệt là quả nho chín), mật ong và trong máu người.", "Đá vôi và quặng sắt.", "Dầu mỏ và khí đốt.", "Than đá."],
+        correct: 0,
+        explanation: "Glucose còn được gọi là đường nho vì có nhiều trong quả nho chín; trong máu người bình thường duy trì nồng độ glucose ổn định khoảng 0,1%."
+      },
+      {
+        id: 112, chapter: "VII",
+        question: "Khi đun nhẹ dung dịch glucose với dung dịch AgNO₃ trong NH₃, hiện tượng quan sát được là:",
+        options: ["Có lớp kim loại bạc (Ag) sáng bóng bám lên thành ống nghiệm (phản ứng tráng bạc).", "Xuất hiện kết tủa màu đỏ gạch.", "Sủi bọt khí H₂ mạnh.", "Dung dịch chuyển sang màu tím."],
+        correct: 0,
+        explanation: "Glucose oxi hóa bởi AgNO₃/NH₃ tạo ra kim loại bạc bám vào thành bình thủy tinh, ứng dụng để tráng gương, tráng ruột phích."
+      },
+      {
+        id: 113, chapter: "VII",
+        question: "Công thức phân tử của saccharose (đường mía, đường củ cải, đường thốt nốt) là:",
+        options: ["C₆H₁₂O₆", "C₁₂H₂₂O₁₁", "C₂H₄O₂", "(C₆H₁₀O₅)ₙ"],
+        correct: 1,
+        explanation: "Saccharose là disaccharide có công thức phân tử là C₁₂H₂₂O₁₁."
+      },
+      {
+        id: 114, chapter: "VII",
+        question: "Tinh bột là một polymer thiên nhiên có công thức phân tử dạng:",
+        options: ["(C₆H₁₀O₅)ₙ", "C₆H₁₂O₆", "C₁₂H₂₂O₁₁", "C₂H₅OH"],
+        correct: 0,
+        explanation: "Tinh bột gồm nhiều mắt xích –C₆H₁₀O₅– liên kết với nhau nên có công thức (C₆H₁₀O₅)ₙ."
+      },
+      {
+        id: 115, chapter: "VII",
+        question: "Thuốc thử đặc trưng nhất dùng để nhận biết hồ tinh bột là:",
+        options: ["Dung dịch iodine (I₂), tạo hợp chất có màu xanh tím đặc trưng.", "Giấy quỳ tím.", "Nước vôi trong.", "Dung dịch NaCl."],
+        correct: 0,
+        explanation: "Các phân tử iodine hấp phụ vào cấu trúc xoắn của tinh bột tạo thành hợp chất có màu xanh tím đặc trưng; khi đun nóng màu biến mất và để nguội màu xuất hiện lại."
+      },
+      {
+        id: 116, chapter: "VII",
+        question: "Trong tự nhiên, tinh bột tập trung nhiều nhất ở:",
+        options: ["Các loại hạt ngũ cốc (gạo, ngô, lúa mì) và các loại củ (khoai, sắn).", "Thịt nạc, cá, trứng.", "Dầu mỏ và than bùn.", "Nước biển."],
+        correct: 0,
+        explanation: "Tinh bột là nguồn dự trữ năng lượng chủ yếu của thực vật, tích lũy nhiều trong hạt gạo, ngô, khoai tây, sắn..."
+      },
+      {
+        id: 117, chapter: "VII",
+        question: "Cellulose là thành phần hóa học chính cấu tạo nên:",
+        options: ["Thành tế bào thực vật (gỗ, bông, tre, nứa, đay, gai).", "Vỏ cứng của tôm, cua.", "Xương và răng động vật.", "Tóc và móng tay người."],
+        correct: 0,
+        explanation: "Cellulose tạo nên bộ khung vững chắc cho thành tế bào thực vật; sợi bông gần như là cellulose tinh khiết (~95–98%)."
+      },
+      {
+        id: 118, chapter: "VII",
+        question: "Ở điều kiện thường, tinh bột và cellulose có điểm chung về tính chất vật lí là:",
+        options: ["Đều là chất rắn màu trắng, không mùi, không vị và không tan trong nước lạnh.", "Đều là chất lỏng không màu, tan vô hạn trong nước.", "Đều là chất khí nhẹ hơn không khí.", "Đều tan tốt trong xăng và dầu hỏa."],
+        correct: 0,
+        explanation: "Cả tinh bột và cellulose đều là chất rắn màu trắng, không tan trong nước lạnh (tinh bột trương phồng trong nước nóng tạo hồ tinh bột, còn cellulose không tan cả trong nước nóng)."
+      },
+      {
+        id: 119, chapter: "VII",
+        question: "Quá trình quang hợp ở cây xanh tổng hợp nên tinh bột/glucose từ:",
+        options: ["Khí CO₂ và H₂O nhờ năng lượng ánh sáng mặt trời và chất diệp lục, đồng thời giải phóng khí O₂.", "Khí N₂ và H₂ ở áp suất cao.", "Khí SO₂ và đá vôi.", "Khí CH₄ và Cl₂."],
+        correct: 0,
+        explanation: "Cây xanh hấp thụ CO₂ qua lá và H₂O qua rễ, dưới tác dụng của ánh sáng và chất diệp lục tạo ra chất hữu cơ và giải phóng O₂ duy trì sự sống trên Trái Đất."
+      },
+      {
+        id: 120, chapter: "VII",
+        question: "Phương trình hóa học tóm tắt của quá trình quang hợp tạo ra glucose là:",
+        options: ["6CO₂ + 6H₂O → (ánh sáng, diệp lục) C₆H₁₂O₆ + 6O₂", "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O", "C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆", "CO₂ + H₂O → CH₄ + O₂"],
+        correct: 0,
+        explanation: "6 phân tử CO₂ kết hợp với 6 phân tử H₂O tạo 1 phân tử glucose (C₆H₁₂O₆) và 6 phân tử O₂."
+      },
+      {
+        id: 121, chapter: "VII",
+        question: "Khi đun nóng tinh bột trong dung dịch acid loãng hoặc nhờ xúc tác enzyme thích hợp, sản phẩm thủy phân cuối cùng thu được là:",
+        options: ["Glucose.", "Glycerol.", "Acetic acid.", "Methane."],
+        correct: 0,
+        explanation: "Phương trình thủy phân tinh bột: (C₆H₁₀O₅)ₙ + nH₂O → (H⁺ hoặc enzyme) nC₆H₁₂O₆ (glucose)."
+      },
+      {
+        id: 122, chapter: "VII",
+        question: "Tại sao khi nhai kĩ cơm trắng hoặc bánh mì trong miệng một lúc ta lại cảm thấy có vị ngọt nhẹ?",
+        options: ["Vì enzyme amylase trong nước bọt thủy phân một phần tinh bột thành đường (maltose/glucose) có vị ngọt.", "Vì trong nước bọt có sẵn đường mía.", "Vì cơm phản ứng với khí nitrogen tạo đường.", "Vì nhiệt độ trong miệng làm tinh bột bốc hơi."],
+        correct: 0,
+        explanation: "Tuyến nước bọt tiết ra enzyme amylase xúc tác quá trình thủy phân tinh bột thành đường mạch ngắn có vị ngọt."
+      },
+      {
+        id: 123, chapter: "VII",
+        question: "Vai trò quan trọng nhất của glucose đối với cơ thể con người là:",
+        options: ["Nguồn cung cấp năng lượng trực tiếp và chủ yếu cho hoạt động của tế bào (đặc biệt là tế bào não).", "Tạo lớp sừng bảo vệ da.", "Dự trữ chất béo dưới da.", "Làm đông máu khi bị thương."],
+        correct: 0,
+        explanation: "Glucose được oxi hóa chậm trong tế bào giải phóng năng lượng (ATP) giúp duy trì thân nhiệt và mọi hoạt động sống."
+      },
+      {
+        id: 124, chapter: "VII",
+        question: "Carbohydrate nào sau đây KHÔNG tham gia phản ứng thủy phân?",
+        options: ["Glucose.", "Saccharose.", "Tinh bột.", "Cellulose."],
+        correct: 0,
+        explanation: "Glucose là đường đơn (monosaccharide) nên không thể thủy phân thành phân tử đường nhỏ hơn được nữa."
+      },
+      {
+        id: 125, chapter: "VII",
+        question: "Khi thủy phân hoàn toàn saccharose trong môi trường acid loãng đun nóng, thu được hỗn hợp gồm:",
+        options: ["Glucose và fructose (tỉ lệ mol 1 : 1).", "Chỉ thu được ethylic alcohol.", "Chỉ thu được glycerol.", "Tinh bột và nước."],
+        correct: 0,
+        explanation: "Phương trình: C₁₂H₂₂O₁₁ + H₂O → (H⁺, t°) C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose)."
+      },
+      {
+        id: 126, chapter: "VII",
+        question: "Nhận định nào sau đây đúng về tính chất vật lí của chất béo?",
+        options: ["Chất béo nhẹ hơn nước và không tan trong nước (nổi lên trên mặt nước).", "Chất béo nặng hơn nước và tan vô hạn trong nước.", "Chất béo dẫn điện tốt như kim loại.", "Chất béo luôn có màu xanh lục."],
+        correct: 0,
+        explanation: "Khi đổ dầu ăn vào cốc nước, dầu ăn nổi lên thành lớp phía trên vì chất béo nhẹ hơn nước và không tan trong nước."
+      },
+      {
+        id: 127, chapter: "VII",
+        question: "Để nhận biết lát khoai tây sống hay quả chuối xanh có chứa tinh bột hay không, ta nhỏ lên bề mặt cắt vài giọt:",
+        options: ["Dung dịch iodine.", "Dầu ăn.", "Nước muối sinh lí.", "Giấm ăn."],
+        correct: 0,
+        explanation: "Nếu bề mặt cắt chuyển sang màu xanh tím đậm thì chứng tỏ mẫu vật có chứa tinh bột."
+      },
+      {
+        id: 128, chapter: "VII",
+        question: "Khối lượng mol phân tử của glucose (C₆H₁₂O₆) bằng:",
+        options: ["180 g/mol.", "342 g/mol.", "162 g/mol.", "46 g/mol."],
+        correct: 0,
+        explanation: "M(C₆H₁₂O₆) = 12 × 6 + 1 × 12 + 16 × 6 = 72 + 12 + 96 = 180 g/mol."
+      },
+      {
+        id: 129, chapter: "VII",
+        question: "Khối lượng mol phân tử của saccharose (C₁₂H₂₂O₁₁) bằng:",
+        options: ["180 g/mol.", "342 g/mol.", "60 g/mol.", "92 g/mol."],
+        correct: 1,
+        explanation: "M(C₁₂H₂₂O₁₁) = 12 × 12 + 1 × 22 + 16 × 11 = 144 + 22 + 176 = 342 g/mol."
+      },
+      {
+        id: 130, chapter: "VII",
+        question: "Một chế độ ăn uống khoa học, cân bằng dinh dưỡng cần đảm bảo:",
+        options: ["Cung cấp đầy đủ và cân đối giữa carbohydrate, lipid, protein, vitamin, chất khoáng và nước.", "Chỉ ăn đồ ngọt và thức ăn chiên rán nhiều dầu mỡ.", "Loại bỏ hoàn toàn chất béo khỏi bữa ăn.", "Chỉ ăn duy nhất tinh bột mỗi ngày."],
+        correct: 0,
+        explanation: "Cơ thể cần đủ các nhóm chất dinh dưỡng theo tỉ lệ hợp lí để phát triển toàn diện và phòng tránh suy dinh dưỡng hoặc béo phì, tiểu đường."
+      },
+      {
+        id: 131, chapter: "VII",
+        question: "Khi lên men dung dịch glucose nhờ xúc tác enzyme thích hợp thu được ethylic alcohol và khí:",
+        options: ["CO₂", "SO₂", "Cl₂", "NH₃"],
+        correct: 0,
+        explanation: "Phương trình lên men rượu: C₆H₁₂O₆ → (enzyme) 2C₂H₅OH + 2CO₂↑."
+      },
+      {
+        id: 132, chapter: "VII",
+        question: "Sợi bông tự nhiên và giấy viết có thành phần hóa học chính là:",
+        options: ["Cellulose.", "Tinh bột.", "Chất béo.", "Protein."],
+        correct: 0,
+        explanation: "Sợi bông và bột gỗ dùng làm giấy đều có thành phần chủ yếu là cellulose."
+      },
+      {
+        id: 133, chapter: "VII",
+        question: "Đốt cháy hoàn toàn 1 mol glucose (C₆H₁₂O₆) trong oxygen dư thu được bao nhiêu mol khí CO₂?",
+        options: ["3 mol.", "6 mol.", "12 mol.", "2 mol."],
+        correct: 1,
+        explanation: "Phương trình: C₆H₁₂O₆ + 6O₂ → (t°) 6CO₂ + 6H₂O. Đốt 1 mol glucose tạo ra 6 mol CO₂."
+      },
+
+      // ==================== CHƯƠNG VIII: PROTEIN VÀ POLYMER (Câu 134 - Câu 166) ====================
+      {
+        id: 134, chapter: "VIII",
+        question: "Protein là những hợp chất hữu cơ cao phân tử có thành phần nguyên tố chủ yếu gồm:",
+        options: ["C, H, O, N (và thường có một lượng nhỏ S, P, Fe...).", "Chỉ có C và H.", "Chỉ có Na và Cl.", "Chỉ có Fe và O."],
+        correct: 0,
+        explanation: "Khác với carbohydrate và lipid, protein luôn chứa nguyên tố nitrogen (N) bên cạnh C, H, O và một số nguyên tố khác như S, P."
+      },
+      {
+        id: 135, chapter: "VIII",
+        question: "Đơn vị cấu tạo cơ bản liên kết với nhau tạo nên phân tử protein là:",
+        options: ["Amino acid.", "Glucose.", "Glycerol.", "Acid béo."],
+        correct: 0,
+        explanation: "Phân tử protein được tạo thành từ hàng trăm đến hàng nghìn đơn vị amino acid liên kết với nhau bằng liên kết peptide."
+      },
+      {
+        id: 136, chapter: "VIII",
+        question: "Khi đun nóng mạnh, thêm acid, kiềm hoặc muối kim loại nặng vào dung dịch protein (như lòng trắng trứng), protein sẽ bị:",
+        options: ["Đông tụ / biến tính (thay đổi cấu trúc không gian và kết tủa).", "Hóa hơi thành khí không màu.", "Biến thành đường glucose.", "Tăng khối lượng gấp 10 lần."],
+        correct: 0,
+        explanation: "Dưới tác dụng của nhiệt độ cao hoặc hóa chất (acid, base, muối kim loại nặng), cấu trúc không gian của protein bị phá vỡ gây hiện tượng đông tụ."
+      },
+      {
+        id: 137, chapter: "VIII",
+        question: "Khi đốt cháy các mẫu chứa protein (như tóc, lông vũ, móng tay, len tự nhiên) thường thấy có mùi khét đặc trưng vì:",
+        options: ["Trong thành phần protein có chứa nguyên tố nitrogen và sulfur.", "Có chứa nhiều đường mía.", "Có chứa nhiều nước.", "Không chứa nguyên tố carbon."],
+        correct: 0,
+        explanation: "Sự phân hủy nhiệt các hợp chất chứa N và S trong protein tạo ra mùi khét đặc trưng, giúp phân biệt tơ tằm/len tự nhiên với sợi tổng hợp."
+      },
+      {
+        id: 138, chapter: "VIII",
+        question: "Trong cơ thể sinh vật, protein đảm nhận những chức năng sinh học thiết yếu nào?",
+        options: ["Xây dựng tế bào và mô, làm enzyme xúc tác phản ứng sinh hóa, vận chuyển chất, bảo vệ cơ thể (kháng thể) và điều hòa.", "Chỉ dùng làm chất đốt sinh nhiệt.", "Thay thế hoàn toàn nước uống.", "Tạo nên vỏ đá vôi."],
+        correct: 0,
+        explanation: "Protein có mặt ở mọi tế bào, giữ vai trò cấu trúc, xúc tác (enzyme), vận chuyển (hemoglobin), miễn dịch (kháng thể) và hormone."
+      },
+      {
+        id: 139, chapter: "VIII",
+        question: "Thủy phân hoàn toàn protein nhờ xúc tác acid, base hoặc enzyme tiêu hóa tạo ra các:",
+        options: ["Amino acid.", "Alkane.", "Glycerol.", "Silicate."],
+        correct: 0,
+        explanation: "Quá trình thủy phân cắt đứt các liên kết peptide trong protein, giải phóng các phân tử amino acid tự do để cơ thể hấp thu."
+      },
+      {
+        id: 140, chapter: "VIII",
+        question: "Nhóm thực phẩm nào sau đây là nguồn cung cấp protein dồi dào cho cơ thể?",
+        options: ["Thịt, cá, trứng, sữa, tôm cua, đậu nành và các loại hạt đậu.", "Đường kính trắng và mật ong.", "Dầu ăn tinh luyện và mỡ lợn.", "Muối ăn tinh khiết."],
+        correct: 0,
+        explanation: "Thịt, cá, trứng, sữa cung cấp protein động vật; đậu nành, đậu xanh, lạc cung cấp protein thực vật giàu dinh dưỡng."
+      },
+      {
+        id: 141, chapter: "VIII",
+        question: "Polymer là những hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ (mắt xích) liên kết với nhau tạo nên. Các phân tử nhỏ ban đầu tham gia phản ứng tạo polymer được gọi là:",
+        options: ["Monomer.", "Ion dương.", "Nguyên tử khí hiếm.", "Oxide base."],
+        correct: 0,
+        explanation: "Monomer là các phân tử nhỏ (như ethylene CH₂=CH₂) kết hợp với nhau nhiều lần tạo thành chuỗi polymer dài."
+      },
+      {
+        id: 142, chapter: "VIII",
+        question: "Dựa vào nguồn gốc hình thành, các polymer được phân chia thành hai loại chính là:",
+        options: ["Polymer thiên nhiên và polymer tổng hợp.", "Polymer rắn và polymer khí.", "Polymer dẫn điện và polymer siêu dẫn.", "Polymer kim loại và polymer phi kim."],
+        correct: 0,
+        explanation: "Polymer thiên nhiên có sẵn trong tự nhiên (tinh bột, cellulose, tơ tằm, cao su thiên nhiên), còn polymer tổng hợp do con người tổng hợp từ các monomer (PE, PVC, nylon...)."
+      },
+      {
+        id: 143, chapter: "VIII",
+        question: "Nhóm polymer nào sau đây đều là polymer thiên nhiên?",
+        options: ["Tinh bột, cellulose, tơ tằm, cao su thiên nhiên.", "Polyethylene (PE), poly(vinyl chloride) (PVC).", "Nylon-6,6 và polystyrene (PS).", "Nhựa bakelite và thủy tinh hữu cơ."],
+        correct: 0,
+        explanation: "Tinh bột, cellulose (từ thực vật), tơ tằm (từ kén tằm) và cao su thiên nhiên (từ mủ cây cao su) đều hình thành trong tự nhiên."
+      },
+      {
+        id: 144, chapter: "VIII",
+        question: "Nhóm polymer nào sau đây là polymer tổng hợp?",
+        options: ["Polyethylene (PE), poly(vinyl chloride) (PVC).", "Tinh bột trong hạt gạo.", "Cellulose trong sợi bông.", "Protein trong lòng trắng trứng."],
+        correct: 0,
+        explanation: "PE và PVC được con người điều chế bằng phản ứng trùng hợp trong nhà máy hóa chất nên là polymer tổng hợp."
+      },
+      {
+        id: 145, chapter: "VIII",
+        question: "Vật liệu nào sau đây KHÔNG thuộc nhóm vật liệu polymer phổ biến?",
+        options: ["Chất dẻo (nhựa).", "Tơ sợi.", "Cao su.", "Gang và thép."],
+        correct: 3,
+        explanation: "Gang và thép là hợp kim của kim loại sắt (Fe) với carbon, thuộc vật liệu kim loại chứ không phải vật liệu polymer."
+      },
+      {
+        id: 146, chapter: "VIII",
+        question: "Chất dẻo là loại vật liệu polymer có tính chất đặc trưng là:",
+        options: ["Tính dẻo: bị biến dạng dưới tác dụng của nhiệt độ, áp suất và vẫn giữ nguyên biến dạng đó khi thôi tác dụng.", "Giòn tan như thủy tinh ở mọi nhiệt độ.", "Dẫn điện tốt như dây đồng.", "Tan hoàn toàn trong nước mưa."],
+        correct: 0,
+        explanation: "Nhờ tính dẻo khi gia nhiệt, chất dẻo dễ dàng ép khuôn thành chai lọ, ống nước, túi nilon, vỏ thiết bị điện..."
+      },
+      {
+        id: 147, chapter: "VIII",
+        question: "Tơ là những vật liệu polymer có cấu tạo mạch:",
+        options: ["Không phân nhánh, sắp xếp tương đối song song với nhau, mảnh, dai và có độ bền cơ học cao để dệt vải.", "Mạng không gian cứng như kim cương.", "Dạng khối cầu đặc cứng.", "Dạng lỏng nhớt ở nhiệt độ thường."],
+        correct: 0,
+        explanation: "Cấu trúc mạch thẳng không phân nhánh giúp các mạch polymer xếp dọc theo chiều sợi, tạo độ dai và bền kéo cho sợi tơ."
+      },
+      {
+        id: 148, chapter: "VIII",
+        question: "Cao su là vật liệu polymer có tính chất nổi bật nhất là:",
+        options: ["Tính đàn hồi: bị biến dạng khi chịu lực kéo hoặc nén và tự trở lại hình dạng ban đầu khi thôi tác dụng lực.", "Cứng tuyệt đối, không thể uốn cong.", "Dễ tan trong nước lạnh.", "Không bao giờ cháy khi đốt."],
+        correct: 0,
+        explanation: "Tính đàn hồi vượt trội giúp cao su được ứng dụng làm lốp xe, đệm giảm chấn, dây thun, găng tay y tế..."
+      },
+      {
+        id: 149, chapter: "VIII",
+        question: "Tơ tằm và len lông cừu thuộc loại tơ nào?",
+        options: ["Tơ thiên nhiên (có bản chất là protein).", "Tơ tổng hợp hoàn toàn.", "Chất dẻo nhiệt rắn.", "Sợi thủy tinh vô cơ."],
+        correct: 0,
+        explanation: "Tơ tằm lấy từ kén tằm và len lấy từ lông cừu đều có sẵn trong tự nhiên nên thuộc nhóm tơ thiên nhiên."
+      },
+      {
+        id: 150, chapter: "VIII",
+        question: "Tác hại nghiêm trọng nhất của rác thải nhựa dùng một lần đối với môi trường hiện nay là:",
+        options: ["Rất khó phân hủy sinh học, tồn tại hàng trăm năm trong đất và đại dương, phân rã thành hạt vi nhựa xâm nhập chuỗi thức ăn.", "Làm tăng nhanh tầng ozone.", "Làm nước biển trở thành nước ngọt.", "Giúp đất đai tơi xốp và màu mỡ hơn."],
+        correct: 0,
+        explanation: "Rác thải nhựa tích tụ gây ô nhiễm trắng, giết chết sinh vật biển và tạo ra vi nhựa ảnh hưởng trực tiếp tới sức khỏe con người."
+      },
+      {
+        id: 151, chapter: "VIII",
+        question: "Hành động nào sau đây thể hiện lối sống xanh giúp giảm thiểu ô nhiễm rác thải nhựa?",
+        options: ["Mang theo bình nước cá nhân, dùng túi vải thay túi nilon dùng một lần, phân loại rác để tái chế.", "Vứt vỏ chai nhựa xuống sông hồ.", "Đốt túi nilon cùng rác sinh hoạt trong khu dân cư.", "Sử dụng ống hút nhựa và hộp xốp dùng một lần mỗi ngày."],
+        correct: 0,
+        explanation: "Áp dụng nguyên tắc Giảm thiểu – Tái sử dụng – Tái chế (3R) giúp cắt giảm lượng rác thải nhựa phát sinh ra môi trường."
+      },
+      {
+        id: 152, chapter: "VIII",
+        question: "Trong phản ứng trùng hợp, nhiều phân tử nhỏ (monomer) giống nhau hoặc tương tự nhau có liên kết đôi kết hợp liên tiếp tạo thành:",
+        options: ["Một phân tử polymer có mạch rất dài và phân tử khối lớn.", "Muối ăn tinh khiết.", "Khí hydrogen.", "Đá vôi kết tủa."],
+        correct: 0,
+        explanation: "Phản ứng trùng hợp là quá trình cộng hợp liên tiếp nhiều phân tử monomer (như C₂H₄) tạo thành polymer mạch dài."
+      },
+      {
+        id: 153, chapter: "VIII",
+        question: "Loại tơ nào sau đây được chế biến hóa học từ cellulose có sẵn trong gỗ, tre, nứa?",
+        options: ["Tơ visco (và tơ cellulose acetate).", "Tơ tằm.", "Len lông cừu.", "Nhựa PE."],
+        correct: 0,
+        explanation: "Tơ visco là tơ bán tổng hợp (tơ nhân tạo) được sản xuất bằng cách xử lí hóa học cellulose tự nhiên rồi kéo thành sợi."
+      },
+      {
+        id: 154, chapter: "VIII",
+        question: "Khi luộc trứng gà, lòng trắng trứng từ trạng thái lỏng trong suốt chuyển thành khối rắn màu trắng đục. Hiện tượng này là do:",
+        options: ["Sự đông tụ protein dưới tác dụng của nhiệt độ cao.", "Sự nóng chảy của tinh bột.", "Sự kết tinh của muối ăn.", "Sự bay hơi của chất béo."],
+        correct: 0,
+        explanation: "Lòng trắng trứng chứa nhiều protein albumin tan trong nước; khi đun nóng, albumin bị biến tính và đông tụ thành khối rắn."
+      },
+      {
+        id: 155, chapter: "VIII",
+        question: "Trong công thức của polymer (–CH₂–CH₂–)ₙ, trị số n được gọi là:",
+        options: ["Hệ số trùng hợp (số mắt xích trung bình trong một phân tử polymer).", "Nhiệt độ nóng chảy của polymer.", "Số nguyên tử oxygen.", "Khối lượng riêng của nhựa."],
+        correct: 0,
+        explanation: "Hệ số n biểu thị số lượng mắt xích –CH₂–CH₂– liên kết lại với nhau để tạo thành phân tử polyethylene."
+      },
+      {
+        id: 156, chapter: "VIII",
+        question: "Cao su lưu hóa (cao su được đun nóng với một lượng nhỏ lưu huỳnh) có độ đàn hồi, chịu nhiệt và chống mài mòn tốt hơn hẳn cao su thô vì:",
+        options: ["Các nguyên tử lưu huỳnh tạo cầu nối disulfide (–S–S–) liên kết các mạch polymer riêng lẻ thành mạng lưới không gian bền vững.", "Cao su hút thêm nhiều nước.", "Cao su bị phân hủy thành khí.", "Cao su hòa tan hoàn toàn trong cồn."],
+        correct: 0,
+        explanation: "Quá trình lưu hóa tạo ra các cầu nối –S–S– ngang giữa các chuỗi polymer, ngăn chúng trượt lên nhau nên tăng độ bền và tính đàn hồi."
+      },
+      {
+        id: 157, chapter: "VIII",
+        question: "Vật liệu composite là vật liệu mới được tổ hợp từ:",
+        options: ["Hai hay nhiều vật liệu khác nhau (thường gồm vật liệu nền polymer và vật liệu cốt gia cường), tạo nên tính năng vượt trội hơn từng vật liệu riêng lẻ.", "Chỉ một nguyên tố kim loại nguyên chất.", "Chỉ có không khí nén ở áp suất cao.", "Chỉ có nước cất đông lạnh."],
+        correct: 0,
+        explanation: "Vật liệu composite (như nhựa cốt sợi thủy tinh, sợi carbon) rất nhẹ nhưng siêu bền, chịu ăn mòn tốt, dùng chế tạo vỏ máy bay, tàu thuyền, bồn chứa."
+      },
+      {
+        id: 158, chapter: "VIII",
+        question: "Quần áo dệt từ sợi bông tự nhiên (cotton) có ưu điểm thoáng mát, thấm hút mồ hôi tốt nhưng dễ bị nhăn hơn vải sợi tổng hợp (polyester). Nhận định này là:",
+        options: ["Đúng.", "Sai.", "Chỉ đúng ở vùng cực.", "Chỉ đúng khi ngâm trong dầu hỏa."],
+        correct: 0,
+        explanation: "Sợi cotton chứa nhiều nhóm –OH ưa nước nên thấm hút mồ hôi tốt và thoáng khí, nhưng dễ tạo nếp gấp khi giặt vắt."
+      },
+      {
+        id: 159, chapter: "VIII",
+        question: "Polymer có công thức cấu tạo (–CH₂–CH₂–)ₙ được tổng hợp từ monomer nào sau đây?",
+        options: ["Ethylene (CH₂=CH₂).", "Methane (CH₄).", "Glucose (C₆H₁₂O₆).", "Acetic acid (CH₃COOH)."],
+        correct: 0,
+        explanation: "Khi trùng hợp ethylene (CH₂=CH₂), liên kết đôi mở ra tạo thành các mắt xích –CH₂–CH₂– nối tiếp nhau."
+      },
+      {
+        id: 160, chapter: "VIII",
+        question: "Vì sao không nên dùng các hộp nhựa mỏng dùng một lần (không chịu nhiệt) để đựng thức ăn nóng sôi, đồ chua hoặc nhiều dầu mỡ?",
+        options: ["Nhiệt độ cao, acid và dầu mỡ có thể làm biến dạng nhựa và thôi nhiễm các chất phụ gia độc hại vào thực phẩm.", "Vì nhựa sẽ biến thành kim loại nặng.", "Vì thức ăn sẽ đóng băng ngay lập tức.", "Vì làm tăng nồng độ oxygen trong thức ăn."],
+        correct: 0,
+        explanation: "Một số loại nhựa (như PS, PVC hoặc nhựa tái chế) khi gặp nhiệt độ cao hoặc chất béo dễ giải phóng monomer dư và phụ gia gây hại sức khỏe."
+      },
+      {
+        id: 161, chapter: "VIII",
+        question: "Polymer nào sau đây thuộc loại polymer nhiệt dẻo, thường dùng làm ống dẫn nước, vỏ dây điện và tấm lợp?",
+        options: ["Poly(vinyl chloride) (PVC).", "Tinh bột.", "Tơ tằm.", "Protein."],
+        correct: 0,
+        explanation: "PVC được tổng hợp từ vinyl chloride (CH₂=CHCl), có tính cách điện tốt, bền cơ học nên dùng làm ống nước và vỏ bọc dây cáp điện."
+      },
+      {
+        id: 162, chapter: "VIII",
+        question: "Sợi len tự nhiên có tính giữ nhiệt tốt nhưng không nên giặt bằng nước quá nóng hoặc xà phòng có tính kiềm mạnh vì:",
+        options: ["Len có bản chất là protein nên dễ bị biến tính, co rút và hư hỏng sợi vải.", "Len sẽ tan hoàn toàn như đường.", "Len sẽ bốc cháy trong nước.", "Len sẽ biến thành sợi thủy tinh."],
+        correct: 0,
+        explanation: "Sợi len lông cừu được cấu tạo từ protein keratin; nhiệt độ cao và môi trường kiềm mạnh làm đứt gãy liên kết và biến tính protein."
+      },
+      {
+        id: 163, chapter: "VIII",
+        question: "Đâu là cách phân biệt nhanh một mẫu vải lụa tơ tằm thật với một mẫu vải dệt từ tơ tổng hợp (như nylon/polyester) bằng phương pháp đốt thử một sợi nhỏ?",
+        options: ["Tơ tằm cháy có mùi khét như tóc cháy và tro bóp vụn; tơ tổng hợp cháy vón cục cứng và không có mùi tóc cháy.", "Tơ tằm không bao giờ cháy.", "Tơ tổng hợp cháy tạo khói màu xanh lam và mùi thơm hoa hồng.", "Cả hai đều tan ngay trong nước lạnh."],
+        correct: 0,
+        explanation: "Tơ tằm có bản chất protein (chứa N, S) nên khi đốt có mùi khét đặc trưng như tóc cháy và tro dễ bóp tan, còn nhựa tổng hợp nóng chảy vón cục."
+      },
+      {
+        id: 164, chapter: "VIII",
+        question: "Kí hiệu tái chế nhựa số 1 (PET hoặc PETE) thường gặp trên vỏ chai nước suối đóng chai nhắc nhở người dùng điều gì?",
+        options: ["Chỉ nên sử dụng một lần, không nên tái sử dụng nhiều lần để đựng nước nóng hoặc hóa chất.", "Có thể đun trực tiếp trên bếp gas.", "Làm từ kim loại nhôm nguyên chất.", "Có thể ăn được."],
+        correct: 0,
+        explanation: "Nhựa PET an toàn cho đồ uống lạnh dùng một lần nhưng nếu tái sử dụng lâu ngày hoặc đựng nước nóng dễ tích tụ vi khuẩn và thôi nhiễm chất hóa học."
+      },
+      {
+        id: 165, chapter: "VIII",
+        question: "Enzyme trong cơ thể người (như amylase, pepsin, lipase) có bản chất hóa học chủ yếu là:",
+        options: ["Protein.", "Alkane.", "Muối khoáng.", "Chất béo."],
+        correct: 0,
+        explanation: "Hầu hết các enzyme xúc tác cho các phản ứng sinh hóa trong cơ thể sống đều có bản chất là protein."
+      },
+      {
+        id: 166, chapter: "VIII",
+        question: "Chất nào sau đây có phân tử khối lớn nhất?",
+        options: ["Cellulose.", "Saccharose.", "Glucose.", "Ethylene."],
+        correct: 0,
+        explanation: "Cellulose là polymer thiên nhiên gồm hàng nghìn mắt xích C₆H₁₀O₅ nên có phân tử khối rất lớn (lên tới hàng triệu amu)."
+      },
+
+      // ==================== CHƯƠNG IX: KHAI THÁC TÀI NGUYÊN TỪ VỎ TRÁI ĐẤT (Câu 167 - Câu 200) ====================
+      {
+        id: 167, chapter: "IX",
+        question: "Vỏ Trái Đất là nguồn cung cấp nhiều loại tài nguyên thiên nhiên thiết yếu cho con người, bao gồm:",
+        options: ["Các loại đá, đất, quặng kim loại, khoáng sản phi kim, nhiên liệu hóa thạch và nước ngầm.", "Chỉ có ánh sáng mặt trời.", "Chỉ có khí ozone tầng bình lưu.", "Sóng điện từ vũ trụ."],
+        correct: 0,
+        explanation: "Vỏ Trái Đất chứa đa dạng các khoáng vật, quặng (sắt, nhôm, đồng...), đá vôi, cát thạch anh, muối mỏ, than đá, dầu mỏ..."
+      },
+      {
+        id: 168, chapter: "IX",
+        question: "Quặng khoáng sản là những loại đất, đá trong tự nhiên có chứa:",
+        options: ["Khoáng vật có ích với hàm lượng đủ lớn để có thể khai thác và chế biến mang lại hiệu quả kinh tế.", "Hoàn toàn là nước cất tinh khiết.", "Chỉ có không khí nén.", "Chỉ có vi sinh vật."],
+        correct: 0,
+        explanation: "Một loại đá chỉ được gọi là quặng khi hàm lượng khoáng vật có ích đạt mức đủ lớn cho phép khai thác có lãi về kinh tế."
+      },
+      {
+        id: 169, chapter: "IX",
+        question: "Đá vôi là loại đá trầm tích phổ biến trong vỏ Trái Đất có thành phần hóa học chính là:",
+        options: ["Calcium carbonate (CaCO₃).", "Sodium chloride (NaCl).", "Silicon dioxide (SiO₂).", "Iron(III) oxide (Fe₂O₃)."],
+        correct: 0,
+        explanation: "Đá vôi, đá phấn, đá hoa đều có thành phần chính là calcium carbonate (CaCO₃)."
+      },
+      {
+        id: 170, chapter: "IX",
+        question: "Quặng bauxite (có thành phần chính là Al₂O₃·2H₂O) là nguồn nguyên liệu chủ yếu để sản xuất kim loại nào?",
+        options: ["Aluminium (Al).", "Copper (Cu).", "Zinc (Zn).", "Silver (Ag)."],
+        correct: 0,
+        explanation: "Trong công nghiệp, người ta tinh chế quặng bauxite thu Al₂O₃ tinh khiết rồi điện phân nóng chảy để sản xuất nhôm (Al)."
+      },
+      {
+        id: 171, chapter: "IX",
+        question: "Quặng hematite dùng để luyện gang, thép trong công nghiệp luyện kim có thành phần chính là:",
+        options: ["Fe₂O₃ (iron(III) oxide).", "CuFeS₂.", "Al₂O₃.", "CaCO₃."],
+        correct: 0,
+        explanation: "Quặng hematite chứa hàm lượng sắt cao dưới dạng hợp chất iron(III) oxide (Fe₂O₃)."
+      },
+      {
+        id: 172, chapter: "IX",
+        question: "Nước biển và các mỏ muối dưới lòng đất là nguồn khai thác chủ yếu chất nào sau đây?",
+        options: ["Sodium chloride (NaCl).", "Vàng nguyên chất (Au).", "Kim cương.", "Than antraxit."],
+        correct: 0,
+        explanation: "Nước biển chứa khoảng 2,7–3,5% muối hòa tan, chủ yếu là sodium chloride (NaCl) – nguồn cung cấp muối ăn và nguyên liệu công nghiệp hóa chất."
+      },
+      {
+        id: 173, chapter: "IX",
+        question: "Từ nguồn nguyên liệu muối ăn (NaCl), ngành công nghiệp hóa chất cơ bản sản xuất được những sản phẩm quan trọng nào?",
+        options: ["Sodium hydroxide (NaOH), khí chlorine (Cl₂), khí hydrogen (H₂) và nước Javel.", "Xăng, dầu diesel và nhựa đường.", "Tinh bột và đường glucose.", "Cao su thiên nhiên."],
+        correct: 0,
+        explanation: "Điện phân dung dịch NaCl bão hòa có màng ngăn thu được NaOH, Cl₂ và H₂ – ba hóa chất nền tảng của công nghiệp hóa học."
+      },
+      {
+        id: 174, chapter: "IX",
+        question: "Đá vôi được khai thác và sử dụng rộng rãi trong các ngành công nghiệp nào?",
+        options: ["Sản xuất vôi sống (CaO), xi măng, thủy tinh, vật liệu xây dựng và làm chất trợ dung trong luyện kim.", "Sản xuất nước cất y tế.", "Sản xuất khí heli.", "Sản xuất đường mía."],
+        correct: 0,
+        explanation: "Đá vôi là nguyên liệu đầu vào không thể thiếu để nung vôi, sản xuất xi măng Portland, nấu thủy tinh và làm đá dăm xây dựng."
+      },
+      {
+        id: 175, chapter: "IX",
+        question: "Khi nung đá vôi (CaCO₃) ở nhiệt độ cao (khoảng 900–1000 °C) trong lò nung vôi, xảy ra phản ứng nhiệt phân tạo thành:",
+        options: ["Vôi sống (CaO) và khí carbon dioxide (CO₂).", "Kim loại Ca và khí O₂.", "Vôi tôi Ca(OH)₂ và khí H₂.", "Muối CaCl₂ và khí CO."],
+        correct: 0,
+        explanation: "CaCO₃ bị phân hủy bởi nhiệt tạo chất rắn calcium oxide (CaO – vôi sống) và giải phóng khí CO₂."
+      },
+      {
+        id: 176, chapter: "IX",
+        question: "Phương trình hóa học đúng của phản ứng nung đá vôi là:",
+        options: ["CaCO₃ → (t°) CaO + CO₂↑", "CaO + H₂O → Ca(OH)₂", "CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O", "2Ca + O₂ → (t°) 2CaO"],
+        correct: 0,
+        explanation: "Phản ứng nhiệt phân calcium carbonate: CaCO₃ → (t°) CaO + CO₂↑."
+      },
+      {
+        id: 177, chapter: "IX",
+        question: "Việc khai thác tài nguyên khoáng sản bừa bãi, không theo quy hoạch và thiếu công nghệ xử lí chất thải gây ra hậu quả gì?",
+        options: ["Cạn kiệt nhanh tài nguyên, sạt lở đất đá, phá vỡ cảnh quan tự nhiên, ô nhiễm nguồn nước và không khí.", "Làm tăng độ dày tầng ozone.", "Giúp khoáng sản tự tái tạo nhanh gấp đôi.", "Làm tăng diện tích rừng nguyên sinh."],
+        correct: 0,
+        explanation: "Khai thác tự phát gây thất thoát tài nguyên, để lại các moong khai thác sâu nguy hiểm, bụi mù và nước thải nhiễm kim loại nặng."
+      },
+      {
+        id: 178, chapter: "IX",
+        question: "Nguyên tắc khai thác và sử dụng tài nguyên khoáng sản bền vững là:",
+        options: ["Khai thác hợp lí, tiết kiệm, áp dụng công nghệ sạch, tái chế vật liệu và phục hồi môi trường sau khai thác.", "Khai thác cạn kiệt càng nhanh càng tốt.", "Xả toàn bộ đất đá thải xuống sông suối.", "Không cần tái chế kim loại phế liệu."],
+        correct: 0,
+        explanation: "Phát triển bền vững đòi hỏi sử dụng tiết kiệm tài nguyên không tái tạo, tăng cường tái chế và hoàn thổ trồng cây sau khi đóng cửa mỏ."
+      },
+      {
+        id: 179, chapter: "IX",
+        question: "Phương pháp truyền thống tại các ruộng muối ven biển nước ta để thu được muối ăn (NaCl) từ nước biển là:",
+        options: ["Lợi dụng nắng và gió làm bay hơi nước biển để muối NaCl kết tinh.", "Lọc nước biển qua giấy lọc.", "Dùng nam châm hút muối ra khỏi nước.", "Đun lạnh nước biển xuống -100 °C."],
+        correct: 0,
+        explanation: "Khi nước biển bốc hơi dưới ánh nắng mặt trời, nồng độ NaCl tăng dần đến bão hòa và kết tinh thành hạt muối trên nền ruộng."
+      },
+      {
+        id: 180, chapter: "IX",
+        question: "Cát thạch anh (chứa chủ yếu SiO₂) và các khoáng vật silicate là nguyên liệu cơ bản để sản xuất:",
+        options: ["Thủy tinh, gốm sứ và xi măng.", "Đường kính và mật ong.", "Nước ngọt có gas.", "Thuốc kháng sinh."],
+        correct: 0,
+        explanation: "Công nghiệp silicate sử dụng đất sét (alumino-silicate), cát trắng (SiO₂) và đá vôi để sản xuất gốm sứ, thủy tinh và xi măng."
+      },
+      {
+        id: 181, chapter: "IX",
+        question: "Khối lượng vôi sống (CaO) tối đa thu được khi nung hoàn toàn 100 g CaCO₃ (M(CaCO₃) = 100 g/mol; M(CaO) = 56 g/mol) là:",
+        options: ["56 g.", "44 g.", "100 g.", "112 g."],
+        correct: 0,
+        explanation: "n(CaCO₃) = 100 / 100 = 1 mol. Theo CaCO₃ → (t°) CaO + CO₂, n(CaO) = 1 mol ⇒ m(CaO) = 1 × 56 = 56 g."
+      },
+      {
+        id: 182, chapter: "IX",
+        question: "Thể tích khí CO₂ (ở đkc, 1 mol = 24,79 L) sinh ra khi nhiệt phân hoàn toàn 1 mol CaCO₃ là:",
+        options: ["24,79 L.", "12,395 L.", "49,58 L.", "22,40 L."],
+        correct: 0,
+        explanation: "Từ phương trình CaCO₃ → (t°) CaO + CO₂↑, 1 mol CaCO₃ tạo ra 1 mol CO₂ ⇒ V(CO₂) = 1 × 24,79 = 24,79 L."
+      },
+      {
+        id: 183, chapter: "IX",
+        question: "Đá vôi tan dần trong dung dịch HCl loãng và sủi bọt khí CO₂. Đây là phản ứng hóa học thuộc loại:",
+        options: ["Muối carbonate tác dụng với dung dịch acid tạo muối mới, khí CO₂ và H₂O.", "Oxide base tác dụng với base.", "Kim loại tác dụng với nước.", "Phản ứng trùng hợp."],
+        correct: 0,
+        explanation: "Phương trình: CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O. Đây là tính chất đặc trưng của muối carbonate với acid."
+      },
+      {
+        id: 184, chapter: "IX",
+        question: "Khi cho vôi sống (CaO) tác dụng với nước (tôi vôi) tạo thành Ca(OH)₂. Quá trình này có đặc điểm:",
+        options: ["Tỏa ra rất nhiều nhiệt, có thể làm nước sôi lên.", "Thu nhiệt mạnh làm nước đóng băng.", "Tạo kết tủa màu đỏ gạch.", "Không có phản ứng xảy ra."],
+        correct: 0,
+        explanation: "CaO + H₂O → Ca(OH)₂ là phản ứng tỏa nhiệt mạnh; do đó khi tôi vôi cần tuân thủ an toàn, tránh đứng gần hố vôi đang sôi."
+      },
+      {
+        id: 185, chapter: "IX",
+        question: "Khí CO₂ thoát ra nhiều từ các lò nung vôi thủ công nếu không được thu hồi xử lí sẽ góp phần:",
+        options: ["Làm gia tăng hiệu ứng nhà kính và biến đổi khí hậu.", "Làm giảm nhiệt độ Trái Đất.", "Tạo mưa vàng.", "Làm tăng nồng độ khí O₂."],
+        correct: 0,
+        explanation: "Mỗi tấn CaO sản xuất ra đều kèm theo gần 0,79 tấn khí CO₂ thải ra khí quyển nếu không có hệ thống thu hồi."
+      },
+      {
+        id: 186, chapter: "IX",
+        question: "Để cải tạo đất trồng bị chua (hạ độ chua của đất phèn, đất bạc màu), người nông dân thường bón:",
+        options: ["Bột đá vôi (CaCO₃), vôi sống (CaO) hoặc vôi tôi (Ca(OH)₂) với liều lượng phù hợp.", "Cát trắng tinh khiết.", "Dầu hỏa.", "Muối ăn NaCl."],
+        correct: 0,
+        explanation: "CaO, Ca(OH)₂ và CaCO₃ có tính base nên trung hòa được acid dư trong đất chua, đồng thời cung cấp nguyên tố calcium cho cây."
+      },
+      {
+        id: 187, chapter: "IX",
+        question: "Khi bón vôi khử chua cho đất nông nghiệp, cần tránh làm điều gì sau đây?",
+        options: ["Không trộn vôi bón cùng lúc với phân đạm ammonium (như NH₄Cl, (NH₄)₂SO₄) vì vôi phản ứng giải phóng khí NH₃ làm mất đạm.", "Bón đúng liều lượng khuyến cáo theo độ pH của đất.", "Bón trước khi gieo trồng một thời gian.", "Dùng trang bị bảo hộ khi rải vôi bột."],
+        correct: 0,
+        explanation: "Ca(OH)₂ tác dụng với muối ammonium (NH₄⁺) sinh ra khí NH₃ bay hơi, làm thất thoát dinh dưỡng đạm của phân bón."
+      },
+      {
+        id: 188, chapter: "IX",
+        question: "Trong hoạt động khai thác mỏ lộ thiên (như mỏ than, mỏ đá), nguồn phát sinh bụi mịn lớn nhất vào không khí là từ:",
+        options: ["Khoan nổ mìn, xúc bốc đất đá, vận chuyển trên đường mỏ và nghiền sàng khoáng sản.", "Trồng cây xanh phủ xanh bãi thải.", "Sử dụng xe tưới nước dập bụi.", "Lắp đặt hệ thống lọc bụi túi vải."],
+        correct: 0,
+        explanation: "Các công đoạn cơ giới hóa như nổ mìn, nghiền sàng và xe tải chạy trên đường đất tạo ra lượng lớn bụi mịn PM10, PM2.5."
+      },
+      {
+        id: 189, chapter: "IX",
+        question: "Nước thải từ quá trình tuyển rửa quặng kim loại thường chứa nhiều ion kim loại nặng (chì, thủy ngân, arsenic...). Nếu xả thẳng ra sông suối sẽ gây hậu quả:",
+        options: ["Ô nhiễm nguồn nước nghiêm trọng, tích lũy sinh học qua chuỗi thức ăn gây bệnh nguy hiểm cho người và động vật.", "Làm nước sông trở thành nước khoáng chữa bệnh.", "Giúp cá tôm sinh trưởng nhanh hơn.", "Làm sạch lòng sông."],
+        correct: 0,
+        explanation: "Kim loại nặng không bị phân hủy sinh học, tích tụ trong cơ thể sinh vật thủy sinh và gây ngộ độc mãn tính cho con người."
+      },
+      {
+        id: 190, chapter: "IX",
+        question: "Khái niệm \"tài nguyên khoáng sản không tái tạo\" có nghĩa là:",
+        options: ["Trữ lượng trong vỏ Trái Đất là hữu hạn; sau khi khai thác sử dụng hết sẽ không thể tự phục hồi lại trong thang thời gian đời người.", "Có thể tự tạo ra ngay sau vài giờ.", "Luôn có sẵn vô tận ở bất kì đâu.", "Không có giá trị sử dụng."],
+        correct: 0,
+        explanation: "Các mỏ quặng, than đá, dầu mỏ hình thành qua hàng triệu năm địa chất nên khi đã khai thác cạn thì không thể tái tạo kịp."
+      },
+      {
+        id: 191, chapter: "IX",
+        question: "Việc thu gom và tái chế kim loại phế liệu (như lon nhôm, sắt thép vụn, dây đồng) đem lại lợi ích to lớn nào?",
+        options: ["Tiết kiệm đáng kể năng lượng so với luyện từ quặng, giảm khai thác tài nguyên mỏ và giảm ô nhiễm môi trường.", "Tốn nhiều điện năng hơn khai thác quặng nguyên sinh.", "Làm tăng lượng khí thải nhà kính.", "Không có ý nghĩa kinh tế."],
+        correct: 0,
+        explanation: "Ví dụ tái chế nhôm tiết kiệm tới ~95% năng lượng điện so với điện phân Al₂O₃ từ quặng bauxite, đồng thời giảm rác thải rắn."
+      },
+      {
+        id: 192, chapter: "IX",
+        question: "Thành phần phần trăm theo khối lượng của nguyên tố calcium (Ca) trong hợp chất CaCO₃ (Ca = 40, C = 12, O = 16) là:",
+        options: ["40%.", "12%.", "48%.", "20%."],
+        correct: 0,
+        explanation: "M(CaCO₃) = 40 + 12 + 16 × 3 = 100 g/mol ⇒ %m(Ca) = (40 / 100) × 100% = 40%."
+      },
+      {
+        id: 193, chapter: "IX",
+        question: "Thành phần phần trăm theo khối lượng của nguyên tố oxygen (O) trong hợp chất CaCO₃ (M = 100 g/mol) là:",
+        options: ["48%.", "40%.", "12%.", "16%."],
+        correct: 0,
+        explanation: "Trong 1 mol CaCO₃ có 3 mol O (khối lượng 3 × 16 = 48 g) ⇒ %m(O) = (48 / 100) × 100% = 48%."
+      },
+      {
+        id: 194, chapter: "IX",
+        question: "Một mẫu đá vôi tự nhiên chứa 80% CaCO₃ về khối lượng, phần còn lại là tạp chất trơ. Khối lượng CaCO₃ có trong 50 g mẫu đá vôi đó là:",
+        options: ["40 g.", "10 g.", "50 g.", "80 g."],
+        correct: 0,
+        explanation: "m(CaCO₃) = 50 × 80% = 40 g."
+      },
+      {
+        id: 195, chapter: "IX",
+        question: "Khi điện phân dung dịch NaCl bão hòa có màng ngăn xốp giữa hai điện cực, các sản phẩm thu được là:",
+        options: ["Dung dịch NaOH, khí Cl₂ và khí H₂.", "Kim loại Na và khí O₂.", "Muối NaClO₃ và H₂O.", "Acid HCl và CaCO₃."],
+        correct: 0,
+        explanation: "Phương trình điện phân dung dịch có màng ngăn: 2NaCl + 2H₂O → (đpdd, màng ngăn) 2NaOH + Cl₂↑ + H₂↑."
+      },
+      {
+        id: 196, chapter: "IX",
+        question: "Nước Javel (dung dịch hỗn hợp NaCl và NaClO dùng để tẩy trắng, sát trùng) được điều chế bằng cách dẫn khí Cl₂ vào dung dịch:",
+        options: ["NaOH ở nhiệt độ thường.", "H₂SO₄ đặc.", "CuSO₄.", "BaCl₂."],
+        correct: 0,
+        explanation: "Phương trình: Cl₂ + 2NaOH → NaCl + NaClO + H₂O. Dung dịch thu được gọi là nước Javel."
+      },
+      {
+        id: 197, chapter: "IX",
+        question: "Khi sử dụng nước Javel hoặc hóa chất tẩy rửa chứa chlorine tại nhà, nguyên tắc an toàn bắt buộc là:",
+        options: ["Đeo găng tay, mở cửa thông thoáng và tuyệt đối KHÔNG trộn lẫn nước Javel với dung dịch acid (như giấm, nước tẩy bồn cầu chứa HCl) vì sẽ sinh khí độc Cl₂.", "Uống trực tiếp để sát khuẩn họng.", "Trộn chung với acid mạnh để tăng lực tẩy.", "Đun sôi trong phòng đóng kín cửa."],
+        correct: 0,
+        explanation: "NaClO trong nước Javel phản ứng với HCl/acid giải phóng khí chlorine (Cl₂) màu vàng lục rất độc, gây ngạt thở và tổn thương phổi nghiêm trọng."
+      },
+      {
+        id: 198, chapter: "IX",
+        question: "Làm ruộng bậc thang trên các sườn đồi, núi dốc ở vùng trung du và miền núi nước ta có tác dụng quan trọng nào đối với tài nguyên đất?",
+        options: ["Giảm tốc độ dòng chảy nước mưa, hạn chế xói mòn, rửa trôi lớp đất màu và giữ ẩm cho cây trồng.", "Làm tăng nguy cơ sạt lở đất.", "Biến đất rừng thành sa mạc.", "Ngăn cản cây trồng quang hợp."],
+        correct: 0,
+        explanation: "Ruộng bậc thang chia sườn dốc thành các mặt bằng nhỏ nằm ngang, giữ nước và ngăn đất màu bị cuốn trôi khi mưa lớn."
+      },
+      {
+        id: 199, chapter: "IX",
+        question: "Cho 0,2 mol CaCO₃ tác dụng hoàn toàn với dung dịch HCl dư, số mol khí CO₂ thu được là:",
+        options: ["0,2 mol.", "0,1 mol.", "0,4 mol.", "0,6 mol."],
+        correct: 0,
+        explanation: "Theo phương trình CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O, tỉ lệ mol CaCO₃ : CO₂ là 1 : 1 nên n(CO₂) = 0,2 mol."
+      },
+      {
+        id: 200, chapter: "IX",
+        question: "Trách nhiệm thiết thực của mỗi học sinh và công dân trong việc bảo vệ tài nguyên từ vỏ Trái Đất là:",
+        options: ["Sử dụng tiết kiệm vật liệu, điện nước; hạn chế rác thải; phân loại rác để tái sử dụng, tái chế và tuyên truyền bảo vệ môi trường.", "Cho rằng việc bảo vệ tài nguyên chỉ là nhiệm vụ của các công ty khai khoáng.", "Sử dụng càng nhiều đồ dùng một lần càng tốt.", "Vứt pin cũ và rác thải điện tử chung với rác hữu cơ."],
+        correct: 0,
+        explanation: "Mỗi hành động tiết kiệm giấy, nhựa, kim loại và năng lượng của cá nhân đều trực tiếp làm giảm áp lực khai thác tài nguyên từ vỏ Trái Đất."
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "khtn9_quiz_progress_v1";
+
+    let state = {
+      currentIndex: 0,          // Vị trí câu hỏi hiện tại trong mảng QUESTIONS (0..199)
+      answers: {},              // Lưu dạng { questionId: selectedOptionIndex }
+      chapterFilter: "all",     // "all" | "IV" | "V" | "VI" | "VII" | "VIII" | "IX"
+      wrongOnly: false          // true nếu đang bật chế độ lọc câu làm sai
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            state.answers = parsed.answers || {};
+            if (typeof parsed.currentIndex === "number" && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTIONS.length) {
+              state.currentIndex = parsed.currentIndex;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Không thể đọc tiến độ từ localStorage:", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          currentIndex: state.currentIndex
+        }));
+      } catch (e) {
+        console.warn("Không thể lưu tiến độ vào localStorage:", e);
+      }
+    }
+
+    // =========================================================================
+    // TRUY XUẤT PHẦN TỬ DOM
+    // =========================================================================
+    const els = {
+      statAnswered: document.getElementById("stat-answered"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statAccuracy: document.getElementById("stat-accuracy"),
+      mStatAnswered: document.getElementById("m-stat-answered"),
+      mStatCorrect: document.getElementById("m-stat-correct"),
+      mStatWrong: document.getElementById("m-stat-wrong"),
+      mStatAccuracy: document.getElementById("m-stat-accuracy"),
+
+      chapterFilter: document.getElementById("chapter-filter"),
+      wrongOnlyToggle: document.getElementById("wrong-only-toggle"),
+      wrongCountBadge: document.getElementById("wrong-count-badge"),
+      filterProgressLabel: document.getElementById("filter-progress-label"),
+      filterProgressText: document.getElementById("filter-progress-text"),
+      filterProgressBar: document.getElementById("filter-progress-bar"),
+      questionGrid: document.getElementById("question-grid"),
+      emptyFilterMsg: document.getElementById("empty-filter-msg"),
+
+      qNumberBadge: document.getElementById("q-number-badge"),
+      qChapterBadge: document.getElementById("q-chapter-badge"),
+      qText: document.getElementById("q-text"),
+      optionsContainer: document.getElementById("options-container"),
+      explanationBox: document.getElementById("explanation-box"),
+      resultIcon: document.getElementById("result-icon"),
+      resultTitle: document.getElementById("result-title"),
+      correctLetterPill: document.getElementById("correct-letter-pill"),
+      explanationText: document.getElementById("explanation-text"),
+
+      prevBtn: document.getElementById("prev-btn"),
+      nextBtn: document.getElementById("next-btn"),
+      nextUnansweredBtn: document.getElementById("next-unanswered-btn"),
+
+      mobileDrawerBtn: document.getElementById("mobile-drawer-btn"),
+      closeDrawerBtn: document.getElementById("close-drawer-btn"),
+      sidebarDrawer: document.getElementById("sidebar-drawer"),
+      drawerBackdrop: document.getElementById("drawer-backdrop"),
+
+      resetBtn: document.getElementById("reset-btn"),
+      resetModal: document.getElementById("reset-modal"),
+      cancelResetBtn: document.getElementById("cancel-reset-btn"),
+      confirmResetBtn: document.getElementById("confirm-reset-btn"),
+      toastMsg: document.getElementById("toast-msg")
+    };
+
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    function showToast(message) {
+      els.toastMsg.textContent = message;
+      els.toastMsg.classList.remove("hidden");
+      clearTimeout(els.toastMsg._timer);
+      els.toastMsg._timer = setTimeout(() => {
+        els.toastMsg.classList.add("hidden");
+      }, 2400);
+    }
+
+    // Lấy danh sách câu hỏi thỏa mãn bộ lọc hiện tại
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        const matchChapter = state.chapterFilter === "all" || q.chapter === state.chapterFilter;
+        if (!matchChapter) return false;
+        if (state.wrongOnly) {
+          const userAns = state.answers[q.id];
+          return userAns !== undefined && userAns !== q.correct;
+        }
+        return true;
+      });
+    }
+
+    // Cập nhật thống kê tổng và tiến độ chương
+    function updateStats() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let totalWrong = 0;
+
+      QUESTIONS.forEach((q) => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          totalAnswered++;
+          if (ans === q.correct) totalCorrect++;
+          else totalWrong++;
+        }
+      });
+
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      els.statAnswered.textContent = `${totalAnswered}/${QUESTIONS.length}`;
+      els.statCorrect.textContent = totalCorrect;
+      els.statWrong.textContent = totalWrong;
+      els.statAccuracy.textContent = `${accuracy}%`;
+
+      els.mStatAnswered.textContent = `${totalAnswered}/${QUESTIONS.length}`;
+      els.mStatCorrect.textContent = totalCorrect;
+      els.mStatWrong.textContent = totalWrong;
+      els.mStatAccuracy.textContent = `${accuracy}%`;
+
+      els.wrongCountBadge.textContent = totalWrong;
+
+      // Tiến độ theo chương đang chọn
+      const chapterPool = QUESTIONS.filter((q) => state.chapterFilter === "all" || q.chapter === state.chapterFilter);
+      const chapterAnswered = chapterPool.filter((q) => state.answers[q.id] !== undefined).length;
+      const pct = chapterPool.length > 0 ? Math.round((chapterAnswered / chapterPool.length) * 100) : 0;
+
+      els.filterProgressLabel.textContent = state.chapterFilter === "all" ? "Tiến độ toàn bộ" : `Tiến độ Chương ${state.chapterFilter}`;
+      els.filterProgressText.textContent = `${chapterAnswered} / ${chapterPool.length}`;
+      els.filterProgressBar.style.width = `${pct}%`;
+    }
+
+    // Render lưới danh sách câu hỏi bên trái
+    function renderGrid() {
+      const filtered = getFilteredQuestions();
+      els.questionGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        els.emptyFilterMsg.classList.remove("hidden");
+        return;
+      }
+      els.emptyFilterMsg.classList.add("hidden");
+
+      const currentQ = QUESTIONS[state.currentIndex];
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.dataset.qid = q.id;
+
+        const userAns = state.answers[q.id];
+        const isCurrent = currentQ && currentQ.id === q.id;
+
+        let baseClass = "h-10 rounded-xl text-xs font-bold transition flex items-center justify-center border ";
+
+        if (userAns === undefined) {
+          baseClass += isCurrent
+            ? "bg-indigo-50 text-indigo-700 border-indigo-600 ring-2 ring-indigo-600/30"
+            : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100";
+        } else if (userAns === q.correct) {
+          baseClass += isCurrent
+            ? "bg-emerald-600 text-white border-emerald-700 ring-2 ring-indigo-600"
+            : "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600";
+        } else {
+          baseClass += isCurrent
+            ? "bg-rose-600 text-white border-rose-700 ring-2 ring-indigo-600"
+            : "bg-rose-500 text-white border-rose-600 hover:bg-rose-600";
+        }
+
+        btn.className = baseClass;
+        btn.addEventListener("click", () => {
+          state.currentIndex = q.id - 1;
+          saveProgress();
+          renderAll();
+          closeMobileDrawer();
+        });
+
+        fragment.appendChild(btn);
+      });
+
+      els.questionGrid.appendChild(fragment);
+
+      // Cuộn nhẹ nút đang chọn vào tầm nhìn trong lưới
+      const activeBtn = els.questionGrid.querySelector(`[data-qid="${currentQ.id}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    // Render nội dung câu hỏi & 4 đáp án chính
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      if (!q) return;
+
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      els.qNumberBadge.textContent = `Câu ${q.id} / ${QUESTIONS.length}`;
+      els.qChapterBadge.textContent = CHAPTER_NAMES[q.chapter] || `Chương ${q.chapter}`;
+      els.qText.textContent = q.question;
+
+      // Render 4 lựa chọn A, B, C, D
+      els.optionsContainer.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const letter = OPTION_LETTERS[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cardClass = "w-full text-left p-4 sm:p-4.5 rounded-2xl border-2 transition-all flex items-start gap-3.5 ";
+        let badgeClass = "w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ";
+        let statusTag = "";
+
+        if (!isAnswered) {
+          cardClass += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 active:scale-[0.995] cursor-pointer";
+          badgeClass += "bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white";
+        } else {
+          if (idx === q.correct) {
+            cardClass += "border-emerald-500 bg-emerald-50/80 text-emerald-950 shadow-xs";
+            badgeClass += "bg-emerald-600 text-white";
+            statusTag = `<span class="ml-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">Đúng</span>`;
+          } else if (idx === userAns) {
+            cardClass += "border-rose-500 bg-rose-50/80 text-rose-950";
+            badgeClass += "bg-rose-600 text-white";
+            statusTag = `<span class="ml-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-600 text-white">Bạn chọn</span>`;
+          } else {
+            cardClass += "border-slate-200/70 bg-slate-50/50 text-slate-400 opacity-75";
+            badgeClass += "bg-slate-200/70 text-slate-400";
+          }
+        }
+
+        btn.className = `group ${cardClass}`;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-relaxed pt-0.5 flex-1">${optText}</span>
+          ${statusTag}
+        `;
+
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectOption(idx));
+        }
+
+        els.optionsContainer.appendChild(btn);
+      });
+
+      // Hiển thị hộp lời giải chi tiết nếu đã chọn đáp án
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        els.explanationBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+
+        if (isCorrect) {
+          els.explanationBox.classList.add("bg-emerald-50", "border-emerald-200");
+          els.resultIcon.className = "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 font-bold text-white bg-emerald-600";
+          els.resultIcon.textContent = "✓";
+          els.resultTitle.className = "font-bold text-sm sm:text-base text-emerald-800";
+          els.resultTitle.textContent = "Chính xác! Chúc mừng bạn.";
+          els.correctLetterPill.className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200";
+        } else {
+          els.explanationBox.classList.add("bg-rose-50", "border-rose-200");
+          els.resultIcon.className = "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 font-bold text-white bg-rose-600";
+          els.resultIcon.textContent = "✕";
+          els.resultTitle.className = "font-bold text-sm sm:text-base text-rose-800";
+          els.resultTitle.textContent = `Chưa chính xác! Bạn đã chọn ${OPTION_LETTERS[userAns]}.`;
+          els.correctLetterPill.className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white text-emerald-700 border border-emerald-300";
+        }
+
+        els.correctLetterPill.textContent = `Đáp án đúng: ${OPTION_LETTERS[q.correct]}`;
+        els.explanationText.textContent = q.explanation;
+      } else {
+        els.explanationBox.classList.add("hidden");
+      }
+
+      // Cập nhật trạng thái nút Trước / Tiếp theo
+      const filtered = getFilteredQuestions();
+      const posInFiltered = filtered.findIndex((item) => item.id === q.id);
+
+      if (filtered.length > 0 && posInFiltered !== -1) {
+        els.prevBtn.disabled = posInFiltered === 0;
+        els.nextBtn.disabled = posInFiltered === filtered.length - 1;
+      } else {
+        els.prevBtn.disabled = state.currentIndex === 0;
+        els.nextBtn.disabled = state.currentIndex === QUESTIONS.length - 1;
+      }
+    }
+
+    function selectOption(optionIndex) {
+      const q = QUESTIONS[state.currentIndex];
+      if (!q || state.answers[q.id] !== undefined) return;
+
+      state.answers[q.id] = optionIndex;
+      saveProgress();
+      renderAll();
+    }
+
+    function navigateStep(delta) {
+      const filtered = getFilteredQuestions();
+      const currentQ = QUESTIONS[state.currentIndex];
+
+      if (filtered.length > 0) {
+        const pos = filtered.findIndex((item) => item.id === currentQ.id);
+        if (pos !== -1) {
+          const targetPos = pos + delta;
+          if (targetPos >= 0 && targetPos < filtered.length) {
+            state.currentIndex = filtered[targetPos].id - 1;
+            saveProgress();
+            renderAll();
+          }
+          return;
+        }
+      }
+
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        state.currentIndex = nextIdx;
+        saveProgress();
+        renderAll();
+      }
+    }
+
+    function goToNextUnanswered() {
+      const pool = QUESTIONS.filter((q) => state.chapterFilter === "all" || q.chapter === state.chapterFilter);
+      if (pool.length === 0) return;
+
+      // Tìm câu chưa làm sau câu hiện tại
+      const after = pool.find((q) => q.id > QUESTIONS[state.currentIndex].id && state.answers[q.id] === undefined);
+      const anyUnanswered = after || pool.find((q) => state.answers[q.id] === undefined);
+
+      if (anyUnanswered) {
+        state.wrongOnly = false;
+        updateWrongToggleUI();
+        state.currentIndex = anyUnanswered.id - 1;
+        saveProgress();
+        renderAll();
+      } else {
+        showToast("Bạn đã hoàn thành tất cả câu hỏi trong mục này!");
+      }
+    }
+
+    function updateWrongToggleUI() {
+      if (state.wrongOnly) {
+        els.wrongOnlyToggle.className = "text-xs font-semibold px-2.5 py-1 rounded-lg border border-rose-500 bg-rose-600 text-white transition flex items-center gap-1 shadow-xs";
+      } else {
+        els.wrongOnlyToggle.className = "text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition flex items-center gap-1";
+      }
+    }
+
+    function renderAll() {
+      updateStats();
+      renderGrid();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // ĐIỀU KHIỂN DRAWER MOBILE & MODAL LÀM LẠI
+    // =========================================================================
+    function openMobileDrawer() {
+      els.sidebarDrawer.classList.remove("-translate-x-full");
+      els.drawerBackdrop.classList.remove("hidden");
+    }
+
+    function closeMobileDrawer() {
+      els.sidebarDrawer.classList.add("-translate-x-full");
+      els.drawerBackdrop.classList.add("hidden");
+    }
+
+    els.mobileDrawerBtn.addEventListener("click", openMobileDrawer);
+    els.closeDrawerBtn.addEventListener("click", closeMobileDrawer);
+    els.drawerBackdrop.addEventListener("click", closeMobileDrawer);
+
+    // Bộ lọc chương
+    els.chapterFilter.addEventListener("change", (e) => {
+      state.chapterFilter = e.target.value;
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0 && !filtered.some((q) => q.id === QUESTIONS[state.currentIndex].id)) {
+        state.currentIndex = filtered[0].id - 1;
+      }
+      renderAll();
+    });
+
+    // Bộ lọc chỉ câu sai
+    els.wrongOnlyToggle.addEventListener("click", () => {
+      state.wrongOnly = !state.wrongOnly;
+      updateWrongToggleUI();
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0 && !filtered.some((q) => q.id === QUESTIONS[state.currentIndex].id)) {
+        state.currentIndex = filtered[0].id - 1;
+      } else if (filtered.length === 0 && state.wrongOnly) {
+        showToast("Chưa có câu làm sai nào trong mục đang chọn.");
+      }
+      renderAll();
+    });
+
+    // Nút điều hướng
+    els.prevBtn.addEventListener("click", () => navigateStep(-1));
+    els.nextBtn.addEventListener("click", () => navigateStep(1));
+    els.nextUnansweredBtn.addEventListener("click", goToNextUnanswered);
+
+    // Modal xác nhận Reset
+    els.resetBtn.addEventListener("click", () => {
+      els.resetModal.classList.remove("hidden");
+      els.resetModal.classList.add("flex");
+    });
+
+    els.cancelResetBtn.addEventListener("click", () => {
+      els.resetModal.classList.add("hidden");
+      els.resetModal.classList.remove("flex");
+    });
+
+    els.confirmResetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.wrongOnly = false;
+      state.chapterFilter = "all";
+      els.chapterFilter.value = "all";
+      updateWrongToggleUI();
+      saveProgress();
+      renderAll();
+      els.resetModal.classList.add("hidden");
+      els.resetModal.classList.remove("flex");
+      showToast("Đã đặt lại toàn bộ 200 câu hỏi!");
+    });
+
+    // Hỗ trợ phím tắt (Mũi tên Trái/Phải và A/B/C/D hoặc 1/2/3/4)
+    document.addEventListener("keydown", (e) => {
+      if (!els.resetModal.classList.contains("hidden")) return;
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+
+      const key = e.key.toUpperCase();
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigateStep(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigateStep(1);
+      } else if (key === "A" || key === "1") {
+        selectOption(0);
+      } else if (key === "B" || key === "2") {
+        selectOption(1);
+      } else if (key === "C" || key === "3") {
+        selectOption(2);
+      } else if (key === "D" || key === "4") {
+        selectOption(3);
+      }
+    });
+
+    // Khởi chạy ứng dụng khi tải trang xong
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
