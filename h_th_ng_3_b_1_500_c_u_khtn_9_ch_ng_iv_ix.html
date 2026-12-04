@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống 3 Bộ Đề (1.500 Câu) KHTN 9 (Chương IV - IX)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Thanh cuộn tinh gọn cho bảng điều hướng và khung nội dung */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+    .chem sub {
+      font-size: 0.74em;
+      line-height: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen w-screen overflow-hidden flex flex-col select-none sm:select-auto">
+
+  <!-- THANH TIÊU ĐỀ & CHUYỂN ĐỔI BỘ ĐỀ (HEADER) -->
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 shadow-xs z-20">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+        KHTN9
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+          Ngân Hàng 1.500 Câu Trắc Nghiệm KHTN 9
+        </h1>
+        <p class="text-[11px] text-slate-500 hidden sm:block">
+          Chương IV – IX (GDPT 2018) • Chuẩn đkc 24,79 L/mol • Giải chi tiết từng bước
+        </p>
+      </div>
+    </div>
+
+    <!-- Thanh chuyển đổi nhanh 3 Bộ Đề -->
+    <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full" id="deckTabs">
+      <button onclick="switchDeck(1)" id="tab-deck-1"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+        <span>Bộ Đề 1</span>
+        <span class="px-1.5 py-0.5 rounded-md text-[10px] bg-indigo-100 text-indigo-700 font-bold" id="badge-deck-1">0/500</span>
+      </button>
+      <button onclick="switchDeck(2)" id="tab-deck-2"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+        <span>Bộ Đề 2</span>
+        <span class="px-1.5 py-0.5 rounded-md text-[10px] bg-emerald-100 text-emerald-700 font-bold" id="badge-deck-2">0/500</span>
+      </button>
+      <button onclick="switchDeck(3)" id="tab-deck-3"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+        <span>Bộ Đề 3</span>
+        <span class="px-1.5 py-0.5 rounded-md text-[10px] bg-amber-100 text-amber-700 font-bold" id="badge-deck-3">0/500</span>
+      </button>
+    </div>
+
+    <!-- Thống kê nhanh bộ đề hiện tại + Nút mở Bảng điều hướng trên Mobile -->
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-2 text-xs bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+        <span class="text-emerald-600 font-bold" id="stat-correct">Đúng: 0</span>
+        <span class="text-slate-300">|</span>
+        <span class="text-rose-600 font-bold" id="stat-wrong">Sai: 0</span>
+        <span class="text-slate-300">|</span>
+        <span class="text-indigo-700 font-extrabold" id="stat-score">Điểm: 0.00</span>
+      </div>
+      <button onclick="openResetModal()" title="Làm lại bộ đề này"
+        class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition-colors text-xs font-semibold flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span class="hidden lg:inline">Làm lại</span>
+      </button>
+      <button onclick="toggleDrawer()"
+        class="lg:hidden px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-xs flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span>Bảng câu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- THANH MÔ TẢ BỘ ĐỀ & BỘ LỌC THÔNG MINH -->
+  <div class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
+    <div class="flex items-center gap-2 text-slate-600 font-medium truncate max-w-full">
+      <span class="inline-block w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
+      <span id="deck-subtitle" class="truncate">Bộ Đề 1 (500 câu): Chuyên sâu Tính toán & Phương trình hóa học.</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+      <!-- Lọc Chương -->
+      <select id="filter-chapter" onchange="applyFilters()"
+        class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="ALL">Tất cả Chương (IV – IX)</option>
+        <option value="IV">Chương IV: Alkane & Alkene</option>
+        <option value="V">Chương V: Nguồn nhiên liệu</option>
+        <option value="VI">Chương VI: Ethylic Alcohol & Acetic Acid</option>
+        <option value="VII">Chương VII: Lipid & Carbohydrate</option>
+        <option value="VIII">Chương VIII: Protein & Polymer</option>
+        <option value="IX">Chương IX: Tài nguyên vỏ Trái Đất</option>
+      </select>
+
+      <!-- Lọc Dạng bài -->
+      <select id="filter-type" onchange="applyFilters()"
+        class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="ALL">Tất cả 5 dạng bài</option>
+        <option value="LY_THUYET">1. Lý thuyết</option>
+        <option value="PHUONG_TRINH">2. Phương trình hóa học</option>
+        <option value="TINH_TOAN">3. Tính toán (đkc 24,79)</option>
+        <option value="UNG_DUNG">4. Ứng dụng thực tiễn</option>
+        <option value="DUNG_SAI">5. Chọn 1 câu Đúng hoặc Sai</option>
+      </select>
+
+      <!-- Lọc Trạng thái -->
+      <select id="filter-status" onchange="applyFilters()"
+        class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="UNANSWERED">Chưa làm</option>
+        <option value="WRONG">Làm sai</option>
+        <option value="CORRECT">Làm đúng</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- KHU VỰC LÀM VIỆC CHÍNH (CHIA 2 CỘT TRÊN MÀN HÌNH LỚN) -->
+  <main class="flex-1 flex overflow-hidden relative">
+
+    <!-- CỘT TRÁI: HIỂN THỊ CÂU HỎI, ĐÁP ÁN & LỜI GIẢI CHI TIẾT -->
+    <section class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50">
+      <div class="flex-1 overflow-y-auto p-3 sm:p-6" id="question-scroll-area">
+        <div class="max-w-3xl mx-auto space-y-4 pb-6" id="question-container">
+          <!-- Nội dung câu hỏi được render động bằng JS -->
+        </div>
+      </div>
+
+      <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG (TRƯỚC / SAU + PHÍM TẮT) -->
+      <footer class="bg-white border-t border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shrink-0">
+        <button onclick="prevQuestion()" id="btn-prev"
+          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Câu trước</span>
+        </button>
+
+        <div class="text-center">
+          <span class="text-xs sm:text-sm font-bold text-slate-700" id="footer-counter">Câu 1 / 500</span>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">A</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">B</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">C</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">D</kbd> để chọn • <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">→</kbd> chuyển câu</p>
+        </div>
+
+        <button onclick="nextQuestion()" id="btn-next"
+          class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 shadow-xs transition-all">
+          <span>Câu tiếp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- LỚP PHỦ MOBILE CHO BẢNG ĐIỀU HƯỚNG -->
+    <div id="drawer-backdrop" onclick="toggleDrawer()"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- CỘT PHẢI: BẢNG ĐIỀU HƯỚNG 500 CÂU (CHIA CỤM 50 CÂU) -->
+    <aside id="nav-sidebar"
+      class="fixed lg:static inset-y-0 right-0 w-80 sm:w-96 bg-white border-l border-slate-200 flex flex-col z-40 transform translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-xl lg:shadow-none">
+
+      <div class="p-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800">Bảng Điều Hướng Câu Hỏi</h2>
+          <p class="text-[11px] text-slate-500" id="filtered-count-label">Hiển thị 500 / 500 câu</p>
+        </div>
+        <button onclick="toggleDrawer()" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thống kê trên Mobile -->
+      <div class="md:hidden px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+        <span class="text-emerald-600 font-bold" id="stat-correct-m">Đúng: 0</span>
+        <span class="text-rose-600 font-bold" id="stat-wrong-m">Sai: 0</span>
+        <span class="text-indigo-700 font-extrabold" id="stat-score-m">Điểm: 0.00</span>
+      </div>
+
+      <!-- Các nút chọn cụm 50 câu (1-50, 51-100, ..., 451-500) -->
+      <div class="p-2.5 border-b border-slate-200 bg-slate-50/70">
+        <div class="text-[11px] font-semibold text-slate-500 mb-1.5 px-0.5">Chọn cụm 50 câu:</div>
+        <div class="grid grid-cols-5 gap-1" id="cluster-buttons">
+          <!-- Render 10 cụm bằng JS -->
+        </div>
+      </div>
+
+      <!-- Chú thích màu sắc -->
+      <div class="px-3.5 py-2 border-b border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-indigo-600 inline-block"></i> Đang xem</span>
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></i> Đúng</span>
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></i> Sai</span>
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-slate-200 inline-block"></i> Chưa làm</span>
+      </div>
+
+      <!-- Lưới các ô số câu hỏi -->
+      <div class="flex-1 overflow-y-auto p-3">
+        <div class="grid grid-cols-5 sm:grid-cols-6 gap-1.5" id="question-grid">
+          <!-- Render các nút số câu hỏi -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- HỘP THOẠI XÁC NHẬN LÀM LẠI (THAY THẾ HOÀN TOÀN CONFIRM/ALERT) -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Xóa tiến độ Bộ Đề <span id="modal-deck-num">1</span>?</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Toàn bộ lịch sử làm bài của 500 câu trong bộ đề này sẽ được đặt lại từ đầu.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+          Hủy bỏ
+        </button>
+        <button onclick="confirmResetDeck()"
+          class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 shadow-xs">
+          Đồng ý làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * KIẾN TRÚC SINH DỮ LIỆU ĐỘNG & NGÂN HÀNG CÂU HỎI KHTN 9 (CHƯƠNG IV - IX)
+     * - Tổng 1.500 câu chia đều 3 Bộ Đề độc lập (500 câu / bộ).
+     * - Sử dụng PRNG có hạt giống (Seeded PRNG) đảm bảo thứ tự và nội dung cố định
+     *   khi tải lại trang, tương thích 100% với lưu trữ tiến độ localStorage.
+     * - Chuẩn chương trình GDPT 2018: Vm = 24,79 L/mol (đkc: 25°C, 1 bar).
+     * ============================================================================
+     */
+
+    const CHAPTER_META = {
+      IV: { code: 'IV', name: 'Chương IV: Alkane & Alkene' },
+      V: { code: 'V', name: 'Chương V: Nguồn nhiên liệu' },
+      VI: { code: 'VI', name: 'Chương VI: Ethylic Alcohol & Acetic Acid' },
+      VII: { code: 'VII', name: 'Chương VII: Lipid & Carbohydrate' },
+      VIII: { code: 'VIII', name: 'Chương VIII: Protein & Polymer' },
+      IX: { code: 'IX', name: 'Chương IX: Khai thác tài nguyên từ vỏ Trái Đất' }
+    };
+
+    const TYPE_META = {
+      LY_THUYET: { label: 'Lý thuyết', color: 'bg-sky-100 text-sky-700 border-sky-200' },
+      PHUONG_TRINH: { label: 'Phương trình hóa học', color: 'bg-purple-100 text-purple-700 border-purple-200' },
+      TINH_TOAN: { label: 'Tính toán (đkc 24,79)', color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+      UNG_DUNG: { label: 'Ứng dụng thực tiễn', color: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
+      DUNG_SAI: { label: 'Chọn 1 câu Đúng hoặc Sai', color: 'bg-amber-100 text-amber-800 border-amber-200' }
+    };
+
+    const DECK_DESCRIPTIONS = {
+      1: 'Bộ Đề 1 (500 câu): Chuyên sâu Tính toán & Phương trình hóa học (đkc 24,79 L/mol).',
+      2: 'Bộ Đề 2 (500 câu): Tổng hợp Toàn diện — Đề số 2 (đủ 5 dạng: Lý thuyết, PTHH, Tính toán đkc, Ứng dụng, Chọn Đúng/Sai).',
+      3: 'Bộ Đề 3 (500 câu): Tổng hợp Toàn diện — Đề số 3 (500 câu mới hoàn toàn, nâng cao hiệu suất/tạp chất & an toàn thực tiễn).'
+    };
+
+    // Bộ tạo số ngẫu nhiên giả có hạt giống (Mulberry32) để cố định đề thi
+    function createRNG(seed) {
+      let a = seed >>> 0;
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Định dạng số thập phân kiểu Việt Nam (dấu phẩy)
+    function fmt(num, digits = 2) {
+      const rounded = Number(num.toFixed(digits));
+      return rounded.toString().replace('.', ',');
+    }
+
+    // Xáo trộn mảng phương án và trả về vị trí đáp án đúng mới
+    function shuffleOptions(rng, options, correctIndex) {
+      const paired = options.map((text, idx) => ({ text, isCorrect: idx === correctIndex }));
+      for (let i = paired.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [paired[i], paired[j]] = [paired[j], paired[i]];
+      }
+      return {
+        options: paired.map((p) => p.text),
+        answer: paired.findIndex((p) => p.isCorrect)
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 1. NGÂN HÀNG CÂU HỎI TĨNH PHONG PHÚ (LÝ THUYẾT, PTHH, ỨNG DỤNG, ĐÚNG/SAI)
+     *    Bao phủ toàn bộ 6 chương (IV -> IX) với phân hóa rõ cho từng Bộ Đề.
+     * ============================================================================
+     */
+    const STATIC_BANK = [
+      // --- CHƯƠNG IV: ALKANE & ALKENE ---
+      {
+        chapter: 'IV', type: 'LY_THUYET',
+        q: 'Chất nào sau đây thuộc dãy đồng đẳng của alkane (chỉ chứa liên kết đơn C–C và C–H trong phân tử)?',
+        opts: ['C<sub>3</sub>H<sub>8</sub>', 'C<sub>2</sub>H<sub>4</sub>', 'C<sub>2</sub>H<sub>2</sub>', 'C<sub>6</sub>H<sub>6</sub>'],
+        ans: 0,
+        exp: 'Alkane có công thức chung C<sub>n</sub>H<sub>2n+2</sub> (n ≥ 1). Với n = 3 ta có propane C<sub>3</sub>H<sub>8</sub>. C<sub>2</sub>H<sub>4</sub> là alkene, C<sub>2</sub>H<sub>2</sub> là alkyne, C<sub>6</sub>H<sub>6</sub> là benzene.'
+      },
+      {
+        chapter: 'IV', type: 'LY_THUYET',
+        q: 'Đặc điểm cấu tạo phân tử đặc trưng của ethylene (C<sub>2</sub>H<sub>4</sub>) làm cho chất này dễ tham gia phản ứng cộng là gì?',
+        opts: [
+          'Có một liên kết đôi C=C gồm một liên kết bền và một liên kết kém bền dễ đứt.',
+          'Chỉ có các liên kết đơn C–C và C–H rất bền vững.',
+          'Có nhóm chức –OH liên kết trực tiếp với nguyên tử carbon.',
+          'Có vòng 6 cạnh bền vững gồm 3 liên kết đôi xen kẽ 3 liên kết đơn.'
+        ],
+        ans: 0,
+        exp: 'Trong phân tử ethylene (CH<sub>2</sub>=CH<sub>2</sub>), liên kết đôi C=C có một liên kết kém bền dễ bị đứt ra khi tham gia phản ứng cộng với Br<sub>2</sub>, H<sub>2</sub> hoặc phản ứng trùng hợp.'
+      },
+      {
+        chapter: 'IV', type: 'PHUONG_TRINH',
+        q: 'Phương trình hóa học nào biểu diễn đúng phản ứng thế đặc trưng của methane với khí chlorine khi có ánh sáng khuếch tán (tỉ lệ mol 1 : 1)?',
+        opts: [
+          'CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl (ánh sáng)',
+          'CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>2</sub>Cl<sub>2</sub> + H<sub>2</sub> (ánh sáng)',
+          'CH<sub>4</sub> + 2Cl<sub>2</sub> → C + 4HCl (ánh sáng)',
+          'CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl<sub>2</sub> (ánh sáng)'
+        ],
+        ans: 0,
+        exp: 'Khi chiếu sáng, nguyên tử H trong CH<sub>4</sub> bị thay thế lần lượt bởi nguyên tử Cl. Ở tỉ lệ mol 1:1 tạo thành chloromethane (CH<sub>3</sub>Cl) và khí hydrogen chloride (HCl).'
+      },
+      {
+        chapter: 'IV', type: 'PHUONG_TRINH',
+        q: 'Khi dẫn khí ethylene (C<sub>2</sub>H<sub>4</sub>) qua dung dịch nước bromine (Br<sub>2</sub>) màu da cam, phương trình hóa học xảy ra là:',
+        opts: [
+          'CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → BrCH<sub>2</sub>–CH<sub>2</sub>Br',
+          'CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>2</sub>=CHBr + HBr',
+          'C<sub>2</sub>H<sub>4</sub> + 2Br<sub>2</sub> → C<sub>2</sub>H<sub>2</sub>Br<sub>4</sub>',
+          'CH<sub>2</sub>=CH<sub>2</sub> + HBr → CH<sub>3</sub>–CH<sub>2</sub>Br'
+        ],
+        ans: 0,
+        exp: 'Ethylene tham gia phản ứng cộng mở liên kết đôi với Br<sub>2</sub> tạo thành 1,2-dibromoethane (BrCH<sub>2</sub>–CH<sub>2</sub>Br) không màu, làm mất màu dung dịch nước bromine.'
+      },
+      {
+        chapter: 'IV', type: 'UNG_DUNG',
+        q: 'Trong nông nghiệp hiện đại, khí ethylene (C<sub>2</sub>H<sub>4</sub>) được ứng dụng trực tiếp vào mục đích nào sau đây?',
+        opts: [
+          'Kích thích quả xanh mau chín đồng đều trong các kho bảo quản nông sản.',
+          'Làm chất chống đông cho động cơ ô tô ở vùng khí hậu lạnh.',
+          'Khử trùng nước sinh hoạt và tẩy trắng sợi vải tự nhiên.',
+          'Sản xuất phân đạm urea cung cấp nitrogen cho cây trồng.'
+        ],
+        ans: 0,
+        exp: 'Ethylene là hormone thực vật tự nhiên có tác dụng thúc đẩy quá trình hô hấp tế bào và kích thích trái cây mau chín.'
+      },
+      {
+        chapter: 'IV', type: 'UNG_DUNG',
+        q: 'Khí hóa lỏng (LPG) dùng trong bình gas đun nấu gia đình có thành phần chính là hỗn hợp hai alkane nào?',
+        opts: [
+          'Propane (C<sub>3</sub>H<sub>8</sub>) và butane (C<sub>4</sub>H<sub>10</sub>)',
+          'Methane (CH<sub>4</sub>) và ethane (C<sub>2</sub>H<sub>6</sub>)',
+          'Ethylene (C<sub>2</sub>H<sub>4</sub>) và propylene (C<sub>3</sub>H<sub>6</sub>)',
+          'Pentane (C<sub>5</sub>H<sub>12</sub>) và hexane (C<sub>6</sub>H<sub>14</sub>)'
+        ],
+        ans: 0,
+        exp: 'Khí dầu mỏ hóa lỏng (LPG) chứa chủ yếu propane (C<sub>3</sub>H<sub>8</sub>) và butane (C<sub>4</sub>H<sub>10</sub>) dễ hóa lỏng dưới áp suất vừa phải và tỏa nhiệt lớn khi cháy.'
+      },
+      {
+        chapter: 'IV', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>SAI</b> khi nói về tính chất hóa học và nhận biết methane (CH<sub>4</sub>) và ethylene (C<sub>2</sub>H<sub>4</sub>):',
+        opts: [
+          'Cả methane và ethylene đều làm mất màu dung dịch nước bromine ở điều kiện thường.',
+          'Đốt cháy hoàn toàn methane hoặc ethylene đều thu được khí CO<sub>2</sub> và hơi nước.',
+          'Ethylene có khả năng tham gia phản ứng trùng hợp tạo thành nhựa polyethylene (PE).',
+          'Có thể dùng dung dịch nước bromine để phân biệt hai khí không màu CH<sub>4</sub> và C<sub>2</sub>H<sub>4</sub>.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì methane (CH<sub>4</sub>) chỉ có liên kết đơn bền vững nên KHÔNG phản ứng với dung dịch nước bromine ở điều kiện thường; chỉ ethylene (C<sub>2</sub>H<sub>4</sub>) làm mất màu nước bromine.'
+      },
+      {
+        chapter: 'IV', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>ĐÚNG</b> về phản ứng cháy của hydrocarbon:',
+        opts: [
+          'Khi đốt cháy hoàn toàn bất kì alkane nào, số mol H<sub>2</sub>O thu được luôn lớn hơn số mol CO<sub>2</sub>.',
+          'Khi đốt cháy hoàn toàn ethylene, số mol CO<sub>2</sub> thu được lớn hơn số mol H<sub>2</sub>O.',
+          'Phản ứng đốt cháy alkane là phản ứng thu nhiệt mạnh.',
+          'Tỉ lệ thể tích O<sub>2</sub> cần dùng để đốt cháy 1 mol CH<sub>4</sub> và 1 mol C<sub>2</sub>H<sub>4</sub> là bằng nhau.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A ĐÚNG: C<sub>n</sub>H<sub>2n+2</sub> + (3n+1)/2 O<sub>2</sub> → nCO<sub>2</sub> + (n+1)H<sub>2</sub>O. Ta luôn có n<sub>H2O</sub> - n<sub>CO2</sub> = (n+1) - n = 1 > 0.'
+      },
+
+      // --- CHƯƠNG V: NGUỒN NHIÊN LIỆU ---
+      {
+        chapter: 'V', type: 'LY_THUYET',
+        q: 'Thành phần chủ yếu của khí thiên nhiên và khí mỏ dầu (khí đồng hành) là hydrocarbon nào?',
+        opts: ['Methane (CH<sub>4</sub>)', 'Ethylene (C<sub>2</sub>H<sub>4</sub>)', 'Acetylene (C<sub>2</sub>H<sub>2</sub>)', 'Butane (C<sub>4</sub>H<sub>10</sub>)'],
+        ans: 0,
+        exp: 'Khí thiên nhiên chứa khoảng 95% thể tích là methane (CH<sub>4</sub>), còn khí mỏ dầu chứa khoảng 75% methane cùng các alkane nhẹ khác.'
+      },
+      {
+        chapter: 'V', type: 'LY_THUYET',
+        q: 'Phương pháp vật lí cơ bản nào được sử dụng trong nhà máy lọc dầu để tách dầu mỏ thô thành các phân đoạn như xăng, dầu hỏa, dầu diesel, nhựa đường?',
+        opts: ['Chưng cất phân đoạn dựa trên sự khác nhau về nhiệt độ sôi.', 'Điện phân nóng chảy.', 'Lên men vi sinh vật yếm khí.', 'Kết tinh phân đoạn ở nhiệt độ âm sâu.'],
+        ans: 0,
+        exp: 'Dầu mỏ là hỗn hợp phức tạp của nhiều hydrocarbon có nhiệt độ sôi khác nhau nên được tách bằng phương pháp chưng cất phân đoạn trong tháp chưng cất.'
+      },
+      {
+        chapter: 'V', type: 'PHUONG_TRINH',
+        q: 'Trong công nghiệp chế biến dầu mỏ, phản ứng cracking alkane mạch dài (ví dụ C<sub>10</sub>H<sub>22</sub> → C<sub>6</sub>H<sub>14</sub> + C<sub>4</sub>H<sub>8</sub>) có vai trò chính là gì?',
+        opts: [
+          'Bẻ gãy mạch carbon dài thành các hydrocarbon mạch ngắn hơn để tăng sản lượng xăng và tạo alkene.',
+          'Chuyển hóa hoàn toàn dầu mỏ thành khí carbon dioxide và nước.',
+          'Loại bỏ hoàn toàn nguyên tố carbon ra khỏi dầu mỏ.',
+          'Biến đổi các alkene thành nhựa đường rắn dùng rải mặt đường.'
+        ],
+        ans: 0,
+        exp: 'Cracking là quá trình bẻ gãy liên kết C–C của alkane phân tử khối lớn (nhiệt độ sôi cao) thành hỗn hợp alkane và alkene mạch nhỏ dùng làm xăng và nguyên liệu hóa dầu.'
+      },
+      {
+        chapter: 'V', type: 'UNG_DUNG',
+        q: 'Để sử dụng nhiên liệu rắn (than đá, củi) tiết kiệm và cháy hoàn toàn, biện pháp kĩ thuật nào sau đây mang lại hiệu quả cao nhất?',
+        opts: [
+          'Đập nhỏ than thành kích thước vừa phải, tạo nhiều lỗ thoáng và quạt gió cung cấp đủ không khí.',
+          'Chất than thành khối đặc thật lớn và đóng kín cửa lò để giữ nhiệt.',
+          'Tưới nhiều nước trực tiếp lên than đang cháy để giảm tốc độ cháy.',
+          'Đốt than trong phòng kín không có ống thông khói để tránh thất thoát nhiệt.'
+        ],
+        ans: 0,
+        exp: 'Tăng diện tích tiếp xúc giữa nhiên liệu với oxygen (đập nhỏ vừa phải, tạo lỗ tổ ong) và cung cấp đủ không khí giúp nhiên liệu cháy hoàn toàn, tỏa tối đa nhiệt lượng và hạn chế sinh khí độc CO.'
+      },
+      {
+        chapter: 'V', type: 'UNG_DUNG',
+        q: 'Khi phát hiện rò rỉ khí gas trong bếp (có mùi trứng thối đặc trưng của chất tạo mùi thêm vào gas), hành động an toàn đầu tiên cần làm là gì?',
+        opts: [
+          'Khóa ngay van bình gas, mở toang các cửa cho thoáng khí, tuyệt đối không bật công tắc điện hay bật lửa.',
+          'Bật đèn điện chiếu sáng và bật quạt thông gió điện để hút khí gas ra ngoài.',
+          'Dùng bật lửa soi quanh dây dẫn để tìm vị trí gas bị xì.',
+          'Đóng kín tất cả cửa sổ và cửa ra vào để khí gas không bay sang phòng khác.'
+        ],
+        ans: 0,
+        exp: 'Tia lửa điện từ công tắc đèn/quạt hoặc ngọn lửa trần có thể kích nổ hỗn hợp khí gas với không khí. Cần khóa van bình gas và mở cửa thông gió tự nhiên ngay lập tức.'
+      },
+      {
+        chapter: 'V', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>SAI</b> về nhiên liệu hóa thạch và tác động môi trường:',
+        opts: [
+          'Than đá, dầu mỏ và khí thiên nhiên là các nguồn nhiên liệu tái tạo nhanh chóng trong vài năm.',
+          'Đốt cháy nhiên liệu hóa thạch phát thải lượng lớn khí CO<sub>2</sub> gây hiệu ứng nhà kính và biến đổi khí hậu.',
+          'Trong than đá và dầu mỏ thường lẫn tạp chất lưu huỳnh, khi cháy tạo khí SO<sub>2</sub> gây mưa acid.',
+          'Xăng sinh học E5 (chứa 5% thể tích ethanol) giúp giảm phát thải khí độc hại và tiết kiệm nhiên liệu hóa thạch.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì nhiên liệu hóa thạch hình thành từ xác sinh vật bị chôn vùi hàng triệu năm trong lòng đất, thuộc nhóm tài nguyên KHÔNG tái tạo.'
+      },
+
+      // --- CHƯƠNG VI: ETHYLIC ALCOHOL & ACETIC ACID ---
+      {
+        chapter: 'VI', type: 'LY_THUYET',
+        q: 'Độ cồn (độ rượu) có kí hiệu 40° mang ý nghĩa chính xác nào sau đây?',
+        opts: [
+          'Trong 100 mL dung dịch rượu có chứa 40 mL ethylic alcohol nguyên chất.',
+          'Trong 100 gam dung dịch rượu có chứa 40 gam ethylic alcohol nguyên chất.',
+          'Rượu sôi ở nhiệt độ 40°C trong điều kiện áp suất chuẩn.',
+          'Trong 100 mL nước tinh khiết hòa tan thêm 40 mL ethylic alcohol.'
+        ],
+        ans: 0,
+        exp: 'Độ cồn là số mililít ethylic alcohol nguyên chất có trong 100 mL hỗn hợp rượu với nước. Vậy rượu 40° có 40 mL C<sub>2</sub>H<sub>5</sub>OH trong 100 mL dung dịch.'
+      },
+      {
+        chapter: 'VI', type: 'LY_THUYET',
+        q: 'Tính chất hóa học đặc trưng của acetic acid (CH<sub>3</sub>COOH) khác biệt với ethylic alcohol (C<sub>2</sub>H<sub>5</sub>OH) là gì?',
+        opts: [
+          'Làm quỳ tím hóa đỏ, tác dụng với base, oxide base, muối carbonate và kim loại đứng trước H.',
+          'Tác dụng với kim loại sodium (Na) giải phóng khí hydrogen (H<sub>2</sub>).',
+          'Cháy trong khí oxygen tạo thành khí carbon dioxide và nước.',
+          'Tan vô hạn trong nước ở điều kiện thường.'
+        ],
+        ans: 0,
+        exp: 'Do có nhóm chức carboxyl (–COOH), acetic acid mang đầy đủ tính chất của một acid yếu (đổi màu quỳ tím sang đỏ, phản ứng với Mg, Zn, NaOH, CaCO<sub>3</sub>...), còn ethylic alcohol thì không.'
+      },
+      {
+        chapter: 'VI', type: 'PHUONG_TRINH',
+        q: 'Phương trình hóa học đúng của phản ứng ester hóa giữa acetic acid và ethylic alcohol (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc, đun nóng) là:',
+        opts: [
+          'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O (H<sub>2</sub>SO<sub>4</sub> đặc, t°)',
+          'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH → C<sub>3</sub>H<sub>7</sub>COOH + H<sub>2</sub>O',
+          'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH → CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>',
+          '2CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH → (CH<sub>3</sub>COO)<sub>2</sub>C<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O'
+        ],
+        ans: 0,
+        exp: 'Phản ứng ester hóa là phản ứng thuận nghịch, tạo thành ester ethyl acetate (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>) có mùi thơm dễ chịu và nước.'
+      },
+      {
+        chapter: 'VI', type: 'PHUONG_TRINH',
+        q: 'Khi cho mẫu đá vôi (CaCO<sub>3</sub>) vào dung dịch giấm ăn (chứa CH<sub>3</sub>COOH), hiện tượng và phương trình hóa học xảy ra là:',
+        opts: [
+          'Sủi bọt khí không màu: 2CH<sub>3</sub>COOH + CaCO<sub>3</sub> → (CH<sub>3</sub>COO)<sub>2</sub>Ca + CO<sub>2</sub>↑ + H<sub>2</sub>O',
+          'Không có hiện tượng gì xảy ra vì acetic acid là acid yếu.',
+          'Có kết tủa trắng xuất hiện: CH<sub>3</sub>COOH + CaCO<sub>3</sub> → Ca(OH)<sub>2</sub> + CO<sub>2</sub>↑',
+          'Sủi bọt khí màu nâu đỏ: CH<sub>3</sub>COOH + CaCO<sub>3</sub> → CaC<sub>2</sub> + H<sub>2</sub>O'
+        ],
+        ans: 0,
+        exp: 'Acetic acid mạnh hơn carbonic acid (H<sub>2</sub>CO<sub>3</sub>) nên đẩy được khí CO<sub>2</sub> ra khỏi muối CaCO<sub>3</sub>, gây hiện tượng sủi bọt khí.'
+      },
+      {
+        chapter: 'VI', type: 'UNG_DUNG',
+        q: 'Tại sao giấm ăn (dung dịch acetic acid 2% – 5%) thường được dùng để tẩy cặn trắng (chủ yếu là CaCO<sub>3</sub>) bám ở đáy ấm đun nước lâu ngày?',
+        opts: [
+          'Vì acetic acid phản ứng với CaCO<sub>3</sub> tạo thành muối calcium acetate tan được trong nước và giải phóng khí CO<sub>2</sub>.',
+          'Vì acetic acid làm đông tụ cặn vôi thành mảng lớn dễ gắp ra ngoài.',
+          'Vì acetic acid làm bay hơi trực tiếp các ion calcium ở nhiệt độ phòng.',
+          'Vì acetic acid trung hòa nước cứng thành nước cất nguyên chất.'
+        ],
+        ans: 0,
+        exp: 'Cặn ấm đun nước chủ yếu là CaCO<sub>3</sub> và MgCO<sub>3</sub> không tan; giấm ăn hòa tan lớp cặn này theo phản ứng: 2CH<sub>3</sub>COOH + CaCO<sub>3</sub> → (CH<sub>3</sub>COO)<sub>2</sub>Ca + CO<sub>2</sub>↑ + H<sub>2</sub>O.'
+      },
+      {
+        chapter: 'VI', type: 'UNG_DUNG',
+        q: 'Trong y tế, dung dịch cồn 70° được sử dụng phổ biến để sát trùng ngoài da và dụng cụ y tế dựa trên cơ sở khoa học nào?',
+        opts: [
+          'Cồn 70° thẩm thấu chậm qua màng tế bào vi khuẩn và làm đông tụ protein, tiêu diệt vi khuẩn hiệu quả hơn cồn 90°.',
+          'Cồn 70° có nhiệt độ sôi thấp nên làm đóng băng vi khuẩn ngay lập tức.',
+          'Cồn 70° tạo lớp màng nhựa polyethylene bọc kín vết thương.',
+          'Cồn 70° là acid mạnh phân hủy hoàn toàn tế bào da.'
+        ],
+        ans: 0,
+        exp: 'Cồn 90° làm đông tụ quá nhanh lớp protein bên ngoài vỏ vi khuẩn tạo lớp màng ngăn cản cồn thấm vào trong; cồn 70° thấm sâu vào bên trong tế bào và tiêu diệt vi khuẩn triệt để nhất.'
+      },
+      {
+        chapter: 'VI', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>SAI</b> về ethylic alcohol và acetic acid:',
+        opts: [
+          'Ethylic alcohol tác dụng được với dung dịch NaOH tạo thành muối sodium ethylate và nước.',
+          'Giấm ăn được sản xuất bằng phương pháp lên men giấm từ dung dịch ethylic alcohol loãng.',
+          'Cả ethylic alcohol và acetic acid đều tác dụng với kim loại Na giải phóng khí H<sub>2</sub>.',
+          'Lạm dụng rượu bia gây tổn thương gan, hệ thần kinh và làm tăng nguy cơ tai nạn giao thông.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì ethylic alcohol (C<sub>2</sub>H<sub>5</sub>OH) có tính trung tính, KHÔNG phản ứng với dung dịch base NaOH. Chỉ acetic acid (CH<sub>3</sub>COOH) mới phản ứng với NaOH.'
+      },
+
+      // --- CHƯƠNG VII: LIPID & CARBOHYDRATE ---
+      {
+        chapter: 'VII', type: 'LY_THUYET',
+        q: 'Về mặt cấu tạo hóa học, chất béo (lipid đơn giản) là gì?',
+        opts: [
+          'Là các triester của glycerol với các acid béo.',
+          'Là hợp chất cao phân tử gồm nhiều mắt xích α-amino acid liên kết với nhau.',
+          'Là hỗn hợp của các hydrocarbon no mạch hở có phân tử khối lớn.',
+          'Là muối sodium hoặc potassium của các acid vô cơ mạnh.'
+        ],
+        ans: 0,
+        exp: 'Chất béo có công thức tổng quát (RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, là triester của glycerol C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> và các acid béo (như palmitic acid, stearic acid, oleic acid).'
+      },
+      {
+        chapter: 'VII', type: 'LY_THUYET',
+        q: 'Thuốc thử đặc trưng nhất dùng để nhận biết hồ tinh bột ở điều kiện thường (tạo hợp chất màu xanh tím đặc trưng) là:',
+        opts: ['Dung dịch iodine (I<sub>2</sub>)', 'Dung dịch nước bromine (Br<sub>2</sub>)', 'Quỳ tím ẩm', 'Dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub>'],
+        ans: 0,
+        exp: 'Các phân tử tinh bột có cấu trúc xoắn lò xo hấp phụ phân tử iodine (I<sub>2</sub>) tạo thành phức chất có màu xanh tím đặc trưng; khi đun nóng màu xanh tím biến mất và hiện lại khi để nguội.'
+      },
+      {
+        chapter: 'VII', type: 'PHUONG_TRINH',
+        q: 'Phương trình hóa học tổng quát của phản ứng xà phòng hóa chất béo (RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> khi đun nóng với dung dịch NaOH là:',
+        opts: [
+          '(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3NaOH → 3RCOONa + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (t°)',
+          '(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + NaOH → RCOONa + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (t°)',
+          '(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3H<sub>2</sub>O → 3RCOOH + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (t°)',
+          '(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3NaOH → 3RCOONa + 3H<sub>2</sub>O (t°)'
+        ],
+        ans: 0,
+        exp: 'Phản ứng thủy phân chất béo trong môi trường kiềm (phản ứng xà phòng hóa) xảy ra một chiều, tạo ra 3 mol muối của acid béo (thành phần chính của xà phòng) và 1 mol glycerol.'
+      },
+      {
+        chapter: 'VII', type: 'PHUONG_TRINH',
+        q: 'Phản ứng tráng bạc của glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) với dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub> đun nóng tuân theo tỉ lệ mol nào?',
+        opts: [
+          '1 mol C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> tạo ra 2 mol kim loại Ag.',
+          '1 mol C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> tạo ra 1 mol kim loại Ag.',
+          '2 mol C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> tạo ra 1 mol kim loại Ag.',
+          '1 mol C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> tạo ra 6 mol kim loại Ag.'
+        ],
+        ans: 0,
+        exp: 'Mỗi phân tử glucose có một nhóm chức aldehyde (–CHO) nên khi tham gia phản ứng tráng bạc (oxi hóa bởi AgNO<sub>3</sub>/NH<sub>3</sub>) giải phóng 2 nguyên tử Ag bám lên thành ống nghiệm.'
+      },
+      {
+        chapter: 'VII', type: 'UNG_DUNG',
+        q: 'Trong y học, dung dịch glucose 5% được truyền tĩnh mạch cho bệnh nhân suy nhược cơ thể hoặc hạ đường huyết vì lí do nào?',
+        opts: [
+          'Glucose được hấp thụ trực tiếp vào máu và oxi hóa ngay trong tế bào để cung cấp năng lượng nhanh cho cơ thể.',
+          'Glucose làm tăng huyết áp đột ngột bằng cách kết tủa protein huyết tương.',
+          'Glucose tiêu diệt trực tiếp mọi loại virus trong máu.',
+          'Glucose chuyển hóa thành cellulose giúp tái tạo thành mạch máu.'
+        ],
+        ans: 0,
+        exp: 'Glucose là monosaccharide đơn giản nhất mà cơ thể hấp thụ trực tiếp không cần tiêu hóa, cung cấp nguồn năng lượng ATP tức thì cho não bộ và các cơ quan.'
+      },
+      {
+        chapter: 'VII', type: 'UNG_DUNG',
+        q: 'Dầu ăn để lâu ngày trong không khí dễ bị ôi thiu và có mùi khó chịu chủ yếu do nguyên nhân hóa học nào?',
+        opts: [
+          'Các gốc acid béo không no trong dầu ăn bị oxi hóa chậm bởi oxygen không khí tạo thành các hợp chất peroxide và aldehyde có mùi.',
+          'Dầu ăn tự bay hơi hoàn toàn ở nhiệt độ phòng.',
+          'Dầu ăn phản ứng với khí nitrogen trong không khí tạo thành phân đạm.',
+          'Glycerol trong dầu ăn bị phân hủy thành khí methane.'
+        ],
+        ans: 0,
+        exp: 'Dầu thực vật chứa nhiều gốc acid béo không no (có liên kết đôi C=C) nên dễ bị oxi hóa chậm bởi O<sub>2</sub> không khí khi để hở ở nhiệt độ thường, gây hiện tượng ôi thiu.'
+      },
+      {
+        chapter: 'VII', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>SAI</b> về glucose, saccharose, tinh bột và cellulose:',
+        opts: [
+          'Cả glucose và saccharose đều tham gia phản ứng tráng bạc với dung dịch AgNO<sub>3</sub>/NH<sub>3</sub>.',
+          'Tinh bột và cellulose đều là polymer thiên nhiên có công thức chung (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> nhưng cấu trúc mạch khác nhau.',
+          'Thủy phân hoàn toàn saccharose trong môi trường acid thu được hỗn hợp glucose và fructose.',
+          'Cơ thể người có enzyme tiêu hóa được tinh bột nhưng không tiêu hóa được cellulose.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì glucose có phản ứng tráng bạc, còn saccharose KHÔNG có nhóm –CHO tự do nên không tham gia phản ứng tráng bạc (chỉ tráng bạc sau khi bị thủy phân).'
+      },
+
+      // --- CHƯƠNG VIII: PROTEIN & POLYMER ---
+      {
+        chapter: 'VIII', type: 'LY_THUYET',
+        q: 'Đơn vị cấu tạo cơ bản (mắt xích) tạo nên phân tử protein là hợp chất nào?',
+        opts: ['Các α-amino acid', 'Các phân tử glucose', 'Các phân tử ethylene', 'Các phân tử acid béo'],
+        ans: 0,
+        exp: 'Protein là những polypeptide cao phân tử được tạo thành từ hàng trăm đến hàng nghìn đơn vị α-amino acid liên kết với nhau qua liên kết peptide (–CO–NH–).'
+      },
+      {
+        chapter: 'VIII', type: 'LY_THUYET',
+        q: 'Hiện tượng lòng trắng trứng (albumin) chuyển từ trạng thái lỏng trong suốt sang khối rắn màu trắng đục khi đun nóng hoặc nhỏ chanh vào được gọi là gì?',
+        opts: ['Sự đông tụ protein', 'Sự xà phòng hóa', 'Sự lên men rượu', 'Sự chưng cất phân đoạn'],
+        ans: 0,
+        exp: 'Dưới tác dụng của nhiệt độ cao, acid, base hoặc muối kim loại nặng, cấu trúc không gian của protein bị biến đổi làm protein kết tủa lại, gọi là sự đông tụ protein.'
+      },
+      {
+        chapter: 'VIII', type: 'PHUONG_TRINH',
+        q: 'Phản ứng trùng hợp ethylene (CH<sub>2</sub>=CH<sub>2</sub>) ở nhiệt độ, áp suất cao và xúc tác thích hợp tạo thành polymer nào?',
+        opts: [
+          'nCH<sub>2</sub>=CH<sub>2</sub> → (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub> (Polyethylene - PE)',
+          'nCH<sub>2</sub>=CH<sub>2</sub> → (–CH<sub>2</sub>–CHCl–)<sub>n</sub> (Poly(vinyl chloride) - PVC)',
+          'nCH<sub>2</sub>=CH<sub>2</sub> → (–CH<sub>2</sub>–CH(CH<sub>3</sub>)–)<sub>n</sub> (Polypropylene - PP)',
+          'nCH<sub>2</sub>=CH<sub>2</sub> → (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> (Cellulose)'
+        ],
+        ans: 0,
+        exp: 'Nhiều phân tử ethylene cộng hợp liên tiếp với nhau (phản ứng trùng hợp) tạo thành mạch dài polyethylene (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub>.'
+      },
+      {
+        chapter: 'VIII', type: 'UNG_DUNG',
+        q: 'Cách đơn giản và chính xác nhất để phân biệt vải dệt từ tơ tằm tự nhiên (protein) và vải dệt từ sợi nylon hoặc polyester (tơ tổng hợp) là gì?',
+        opts: [
+          'Đốt một mẫu sợi nhỏ: tơ tằm cháy có mùi khét như tóc cháy và tro bóp vụn, còn sợi tổng hợp vón cục cứng.',
+          'Ngâm cả hai mẫu vải vào nước lạnh trong 5 phút xem mẫu nào thấm nước.',
+          'Nhỏ dung dịch iodine lên bề mặt vải xem có chuyển sang màu xanh tím hay không.',
+          'Ngâm hai mẫu vải vào dầu ăn ở nhiệt độ phòng.'
+        ],
+        ans: 0,
+        exp: 'Tơ tằm, len lông cừu có bản chất là protein nên khi đốt cho mùi khét đặc trưng (giống mùi sừng/tóc cháy) và tro đen dễ bóp tan; tơ hóa học khi cháy thường chảy nhựa vón cục.'
+      },
+      {
+        chapter: 'VIII', type: 'UNG_DUNG',
+        q: 'Tại sao không nên dùng túi nylon hay hộp nhựa dùng một lần (nhựa PE, PS) để đựng thức ăn nóng trên 80°C hoặc cho vào lò vi sóng?',
+        opts: [
+          'Nhiệt độ cao làm giải phóng các monomer và phụ gia hóa dẻo độc hại ngấm vào thức ăn, gây hại cho sức khỏe.',
+          'Túi nylon sẽ phản ứng ngay với tinh bột tạo thành khí độc CO.',
+          'Nhựa PE tự bốc cháy ở nhiệt độ 60°C.',
+          'Hộp nhựa làm thức ăn bị đông đá ngay lập tức.'
+        ],
+        ans: 0,
+        exp: 'Ở nhiệt độ cao, các chất phụ gia (chất ổn định, chất hóa dẻo) và monomer dư trong nhựa kém chịu nhiệt dễ thôi nhiễm vào thực phẩm nhiều dầu mỡ/nóng.'
+      },
+      {
+        chapter: 'VIII', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>SAI</b> về polymer và bảo vệ môi trường:',
+        opts: [
+          'Chất dẻo PE, PP, PVC dễ dàng bị vi sinh vật phân hủy hoàn toàn trong đất sau vài tuần.',
+          'Bông, tơ tằm, tinh bột, cellulose và cao su thiên nhiên đều là các polymer có nguồn gốc thiên nhiên.',
+          'Thủy phân hoàn toàn protein nhờ xúc tác acid, base hoặc enzyme thu được hỗn hợp các α-amino acid.',
+          'Thực hiện nguyên tắc 3R (Giảm thiểu - Tái sử dụng - Tái chế) giúp hạn chế ô nhiễm trắng do rác thải nhựa.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì hầu hết các chất dẻo tổng hợp (PE, PP, PVC, PS) rất bền vững, mất hàng trăm năm mới phân hủy trong tự nhiên, gây ô nhiễm môi trường nghiêm trọng.'
+      },
+
+      // --- CHƯƠNG IX: KHAI THÁC TÀI NGUYÊN TỪ VỎ TRÁI ĐẤT ---
+      {
+        chapter: 'IX', type: 'LY_THUYET',
+        q: 'Thành phần hóa học chính của đá vôi, đá phấn và đá hoa trong tự nhiên là hợp chất nào?',
+        opts: ['Calcium carbonate (CaCO<sub>3</sub>)', 'Calcium oxide (CaO)', 'Calcium hydroxide (Ca(OH)<sub>2</sub>)', 'Silicon dioxide (SiO<sub>2</sub>)'],
+        ans: 0,
+        exp: 'Đá vôi, đá phấn, đá hoa đều chứa thành phần chính là calcium carbonate (CaCO<sub>3</sub>) không tan trong nước.'
+      },
+      {
+        chapter: 'IX', type: 'LY_THUYET',
+        q: 'Nguyên liệu chính dùng để sản xuất thủy tinh thông thường (thủy tinh natri - canxi) gồm hỗn hợp ba chất nào?',
+        opts: [
+          'Cát thạch anh (SiO<sub>2</sub>), đá vôi (CaCO<sub>3</sub>) và soda (Na<sub>2</sub>CO<sub>3</sub>).',
+          'Đất sét (Al<sub>2</sub>O<sub>3</sub>.2SiO<sub>2</sub>.2H<sub>2</sub>O), thạch cao và than cốc.',
+          'Quặng bauxite (Al<sub>2</sub>O<sub>3</sub>), đá vôi và lưu huỳnh.',
+          'Quặng hematite (Fe<sub>2</sub>O<sub>3</sub>), than cốc và cát trắng.'
+        ],
+        ans: 0,
+        exp: 'Nung chảy hỗn hợp cát trắng (SiO<sub>2</sub>), đá vôi (CaCO<sub>3</sub>) và soda (Na<sub>2</sub>CO<sub>3</sub>) ở khoảng 1400°C thu được thủy tinh thông thường.'
+      },
+      {
+        chapter: 'IX', type: 'PHUONG_TRINH',
+        q: 'Trong lò nung vôi công nghiệp ở nhiệt độ khoảng 900°C – 1000°C, phản ứng hóa học chính xảy ra là:',
+        opts: [
+          'CaCO<sub>3</sub> → CaO + CO<sub>2</sub>↑ (t°)',
+          'CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub>',
+          'Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub>↓ + H<sub>2</sub>O',
+          'CaCO<sub>3</sub> + 2HCl → CaCl<sub>2</sub> + CO<sub>2</sub>↑ + H<sub>2</sub>O'
+        ],
+        ans: 0,
+        exp: 'Nung đá vôi ở nhiệt độ cao gây phản ứng nhiệt phân: CaCO<sub>3</sub> → CaO (vôi sống) + CO<sub>2</sub>↑.'
+      },
+      {
+        chapter: 'IX', type: 'PHUONG_TRINH',
+        q: 'Trong lò cao luyện gang, khí CO khử sắt(III) oxide (Fe<sub>2</sub>O<sub>3</sub>) ở nhiệt độ cao theo phương trình hóa học nào?',
+        opts: [
+          'Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub> (t°)',
+          'Fe<sub>2</sub>O<sub>3</sub> + CO → 2FeO + CO<sub>2</sub> (t°)',
+          'Fe<sub>2</sub>O<sub>3</sub> + 2CO → 2Fe + 2CO<sub>2</sub> (t°)',
+          '2Fe<sub>2</sub>O<sub>3</sub> + 3C → 4Fe + 3CO<sub>2</sub> (t°)'
+        ],
+        ans: 0,
+        exp: 'Trong luyện gang bằng phương pháp nhiệt luyện, CO đóng vai trò chất khử chiếm oxygen của Fe<sub>2</sub>O<sub>3</sub>: Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub>.'
+      },
+      {
+        chapter: 'IX', type: 'UNG_DUNG',
+        q: 'Trong nông nghiệp, người nông dân thường bón vôi bột (CaO hoặc Ca(OH)<sub>2</sub>) cho đất ruộng bị chua nhằm mục đích hóa học gì?',
+        opts: [
+          'Trung hòa lượng acid dư trong đất, nâng độ pH của đất và cung cấp nguyên tố calcium cho cây.',
+          'Làm giảm độ pH của đất xuống dưới 3,0 để diệt cỏ dại.',
+          'Cung cấp trực tiếp khí CO<sub>2</sub> cho rễ cây hô hấp.',
+          'Biến đất phù sa thành thủy tinh giữ nước.'
+        ],
+        ans: 0,
+        exp: 'Vôi sống (CaO) khi gặp ẩm tạo thành base Ca(OH)<sub>2</sub> giúp trung hòa các acid hữu cơ/vô cơ gây chua đất, cải tạo môi trường đất trồng.'
+      },
+      {
+        chapter: 'IX', type: 'UNG_DUNG',
+        q: 'Nguyên tắc cơ bản của quá trình sản xuất thép từ gang là gì?',
+        opts: [
+          'Oxi hóa bớt các tạp chất (C, Si, Mn, S, P) có trong gang bằng khí oxygen để giảm hàm lượng carbon xuống dưới 2%.',
+          'Bổ sung thêm nhiều than cốc vào gang để tăng hàm lượng carbon lên trên 5%.',
+          'Hòa tan gang vào dung dịch acid HCl đặc rồi điện phân.',
+          'Nung chảy gang cùng với đá vôi để tạo thành hợp kim nhôm.'
+        ],
+        ans: 0,
+        exp: 'Gang chứa 2% – 5% carbon và nhiều tạp chất nên giòn; thổi khí oxygen vào gang nóng chảy giúp oxi hóa bớt C và tạp chất để thu được thép (hàm lượng C < 2%) dẻo và bền hơn.'
+      },
+      {
+        chapter: 'IX', type: 'DUNG_SAI',
+        q: 'Chọn phát biểu <b>SAI</b> về khai thác tài nguyên từ vỏ Trái Đất và phát triển bền vững:',
+        opts: [
+          'Nhôm (Al) được sản xuất trong công nghiệp bằng cách dùng khí CO khử Al<sub>2</sub>O<sub>3</sub> trong lò cao.',
+          'Quặng bauxite (thành phần chính là Al<sub>2</sub>O<sub>3</sub>) là nguyên liệu chủ yếu để sản xuất nhôm bằng phương pháp điện phân nóng chảy.',
+          'Tái chế kim loại (sắt, nhôm, đồng) tiêu tốn ít năng lượng hơn nhiều so với khai thác và luyện kim từ quặng nguyên khai.',
+          'Khai thác đá vôi bừa bãi không quy hoạch gây sạt lở đất, bụi mịn và phá hủy cảnh quan tự nhiên.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì nhôm là kim loại hoạt động hóa học mạnh, CO không thể khử được Al<sub>2</sub>O<sub>3</sub> ở nhiệt độ cao; nhôm chỉ được điều chế bằng điện phân nóng chảy Al<sub>2</sub>O<sub>3</sub> (có mặt criolite).'
+      }
+    ];
+
+    // Mở rộng thêm kho câu hỏi tĩnh theo từng Bộ Đề (Đề 2 & Đề 3 có kho riêng phong phú)
+    const EXTRA_STATIC_DECK2 = [
+      {
+        chapter: 'IV', type: 'LY_THUYET',
+        q: '[Đề 2] Công thức phân tử của but-1-ene (một alkene mạch hở có 4 nguyên tử carbon) là:',
+        opts: ['C<sub>4</sub>H<sub>8</sub>', 'C<sub>4</sub>H<sub>10</sub>', 'C<sub>4</sub>H<sub>6</sub>', 'C<sub>3</sub>H<sub>6</sub>'],
+        ans: 0,
+        exp: 'Alkene mạch hở có 1 liên kết đôi C=C nên công thức chung là C<sub>n</sub>H<sub>2n</sub> (n ≥ 2). Với n = 4 ta có C<sub>4</sub>H<sub>8</sub>.'
+      },
+      {
+        chapter: 'V', type: 'LY_THUYET',
+        q: '[Đề 2] Biogas (khí sinh học) được tạo ra từ quá trình ủ phân hủy kị khí chất thải chăn nuôi có thành phần khí cháy chủ yếu là:',
+        opts: ['Methane (CH<sub>4</sub>)', 'Carbon dioxide (CO<sub>2</sub>)', 'Hydrogen sulfide (H<sub>2</sub>S)', 'Nitrogen (N<sub>2</sub>)'],
+        ans: 0,
+        exp: 'Khí biogas chứa khoảng 60% – 70% thể tích là khí methane (CH<sub>4</sub>), là nguồn nhiên liệu sạch tái tạo phục vụ đun nấu và phát điện ở nông thôn.'
+      },
+      {
+        chapter: 'VI', type: 'DUNG_SAI',
+        q: '[Đề 2] Chọn phát biểu <b>ĐÚNG</b> về tính chất vật lí của ethylic alcohol nguyên chất:',
+        opts: [
+          'Là chất lỏng không màu, sôi ở 78,3°C, nhẹ hơn nước và tan vô hạn trong nước.',
+          'Là chất khí không màu, nặng hơn không khí và không tan trong nước.',
+          'Là chất rắn kết tinh màu trắng, có vị ngọt sắc.',
+          'Là chất lỏng màu vàng nhạt, không tan trong nước và nặng hơn nước.'
+        ],
+        ans: 0,
+        exp: 'Ethylic alcohol (C<sub>2</sub>H<sub>5</sub>OH) là chất lỏng không màu, mùi thơm đặc trưng, khối lượng riêng D = 0,789 g/cm<sup>3</sup> (nhẹ hơn nước), sôi ở 78,3°C và tan vô hạn trong nước.'
+      },
+      {
+        chapter: 'VII', type: 'UNG_DUNG',
+        q: '[Đề 2] Trong công nghiệp thực phẩm, quá trình chuyển hóa dầu thực vật lỏng thành bơ nhân tạo (margarine) rắn được thực hiện bằng phản ứng nào?',
+        opts: [
+          'Cộng hydrogen (H<sub>2</sub>) vào các gốc acid béo không no (xúc tác Ni, t°).',
+          'Thủy phân dầu thực vật trong dung dịch NaOH đặc.',
+          'Lên men dầu thực vật thành ethylic alcohol.',
+          'Trùng hợp dầu thực vật thành nhựa PE.'
+        ],
+        ans: 0,
+        exp: 'Hydrogen hóa (cộng H<sub>2</sub>) biến các gốc acid béo không no (lỏng) thành gốc acid béo no (rắn) tạo ra bơ thực vật.'
+      },
+      {
+        chapter: 'VIII', type: 'PHUONG_TRINH',
+        q: '[Đề 2] Phản ứng trùng hợp vinyl chloride (CH<sub>2</sub>=CHCl) tạo thành nhựa PVC được viết đúng là:',
+        opts: [
+          'nCH<sub>2</sub>=CHCl → (–CH<sub>2</sub>–CHCl–)<sub>n</sub> (t°, p, xt)',
+          'nCH<sub>2</sub>=CHCl → (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub> + nCl<sub>2</sub>',
+          'nCH<sub>2</sub>=CHCl → (–CHCl–CHCl–)<sub>n</sub>',
+          'nCH<sub>2</sub>=CHCl → nC<sub>2</sub>H<sub>2</sub> + nHCl'
+        ],
+        ans: 0,
+        exp: 'Trùng hợp vinyl chloride tạo poly(vinyl chloride) viết tắt là PVC, dùng làm ống dẫn nước, vỏ bọc dây điện.'
+      },
+      {
+        chapter: 'IX', type: 'UNG_DUNG',
+        q: '[Đề 2] Trong xây dựng, vữa vôi (hỗn hợp Ca(OH)<sub>2</sub>, cát và nước) đông cứng dần theo thời gian chủ yếu do phản ứng với khí nào trong không khí?',
+        opts: [
+          'Khí carbon dioxide (CO<sub>2</sub>): Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub>↓ + H<sub>2</sub>O',
+          'Khí oxygen (O<sub>2</sub>): 2Ca(OH)<sub>2</sub> + O<sub>2</sub> → 2CaO<sub>2</sub> + 2H<sub>2</sub>O',
+          'Khí nitrogen (N<sub>2</sub>): Ca(OH)<sub>2</sub> + N<sub>2</sub> → Ca(NO<sub>3</sub>)<sub>2</sub>',
+          'Khí argon (Ar) tạo hợp chất bền với cát.'
+        ],
+        ans: 0,
+        exp: 'Ca(OH)<sub>2</sub> hấp thụ dần khí CO<sub>2</sub> trong không khí tạo tinh thể CaCO<sub>3</sub> rắn chắc gắn kết các hạt cát lại với nhau.'
+      }
+    ];
+
+    const EXTRA_STATIC_DECK3 = [
+      {
+        chapter: 'IV', type: 'DUNG_SAI',
+        q: '[Đề 3] Chọn phát biểu <b>SAI</b> về đồng phân và công thức cấu tạo của hydrocarbon:',
+        opts: [
+          'Ethane (C<sub>2</sub>H<sub>6</sub>) và propane (C<sub>3</sub>H<sub>8</sub>) đều có nhiều đồng phân mạch nhánh.',
+          'Butane (C<sub>4</sub>H<sub>10</sub>) có 2 đồng phân cấu tạo mạch hở là mạch không nhánh và mạch nhánh.',
+          'Trong phân tử hợp chất hữu cơ, carbon luôn có hóa trị IV.',
+          'Các chất có cùng công thức phân tử nhưng khác nhau về công thức cấu tạo được gọi là các chất đồng phân.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì từ C<sub>1</sub> đến C<sub>3</sub> (CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>3</sub>H<sub>8</sub>) chỉ có một cách sắp xếp mạch carbon duy nhất nên không có đồng phân cấu tạo.'
+      },
+      {
+        chapter: 'V', type: 'UNG_DUNG',
+        q: '[Đề 3] Xăng E5 RON 92 đang lưu hành tại Việt Nam là hỗn hợp nhiên liệu được phối trộn theo tỉ lệ thể tích nào?',
+        opts: [
+          '5% ethylic alcohol sinh học (ethanol) và 95% xăng khoáng RON 92.',
+          '5% dầu diesel và 95% xăng khoáng RON 92.',
+          '50% khí methane hóa lỏng và 50% xăng khoáng.',
+          '5% acetic acid và 95% xăng khoáng RON 92.'
+        ],
+        ans: 0,
+        exp: 'Kí hiệu E5 nghĩa là chứa 5% thể tích ethanol nhiên liệu (C<sub>2</sub>H<sub>5</sub>OH) và 95% thể tích xăng truyền thống.'
+      },
+      {
+        chapter: 'VI', type: 'PHUONG_TRINH',
+        q: '[Đề 3] Khi cho kim loại magnesium (Mg) vào dung dịch acetic acid (CH<sub>3</sub>COOH), phương trình hóa học xảy ra là:',
+        opts: [
+          'Mg + 2CH<sub>3</sub>COOH → (CH<sub>3</sub>COO)<sub>2</sub>Mg + H<sub>2</sub>↑',
+          'Mg + CH<sub>3</sub>COOH → CH<sub>3</sub>COOMg + H<sub>2</sub>↑',
+          'Mg + 2CH<sub>3</sub>COOH → MgO + (CH<sub>3</sub>CO)<sub>2</sub>O + H<sub>2</sub>',
+          'Mg + CH<sub>3</sub>COOH → Mg(OH)<sub>2</sub> + C<sub>2</sub>H<sub>4</sub>'
+        ],
+        ans: 0,
+        exp: 'Magnesium hóa trị II nên phản ứng với 2 phân tử CH<sub>3</sub>COOH tạo muối (CH<sub>3</sub>COO)<sub>2</sub>Mg và giải phóng khí H<sub>2</sub>.'
+      },
+      {
+        chapter: 'VII', type: 'DUNG_SAI',
+        q: '[Đề 3] Chọn phát biểu <b>ĐÚNG</b> về tính chất vật lí của chất béo (dầu ăn và mỡ động vật):',
+        opts: [
+          'Chất béo nhẹ hơn nước, không tan trong nước nhưng tan tốt trong các dung môi hữu cơ như xăng, benzene.',
+          'Chất béo nặng hơn nước và tan vô hạn trong nước lạnh.',
+          'Mỡ lợn ở điều kiện thường tồn tại ở thể lỏng còn dầu dừa tồn tại ở thể rắn.',
+          'Chất béo có nhiệt độ sôi cố định ở 100°C dưới áp suất chuẩn.'
+        ],
+        ans: 0,
+        exp: 'Chất béo không tan trong nước và nổi lên trên mặt nước do nhẹ hơn nước (D ≈ 0,9 g/cm<sup>3</sup>), tan nhiều trong dung môi hữu cơ không phân cực.'
+      },
+      {
+        chapter: 'VIII', type: 'LY_THUYET',
+        q: '[Đề 3] Đặc điểm cấu tạo mạch phân tử nào sau đây tương ứng với cao su lưu hóa (có tính đàn hồi và chịu nhiệt cao hơn cao su thô)?',
+        opts: [
+          'Mạch không gian (các mạch polymer nối với nhau qua cầu nối disulfide –S–S–).',
+          'Mạch thẳng hoàn toàn không có nhánh.',
+          'Mạch phân tử chỉ gồm 2 mắt xích.',
+          'Mạch vòng 3 cạnh.'
+        ],
+        ans: 0,
+        exp: 'Khi lưu hóa cao su với lưu huỳnh, các cầu nối –S–S– liên kết ngang các mạch polymer tạo thành mạng lưới không gian bền chắc.'
+      },
+      {
+        chapter: 'IX', type: 'DUNG_SAI',
+        q: '[Đề 3] Chọn phát biểu <b>SAI</b> về công nghiệp silicate (gốm, sứ, thủy tinh, xi măng):',
+        opts: [
+          'Thủy tinh là một hợp chất hóa học tinh khiết có nhiệt độ nóng chảy xác định.',
+          'Xi măng Portland khi trộn với nước tạo thành khối dẻo, sau đó đông cứng dần thành vật liệu rắn bền nước.',
+          'Nguyên liệu chính sản xuất đồ gốm, gạch ngói truyền thống là đất sét và nước.',
+          'Không nên đựng dung dịch acid HF trong chai thủy tinh vì HF hòa tan được SiO<sub>2</sub>.'
+        ],
+        ans: 0,
+        exp: 'Phát biểu A SAI vì thủy tinh là hỗn hợp của nhiều muối silicate (Na<sub>2</sub>SiO<sub>3</sub>, CaSiO<sub>3</sub>) và SiO<sub>2</sub> nên là chất vô định hình, mềm dần khi đun nóng chứ không có nhiệt độ nóng chảy xác định.'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. BỘ SINH BÀI TẬP TÍNH TOÁN & PHƯƠNG TRÌNH THAM SỐ HÓA (CHƯƠNG IV - IX)
+     *    Sử dụng Vm = 24,79 L/mol (đkc).
+     *    Bộ Đề 1: Bài toán cơ bản & chuẩn mực.
+     *    Bộ Đề 2: Bài toán tổng hợp đkc & nồng độ dung dịch.
+     *    Bộ Đề 3: Bài toán nâng cao có hiệu suất phản ứng (H%) và độ tinh khiết / tạp chất.
+     * ============================================================================
+     */
+    function generateParametricQuestion(deckId, index, rng) {
+      const chapters = ['IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+      const chapter = chapters[(index + deckId) % chapters.length];
+      const variant = (index * 7 + deckId * 13) % 12;
+
+      // Dữ liệu cơ sở có tham số hóa
+      const Vm = 24.79;
+
+      // --- CHƯƠNG IV: Đốt cháy alkane/alkene hoặc cộng Br2 ---
+      if (chapter === 'IV') {
+        if (variant % 3 === 0) {
+          // Đốt cháy CH4 hoặc C2H4 ở đkc
+          const isMethane = variant % 2 === 0;
+          const n = Number(((Math.floor(rng() * 15) + 2) * 0.05).toFixed(2)); // 0.10 -> 0.80 mol
+          const vGas = fmt(n * Vm, 3);
+          const vO2 = fmt((isMethane ? 2 * n : 3 * n) * Vm, 3);
+          const vCO2 = fmt((isMethane ? n : 2 * n) * Vm, 3);
+          const formula = isMethane ? 'CH<sub>4</sub>' : 'C<sub>2</sub>H<sub>4</sub>';
+          const name = isMethane ? 'methane' : 'ethylene';
+          const eq = isMethane
+            ? 'CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O'
+            : 'C<sub>2</sub>H<sub>4</sub> + 3O<sub>2</sub> → 2CO<sub>2</sub> + 2H<sub>2</sub>O';
+          const ratioO2 = isMethane ? 2 : 3;
+
+          if (deckId === 3) {
+            // Đề 3: Tính thể tích không khí (O2 chiếm 20% thể tích)
+            const vAir = fmt((isMethane ? 2 * n : 3 * n) * Vm * 5, 2);
+            const opts = [
+              `${vAir} lít`,
+              `${vO2} lít`,
+              `${fmt(Number(vAir.replace(',', '.')) / 2, 2)} lít`,
+              `${fmt(Number(vAir.replace(',', '.')) * 1.25, 2)} lít`
+            ];
+            return {
+              chapter: 'IV', type: 'TINH_TOAN',
+              q: `[Đề 3 - Nâng cao] Đốt cháy hoàn toàn ${vGas} lít khí ${name} (${formula}) ở điều kiện chuẩn (25°C, 1 bar). Biết khí oxygen chiếm 20% thể tích không khí, thể tích không khí tối thiểu cần dùng ở đkc là:`,
+              opts, ans: 0,
+              exp: `<b>Bước 1:</b> Tính số mol ${formula}: n = ${vGas} : 24,79 = ${fmt(n, 2)} (mol).<br>` +
+                   `<b>Bước 2:</b> Phương trình hóa học: ${eq}.<br>` +
+                   `Theo PTHH: n<sub>O2</sub> = ${ratioO2} × ${fmt(n, 2)} = ${fmt(ratioO2 * n, 2)} (mol) ⇒ V<sub>O2</sub> = ${fmt(ratioO2 * n, 2)} × 24,79 = ${vO2} (lít).<br>` +
+                   `<b>Bước 3:</b> Vì O<sub>2</sub> chiếm 20% thể tích không khí ⇒ V<sub>không khí</sub> = ${vO2} × (100 / 20) = <b>${vAir} lít</b>.`
+            };
+          }
+
+          const opts = [
+            `${vO2} lít`,
+            `${vCO2} lít`,
+            `${fmt((isMethane ? 3 * n : 2 * n) * Vm, 3)} lít`,
+            `${fmt(n * Vm, 3)} lít`
+          ];
+          return {
+            chapter: 'IV', type: 'TINH_TOAN',
+            q: `Đốt cháy hoàn toàn ${vGas} lít khí ${name} (${formula}) ở điều kiện chuẩn (25°C, 1 bar). Thể tích khí oxygen (O<sub>2</sub>) cần dùng ở cùng điều kiện là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Số mol ${formula}: n = ${vGas} : 24,79 = ${fmt(n, 2)} (mol).<br>` +
+                 `<b>Bước 2:</b> Phương trình hóa học: ${eq}.<br>` +
+                 `<b>Bước 3:</b> Theo PTHH, n<sub>O2</sub> = ${ratioO2} × n<sub>${isMethane ? 'CH4' : 'C2H4'}</sub> = ${fmt(ratioO2 * n, 2)} (mol).<br>` +
+                 `Vậy V<sub>O2</sub> = ${fmt(ratioO2 * n, 2)} × 24,79 = <b>${vO2} lít</b>.`
+          };
+        } else if (variant % 3 === 1) {
+          // Dẫn hỗn hợp CH4 và C2H4 qua bình nước Br2 dư
+          const nC2H4 = Number(((Math.floor(rng() * 12) + 2) * 0.05).toFixed(2));
+          const mIncrease = fmt(nC2H4 * 28, 2);
+          const mBr2 = fmt(nC2H4 * 160, 2);
+          const vC2H4 = fmt(nC2H4 * Vm, 3);
+          const opts = [
+            `${mBr2} gam`,
+            `${fmt(nC2H4 * 80, 2)} gam`,
+            `${fmt(nC2H4 * 320, 2)} gam`,
+            `${mIncrease} gam`
+          ];
+          return {
+            chapter: 'IV', type: 'TINH_TOAN',
+            q: `Dẫn từ từ hỗn hợp khí gồm CH<sub>4</sub> và C<sub>2</sub>H<sub>4</sub> đi qua bình đựng dung dịch nước bromine (Br<sub>2</sub>) dư. Sau phản ứng thấy khối lượng bình bromine tăng thêm ${mIncrease} gam (tương đương ${vC2H4} lít khí bị hấp thụ ở đkc). Khối lượng Br<sub>2</sub> đã tham gia phản ứng là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Chỉ có C<sub>2</sub>H<sub>4</sub> phản ứng với nước Br<sub>2</sub> nên khối lượng bình tăng chính là khối lượng C<sub>2</sub>H<sub>4</sub>: m<sub>C2H4</sub> = ${mIncrease} gam.<br>` +
+                 `<b>Bước 2:</b> Số mol C<sub>2</sub>H<sub>4</sub>: n<sub>C2H4</sub> = ${mIncrease} : 28 = ${fmt(nC2H4, 2)} (mol).<br>` +
+                 `<b>Bước 3:</b> PTHH: C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub> ⇒ n<sub>Br2</sub> = ${fmt(nC2H4, 2)} (mol).<br>` +
+                 `Khối lượng Br<sub>2</sub> phản ứng: m<sub>Br2</sub> = ${fmt(nC2H4, 2)} × 160 = <b>${mBr2} gam</b>.`
+          };
+        } else {
+          // Chọn PTHH đốt cháy alkane CnH2n+2
+          const cCount = (index % 4) + 2; // C2 -> C5
+          const hCount = 2 * cCount + 2;
+          const o2Coeff = (3 * cCount + 1) / 2;
+          const isHalf = !Number.isInteger(o2Coeff);
+          const eqCorrect = isHalf
+            ? `2C<sub>${cCount}</sub>H<sub>${hCount}</sub> + ${3 * cCount + 1}O<sub>2</sub> → ${2 * cCount}CO<sub>2</sub> + ${2 * (cCount + 1)}H<sub>2</sub>O`
+            : `C<sub>${cCount}</sub>H<sub>${hCount}</sub> + ${o2Coeff}O<sub>2</sub> → ${cCount}CO<sub>2</sub> + ${cCount + 1}H<sub>2</sub>O`;
+          const opts = [
+            eqCorrect,
+            `C<sub>${cCount}</sub>H<sub>${hCount}</sub> + ${cCount}O<sub>2</sub> → ${cCount}CO<sub>2</sub> + ${cCount + 1}H<sub>2</sub>O`,
+            `C<sub>${cCount}</sub>H<sub>${hCount}</sub> + ${2 * cCount}O<sub>2</sub> → ${cCount}CO<sub>2</sub> + ${cCount}H<sub>2</sub>O`,
+            `2C<sub>${cCount}</sub>H<sub>${hCount}</sub> + ${3 * cCount}O<sub>2</sub> → ${2 * cCount}CO<sub>2</sub> + ${2 * cCount}H<sub>2</sub>O`
+          ];
+          return {
+            chapter: 'IV', type: 'PHUONG_TRINH',
+            q: `Phương trình hóa học cân bằng đúng khi đốt cháy hoàn toàn alkane C<sub>${cCount}</sub>H<sub>${hCount}</sub> trong khí oxygen dư là:`,
+            opts, ans: 0,
+            exp: `Cân bằng nguyên tố C cho ${cCount} CO<sub>2</sub>, nguyên tố H cho ${cCount + 1} H<sub>2</sub>O. Tổng số nguyên tử O bên phải là ${2 * cCount + cCount + 1} = ${3 * cCount + 1}. ` +
+                 (isHalf ? `Nhân đôi cả hai vế để hệ số nguyên tối giản ta được: <b>${eqCorrect}</b>.` : `Chia 2 được hệ số O<sub>2</sub> là ${o2Coeff}: <b>${eqCorrect}</b>.`)
+          };
+        }
+      }
+
+      // --- CHƯƠNG V: NHIÊN LIỆU & NHIỆT LƯỢNG ---
+      if (chapter === 'V') {
+        const massKg = (index % 8) + 1; // 1 -> 8 kg
+        const purePercent = deckId === 3 ? 80 : 90; // Đề 3 độ tinh khiết 80%, Đề 1-2 là 90%
+        const mPureGram = massKg * 1000 * (purePercent / 100);
+        const nCarbon = mPureGram / 12;
+        const heatPerMol = 394; // kJ/mol C
+        const totalHeat = nCarbon * heatPerMol;
+        const vCO2 = nCarbon * Vm;
+
+        if (index % 2 === 0) {
+          const opts = [
+            `${fmt(vCO2, 1)} lít`,
+            `${fmt(vCO2 * (100 / purePercent), 1)} lít`,
+            `${fmt(vCO2 / 2, 1)} lít`,
+            `${fmt(nCarbon * 22.4, 1)} lít`
+          ];
+          return {
+            chapter: 'V', type: 'TINH_TOAN',
+            q: `Đốt cháy hoàn toàn ${massKg} kg than đá chứa ${purePercent}% carbon về khối lượng (tạp chất không cháy). Thể tích khí CO<sub>2</sub> phát thải ra môi trường ở điều kiện chuẩn (25°C, 1 bar) là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Khối lượng carbon nguyên chất: m<sub>C</sub> = ${massKg * 1000} × ${purePercent}% = ${mPureGram} (gam).<br>` +
+                 `<b>Bước 2:</b> Số mol carbon: n<sub>C</sub> = ${mPureGram} : 12 = ${fmt(nCarbon, 2)} (mol).<br>` +
+                 `<b>Bước 3:</b> PTHH: C + O<sub>2</sub> → CO<sub>2</sub> ⇒ n<sub>CO2</sub> = n<sub>C</sub> = ${fmt(nCarbon, 2)} (mol).<br>` +
+                 `Thể tích khí CO<sub>2</sub> ở đkc: V<sub>CO2</sub> = ${fmt(nCarbon, 2)} × 24,79 ≈ <b>${fmt(vCO2, 1)} lít</b>.`
+          };
+        } else {
+          const opts = [
+            `${fmt(totalHeat, 0)} kJ`,
+            `${fmt(totalHeat / 2, 0)} kJ`,
+            `${fmt(totalHeat * 1.25, 0)} kJ`,
+            `${fmt(mPureGram * 394, 0)} kJ`
+          ];
+          return {
+            chapter: 'V', type: 'TINH_TOAN',
+            q: `Biết nhiệt tỏa ra khi đốt cháy hoàn toàn 1 mol carbon là 394 kJ. Khi đốt cháy hoàn toàn ${massKg} kg than chứa ${purePercent}% carbon nguyên chất (tạp chất trơ), tổng nhiệt lượng tỏa ra là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Khối lượng carbon nguyên chất: m<sub>C</sub> = ${massKg * 1000} × ${purePercent}% = ${mPureGram} (gam).<br>` +
+                 `<b>Bước 2:</b> Số mol carbon: n<sub>C</sub> = ${mPureGram} : 12 = ${fmt(nCarbon, 2)} (mol).<br>` +
+                 `<b>Bước 3:</b> Tổng nhiệt lượng tỏa ra: Q = ${fmt(nCarbon, 2)} × 394 ≈ <b>${fmt(totalHeat, 0)} kJ</b>.`
+          };
+        }
+      }
+
+      // --- CHƯƠNG VI: ETHYLIC ALCOHOL & ACETIC ACID ---
+      if (chapter === 'VI') {
+        const subType = index % 3;
+        if (subType === 0) {
+          // Bài toán độ cồn
+          const vAlcoholPure = ((index % 9) + 2) * 10; // 20 -> 100 mL
+          const degree = [25, 40, 45, 50][index % 4];
+          const vSolution = (vAlcoholPure * 100) / degree;
+          const opts = [
+            `${fmt(vSolution, 0)} mL`,
+            `${fmt((vAlcoholPure * degree) / 100, 0)} mL`,
+            `${fmt(vSolution + vAlcoholPure, 0)} mL`,
+            `${fmt(vSolution / 2, 0)} mL`
+          ];
+          return {
+            chapter: 'VI', type: 'TINH_TOAN',
+            q: `Từ ${vAlcoholPure} mL ethylic alcohol nguyên chất, có thể pha chế được bao nhiêu mililít dung dịch rượu ${degree}°?`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Áp dụng công thức tính độ cồn: Độ cồn = (V<sub>C2H5OH nguyên chất</sub> / V<sub>dung dịch rượu</sub>) × 100.<br>` +
+                 `<b>Bước 2:</b> Suy ra V<sub>dung dịch rượu</sub> = (${vAlcoholPure} × 100) : ${degree} = <b>${fmt(vSolution, 0)} mL</b>.`
+          };
+        } else if (subType === 1) {
+          // Trung hòa CH3COOH bằng NaOH
+          const mAcid = ((index % 10) + 1) * 6; // 6 -> 60 gam
+          const nAcid = mAcid / 60;
+          const vNaOH = nAcid / 0.5; // dung dịch NaOH 0.5M
+          const mSalt = nAcid * 82;
+          const opts = [
+            `${fmt(mSalt, 1)} gam`,
+            `${fmt(nAcid * 68, 1)} gam`,
+            `${fmt(mSalt * 2, 1)} gam`,
+            `${fmt(mAcid, 1)} gam`
+          ];
+          return {
+            chapter: 'VI', type: 'TINH_TOAN',
+            q: `Cho ${mAcid} gam acetic acid (CH<sub>3</sub>COOH) phản ứng vừa đủ với ${fmt(vNaOH, 1)} lít dung dịch NaOH 0,5M. Cô cạn dung dịch sau phản ứng thu được khối lượng muối khan CH<sub>3</sub>COONa là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Số mol CH<sub>3</sub>COOH: n<sub>CH3COOH</sub> = ${mAcid} : 60 = ${fmt(nAcid, 2)} (mol).<br>` +
+                 `<b>Bước 2:</b> PTHH: CH<sub>3</sub>COOH + NaOH → CH<sub>3</sub>COONa + H<sub>2</sub>O.<br>` +
+                 `<b>Bước 3:</b> Theo PTHH: n<sub>CH3COONa</sub> = n<sub>CH3COOH</sub> = ${fmt(nAcid, 2)} (mol).<br>` +
+                 `Khối lượng muối khan: m<sub>CH3COONa</sub> = ${fmt(nAcid, 2)} × 82 = <b>${fmt(mSalt, 1)} gam</b>.`
+          };
+        } else {
+          // Phản ứng ester hóa có hiệu suất H%
+          const mAcid = ((index % 6) + 1) * 12; // 12 -> 72 g
+          const nAcid = mAcid / 60;
+          const H = deckId === 3 ? 60 : 75;
+          const mEster = nAcid * 88 * (H / 100);
+          const opts = [
+            `${fmt(mEster, 2)} gam`,
+            `${fmt(nAcid * 88, 2)} gam`,
+            `${fmt(mEster / 2, 2)} gam`,
+            `${fmt(nAcid * 60 * (H / 100), 2)} gam`
+          ];
+          return {
+            chapter: 'VI', type: 'TINH_TOAN',
+            q: `Đun nóng ${mAcid} gam acetic acid với lượng dư ethylic alcohol (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc), biết hiệu suất phản ứng ester hóa đạt ${H}%. Khối lượng ester ethyl acetate (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>) thu được là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Số mol CH<sub>3</sub>COOH: n<sub>CH3COOH</sub> = ${mAcid} : 60 = ${fmt(nAcid, 2)} (mol).<br>` +
+                 `<b>Bước 2:</b> PTHH: CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O.<br>` +
+                 `<b>Bước 3:</b> Theo lí thuyết n<sub>ester</sub> = ${fmt(nAcid, 2)} mol. Vì hiệu suất đạt ${H}% nên:<br>` +
+                 `m<sub>CH3COOC2H5</sub> = ${fmt(nAcid, 2)} × 88 × ${H}% = <b>${fmt(mEster, 2)} gam</b>.`
+          };
+        }
+      }
+
+      // --- CHƯƠNG VII: LIPID & CARBOHYDRATE ---
+      if (chapter === 'VII') {
+        if (index % 2 === 0) {
+          // Tráng bạc glucose
+          const mGlu = ((index % 8) + 1) * 9; // 9 -> 72 gam
+          const nGlu = mGlu / 180;
+          const H = deckId === 3 ? 80 : 100;
+          const mAg = nGlu * 2 * 108 * (H / 100);
+          const suffix = H < 100 ? ` (biết hiệu suất phản ứng đạt ${H}%)` : '';
+          const opts = [
+            `${fmt(mAg, 2)} gam`,
+            `${fmt(mAg / 2, 2)} gam`,
+            `${fmt(mAg * 1.5, 2)} gam`,
+            `${fmt(nGlu * 108, 2)} gam`
+          ];
+          return {
+            chapter: 'VII', type: 'TINH_TOAN',
+            q: `Cho ${mGlu} gam glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) tác dụng hoàn toàn với lượng dư dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub> đun nóng${suffix}. Khối lượng kim loại Ag thu được là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Số mol glucose: n<sub>C6H12O6</sub> = ${mGlu} : 180 = ${fmt(nGlu, 2)} (mol).<br>` +
+                 `<b>Bước 2:</b> Sơ đồ phản ứng tráng bạc: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2Ag.<br>` +
+                 `<b>Bước 3:</b> Số mol Ag = 2 × ${fmt(nGlu, 2)} × ${H}% = ${fmt(nGlu * 2 * (H / 100), 3)} (mol).<br>` +
+                 `Khối lượng Ag thu được: m<sub>Ag</sub> = ${fmt(nGlu * 2 * (H / 100), 3)} × 108 = <b>${fmt(mAg, 2)} gam</b>.`
+          };
+        } else {
+          // Lên men glucose tạo ethanol và CO2
+          const mGlu = ((index % 8) + 1) * 18; // 18 -> 144 gam
+          const nGlu = mGlu / 180;
+          const H = deckId === 3 ? 75 : 80;
+          const mEthanol = nGlu * 2 * 46 * (H / 100);
+          const opts = [
+            `${fmt(mEthanol, 2)} gam`,
+            `${fmt(nGlu * 46 * (H / 100), 2)} gam`,
+            `${fmt(nGlu * 2 * 46, 2)} gam`,
+            `${fmt(mEthanol * 2, 2)} gam`
+          ];
+          return {
+            chapter: 'VII', type: 'TINH_TOAN',
+            q: `Lên men ${mGlu} gam glucose thành ethylic alcohol với hiệu suất đạt ${H}%. Khối lượng ethylic alcohol (C<sub>2</sub>H<sub>5</sub>OH) thu được là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Số mol glucose: n<sub>C6H12O6</sub> = ${mGlu} : 180 = ${fmt(nGlu, 2)} (mol).<br>` +
+                 `<b>Bước 2:</b> PTHH lên men: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>↑ (enzyme, 30–32°C).<br>` +
+                 `<b>Bước 3:</b> Số mol C<sub>2</sub>H<sub>5</sub>OH thực tế = 2 × ${fmt(nGlu, 2)} × ${H}% = ${fmt(nGlu * 2 * (H / 100), 2)} (mol).<br>` +
+                 `Khối lượng ethylic alcohol: m = ${fmt(nGlu * 2 * (H / 100), 2)} × 46 = <b>${fmt(mEthanol, 2)} gam</b>.`
+          };
+        }
+      }
+
+      // --- CHƯƠNG VIII: PROTEIN & POLYMER ---
+      if (chapter === 'VIII') {
+        if (index % 2 === 0) {
+          // Tính hệ số trùng hợp n
+          const nDegree = ((index % 9) + 2) * 500; // 1000 -> 5000
+          const isPVC = index % 4 === 0;
+          const unitMass = isPVC ? 62.5 : 28;
+          const polyName = isPVC ? 'poly(vinyl chloride) (PVC)' : 'polyethylene (PE)';
+          const unitFormula = isPVC ? '–CH<sub>2</sub>–CHCl–' : '–CH<sub>2</sub>–CH<sub>2</sub>–';
+          const molMass = nDegree * unitMass;
+          const opts = [
+            `${nDegree} mắt xích`,
+            `${nDegree * 2} mắt xích`,
+            `${nDegree / 2} mắt xích`,
+            `${nDegree + 100} mắt xích`
+          ];
+          return {
+            chapter: 'VIII', type: 'TINH_TOAN',
+            q: `Một mẫu polymer ${polyName} có phân tử khối trung bình là ${molMass.toLocaleString('vi-VN')} amu. Hệ số trùng hợp (số mắt xích ${unitFormula}) trung bình trong một phân tử polymer này là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Phân tử khối của một mắt xích (${unitFormula}) là M<sub>mắt xích</sub> = ${fmt(unitMass, 1)} amu.<br>` +
+                 `<b>Bước 2:</b> Hệ số trùng hợp n = M<sub>polymer</sub> : M<sub>mắt xích</sub> = ${molMass.toLocaleString('vi-VN')} : ${fmt(unitMass, 1)} = <b>${nDegree} mắt xích</b>.`
+          };
+        } else {
+          // Tính khối lượng polymer từ khí monomer ở đkc
+          const nMonomer = Number(((Math.floor(rng() * 10) + 2) * 0.1).toFixed(1)); // 0.2 -> 1.1 mol
+          const vEthylene = fmt(nMonomer * Vm, 3);
+          const H = deckId === 3 ? 75 : 80;
+          const mPE = nMonomer * 28 * (H / 100);
+          const opts = [
+            `${fmt(mPE, 2)} gam`,
+            `${fmt(nMonomer * 28, 2)} gam`,
+            `${fmt(mPE / 2, 2)} gam`,
+            `${fmt(nMonomer * 30 * (H / 100), 2)} gam`
+          ];
+          return {
+            chapter: 'VIII', type: 'TINH_TOAN',
+            q: `Trùng hợp ${vEthylene} lít khí ethylene (đkc: 25°C, 1 bar) với hiệu suất phản ứng đạt ${H}%. Khối lượng nhựa polyethylene (PE) thu được là:`,
+            opts, ans: 0,
+            exp: `<b>Bước 1:</b> Số mol C<sub>2</sub>H<sub>4</sub> ban đầu: n = ${vEthylene} : 24,79 = ${fmt(nMonomer, 1)} (mol).<br>` +
+                 `<b>Bước 2:</b> Theo định luật bảo toàn khối lượng, khối lượng PE thu được bằng khối lượng ethylene đã phản ứng:<br>` +
+                 `m<sub>PE</sub> = ${fmt(nMonomer, 1)} × 28 × ${H}% = <b>${fmt(mPE, 2)} gam</b>.`
+          };
+        }
+      }
+
+      // --- CHƯƠNG IX: TÀI NGUYÊN VỎ TRÁI ĐẤT ---
+      if (index % 2 === 0) {
+        // Nung đá vôi CaCO3 -> CaO + CO2
+        const mLimestone = ((index % 8) + 2) * 50; // 100 -> 450 gam
+        const purity = deckId === 3 ? 80 : 90;
+        const mCaCO3 = mLimestone * (purity / 100);
+        const nCaCO3 = mCaCO3 / 100;
+        const mCaO = nCaCO3 * 56;
+        const vCO2 = nCaCO3 * Vm;
+        const opts = [
+          `${fmt(mCaO, 2)} gam`,
+          `${fmt(mLimestone * 0.56, 2)} gam`,
+          `${fmt(nCaCO3 * 44, 2)} gam`,
+          `${fmt(mCaO * 1.2, 2)} gam`
+        ];
+        return {
+          chapter: 'IX', type: 'TINH_TOAN',
+          q: `Nung hoàn toàn ${mLimestone} gam đá vôi chứa ${purity}% CaCO<sub>3</sub> (tạp chất không bị phân hủy) ở nhiệt độ cao. Khối lượng vôi sống (CaO) thu được (kèm ${fmt(vCO2, 2)} lít CO<sub>2</sub> ở đkc) là:`,
+          opts, ans: 0,
+          exp: `<b>Bước 1:</b> Khối lượng CaCO<sub>3</sub> nguyên chất: m<sub>CaCO3</sub> = ${mLimestone} × ${purity}% = ${fmt(mCaCO3, 1)} (gam).<br>` +
+               `<b>Bước 2:</b> Số mol CaCO<sub>3</sub>: n<sub>CaCO3</sub> = ${fmt(mCaCO3, 1)} : 100 = ${fmt(nCaCO3, 2)} (mol).<br>` +
+               `<b>Bước 3:</b> PTHH: CaCO<sub>3</sub> → CaO + CO<sub>2</sub>↑ ⇒ n<sub>CaO</sub> = n<sub>CaCO3</sub> = ${fmt(nCaCO3, 2)} (mol).<br>` +
+               `Khối lượng vôi sống: m<sub>CaO</sub> = ${fmt(nCaCO3, 2)} × 56 = <b>${fmt(mCaO, 2)} gam</b>.`
+        };
+      } else {
+        // Luyện gang từ quặng hematite Fe2O3
+        const mOre = ((index % 6) + 2) * 100; // 200 -> 700 kg
+        const purity = deckId === 3 ? 64 : 80;
+        const mFe2O3 = mOre * (purity / 100);
+        const mFe = (mFe2O3 * 112) / 160;
+        const opts = [
+          `${fmt(mFe, 1)} kg`,
+          `${fmt((mOre * 112) / 160, 1)} kg`,
+          `${fmt(mFe / 2, 1)} kg`,
+          `${fmt(mFe * 1.4, 1)} kg`
+        ];
+        return {
+          chapter: 'IX', type: 'TINH_TOAN',
+          q: `Từ ${mOre} kg quặng hematite chứa ${purity}% Fe<sub>2</sub>O<sub>3</sub> (còn lại là tạp chất trơ), có thể điều chế được tối đa bao nhiêu kilôgam sắt (Fe) nguyên chất (giả sử hiệu suất đạt 100%)?`,
+          opts, ans: 0,
+          exp: `<b>Bước 1:</b> Khối lượng Fe<sub>2</sub>O<sub>3</sub> trong quặng: m<sub>Fe2O3</sub> = ${mOre} × ${purity}% = ${fmt(mFe2O3, 1)} (kg).<br>` +
+               `<b>Bước 2:</b> PTHH: Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub>.<br>` +
+               `Cứ 160 kg Fe<sub>2</sub>O<sub>3</sub> tạo ra 2 × 56 = 112 kg Fe.<br>` +
+               `<b>Bước 3:</b> Khối lượng sắt tối đa thu được: m<sub>Fe</sub> = (${fmt(mFe2O3, 1)} × 112) : 160 = <b>${fmt(mFe, 1)} kg</b>.`
+        };
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. HÀM TẠO BỘ ĐỀ HOÀN CHỈNH (500 CÂU / BỘ) THEO ĐẶC THÙ TỪNG BỘ ĐỀ
+     * ============================================================================
+     */
+    const DECK_CACHE = {};
+
+    function getDeckQuestions(deckId) {
+      if (DECK_CACHE[deckId]) return DECK_CACHE[deckId];
+
+      const rng = createRNG(202600 + deckId * 997);
+      const questions = [];
+
+      // Hợp nhất ngân hàng câu hỏi tĩnh tương ứng từng bộ đề
+      let staticPool = [...STATIC_BANK];
+      if (deckId === 2) staticPool = [...EXTRA_STATIC_DECK2, ...STATIC_BANK];
+      if (deckId === 3) staticPool = [...EXTRA_STATIC_DECK3, ...STATIC_BANK];
+
+      for (let i = 0; i < 500; i++) {
+        let rawQ;
+
+        if (deckId === 1) {
+          // Bộ Đề 1: 75% chuyên sâu Tính toán & Phương trình, 25% Lý thuyết/Ứng dụng/Đúng-Sai nền tảng
+          if (i % 4 !== 3) {
+            rawQ = generateParametricQuestion(1, i, rng);
+          } else {
+            const pthhAndTheory = staticPool.filter((item) => item.type === 'PHUONG_TRINH' || item.type === 'LY_THUYET');
+            rawQ = pthhAndTheory[i % pthhAndTheory.length];
+          }
+        } else if (deckId === 2) {
+          // Bộ Đề 2: Cân bằng đồng đều cả 5 dạng bài (mỗi chu kỳ 5 câu đủ 5 dạng)
+          const targetTypes = ['LY_THUYET', 'PHUONG_TRINH', 'TINH_TOAN', 'UNG_DUNG', 'DUNG_SAI'];
+          const wantedType = targetTypes[i % 5];
+
+          if (wantedType === 'TINH_TOAN') {
+            rawQ = generateParametricQuestion(2, i, rng);
+          } else if (wantedType === 'PHUONG_TRINH' && i % 10 === 6) {
+            // Sinh phương trình đốt cháy alkane đa dạng
+            rawQ = generateParametricQuestion(2, i * 3 + 2, rng);
+          } else {
+            const poolByType = staticPool.filter((item) => item.type === wantedType);
+            rawQ = poolByType[(Math.floor(i / 5) + i) % poolByType.length];
+          }
+        } else {
+          // Bộ Đề 3: 500 câu mới hoàn toàn, xen kẽ 5 dạng + bài toán nâng cao hiệu suất/tạp chất
+          const targetTypes = ['TINH_TOAN', 'DUNG_SAI', 'PHUONG_TRINH', 'UNG_DUNG', 'LY_THUYET'];
+          const wantedType = targetTypes[i % 5];
+
+          if (wantedType === 'TINH_TOAN') {
+            rawQ = generateParametricQuestion(3, i + 17, rng);
+          } else if (wantedType === 'PHUONG_TRINH' && i % 10 === 7) {
+            rawQ = generateParametricQuestion(3, i * 3 + 2, rng);
+          } else {
+            const poolByType = staticPool.filter((item) => item.type === wantedType);
+            rawQ = poolByType[(Math.floor(i / 5) * 3 + i) % poolByType.length];
+          }
+        }
+
+        // Xáo trộn vị trí đáp án A, B, C, D một cách nhất quán theo hạt giống
+        const shuffled = shuffleOptions(rng, rawQ.opts, rawQ.ans);
+
+        questions.push({
+          id: i + 1,
+          chapter: rawQ.chapter,
+          type: rawQ.type,
+          q: rawQ.q,
+          opts: shuffled.options,
+          ans: shuffled.answer,
+          exp: rawQ.exp
+        });
+      }
+
+      DECK_CACHE[deckId] = questions;
+      return questions;
+    }
+
+    /**
+     * ============================================================================
+     * 4. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'khtn9_1500_quiz_state_v1';
+
+    let appState = {
+      activeDeck: 1,
+      currentIndexByDeck: { 1: 0, 2: 0, 3: 0 },
+      answersByDeck: { 1: {}, 2: {}, 3: {} }, // { [questionId]: selectedOptionIndex }
+      activeCluster: 0 // 0 -> 9 (tương ứng 1-50 -> 451-500)
+    };
+
+    let filteredIndices = []; // Danh sách chỉ số (0..499) thỏa mãn bộ lọc hiện tại
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.answersByDeck) {
+            appState = {
+              activeDeck: parsed.activeDeck || 1,
+              currentIndexByDeck: parsed.currentIndexByDeck || { 1: 0, 2: 0, 3: 0 },
+              answersByDeck: {
+                1: parsed.answersByDeck[1] || {},
+                2: parsed.answersByDeck[2] || {},
+                3: parsed.answersByDeck[3] || {}
+              },
+              activeCluster: parsed.activeCluster || 0
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Không thể đọc localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Không thể lưu localStorage:', e);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. ĐIỀU KHIỂN GIAO DIỆN, BỘ LỌC & RENDER CÂU HỎI
+     * ============================================================================
+     */
+    function switchDeck(deckId) {
+      appState.activeDeck = deckId;
+      const curIdx = appState.currentIndexByDeck[deckId] || 0;
+      appState.activeCluster = Math.floor(curIdx / 50);
+      saveState();
+
+      // Cập nhật giao diện Tab 3 Bộ Đề
+      [1, 2, 3].forEach((id) => {
+        const tab = document.getElementById(`tab-deck-${id}`);
+        if (id === deckId) {
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs border border-slate-200';
+        } else {
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60';
+        }
+      });
+
+      document.getElementById('deck-subtitle').textContent = DECK_DESCRIPTIONS[deckId];
+      applyFilters(false);
+    }
+
+    function applyFilters(resetToFirstMatch = true) {
+      const deckId = appState.activeDeck;
+      const questions = getDeckQuestions(deckId);
+      const userAnswers = appState.answersByDeck[deckId];
+
+      const chapterVal = document.getElementById('filter-chapter').value;
+      const typeVal = document.getElementById('filter-type').value;
+      const statusVal = document.getElementById('filter-status').value;
+
+      filteredIndices = [];
+      questions.forEach((q, idx) => {
+        if (chapterVal !== 'ALL' && q.chapter !== chapterVal) return;
+        if (typeVal !== 'ALL' && q.type !== typeVal) return;
+
+        const chosen = userAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q.ans;
+
+        if (statusVal === 'UNANSWERED' && isAnswered) return;
+        if (statusVal === 'CORRECT' && !isCorrect) return;
+        if (statusVal === 'WRONG' && (!isAnswered || isCorrect)) return;
+
+        filteredIndices.push(idx);
+      });
+
+      document.getElementById('filtered-count-label').textContent =
+        `Hiển thị ${filteredIndices.length} / 500 câu`;
+
+      if (resetToFirstMatch && filteredIndices.length > 0) {
+        const currentIdx = appState.currentIndexByDeck[deckId];
+        if (!filteredIndices.includes(currentIdx)) {
+          appState.currentIndexByDeck[deckId] = filteredIndices[0];
+          appState.activeCluster = Math.floor(filteredIndices[0] / 50);
+        }
+      }
+
+      updateStatsUI();
+      renderClusterButtons();
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function updateStatsUI() {
+      [1, 2, 3].forEach((id) => {
+        const ansMap = appState.answersByDeck[id];
+        const doneCount = Object.keys(ansMap).length;
+        const badge = document.getElementById(`badge-deck-${id}`);
+        if (badge) badge.textContent = `${doneCount}/500`;
+      });
+
+      const deckId = appState.activeDeck;
+      const questions = getDeckQuestions(deckId);
+      const ansMap = appState.answersByDeck[deckId];
+
+      let correct = 0;
+      let wrong = 0;
+      Object.entries(ansMap).forEach(([qId, chosen]) => {
+        const qObj = questions[Number(qId) - 1];
+        if (qObj && chosen === qObj.ans) correct++;
+        else wrong++;
+      });
+
+      // Thang điểm 10 tính trên tổng 500 câu (mỗi câu 0,02 điểm)
+      const score = ((correct / 500) * 10).toFixed(2);
+
+      document.getElementById('stat-correct').textContent = `Đúng: ${correct}`;
+      document.getElementById('stat-wrong').textContent = `Sai: ${wrong}`;
+      document.getElementById('stat-score').textContent = `Điểm: ${score}`;
+
+      document.getElementById('stat-correct-m').textContent = `Đúng: ${correct}`;
+      document.getElementById('stat-wrong-m').textContent = `Sai: ${wrong}`;
+      document.getElementById('stat-score-m').textContent = `Điểm: ${score}`;
+    }
+
+    function renderClusterButtons() {
+      const container = document.getElementById('cluster-buttons');
+      let html = '';
+      for (let c = 0; c < 10; c++) {
+        const start = c * 50 + 1;
+        const end = (c + 1) * 50;
+        const isActive = appState.activeCluster === c;
+        const cls = isActive
+          ? 'bg-indigo-600 text-white font-bold shadow-xs'
+          : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200 font-medium';
+        html += `<button onclick="selectCluster(${c})" class="py-1 px-1 rounded-lg text-[10px] transition-all ${cls}">${start}-${end}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectCluster(clusterIdx) {
+      appState.activeCluster = clusterIdx;
+      saveState();
+      renderClusterButtons();
+      renderQuestionGrid();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      const deckId = appState.activeDeck;
+      const questions = getDeckQuestions(deckId);
+      const ansMap = appState.answersByDeck[deckId];
+      const currentIdx = appState.currentIndexByDeck[deckId];
+
+      const isFiltering =
+        document.getElementById('filter-chapter').value !== 'ALL' ||
+        document.getElementById('filter-type').value !== 'ALL' ||
+        document.getElementById('filter-status').value !== 'ALL';
+
+      // Nếu đang lọc thì hiển thị toàn bộ danh sách lọc; nếu không lọc thì hiển thị theo cụm 50 câu
+      const indicesToShow = isFiltering
+        ? filteredIndices
+        : Array.from({ length: 50 }, (_, k) => appState.activeCluster * 50 + k);
+
+      if (indicesToShow.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">Không có câu hỏi nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      let html = '';
+      indicesToShow.forEach((idx) => {
+        const q = questions[idx];
+        const chosen = ansMap[q.id];
+        const isCurrent = idx === currentIdx;
+
+        let btnStyle = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent';
+        if (chosen !== undefined) {
+          if (chosen === q.ans) {
+            btnStyle = 'bg-emerald-500 text-white hover:bg-emerald-600 border-emerald-600';
+          } else {
+            btnStyle = 'bg-rose-500 text-white hover:bg-rose-600 border-rose-600';
+          }
+        }
+        if (isCurrent) {
+          btnStyle += ' ring-2 ring-indigo-600 ring-offset-1 font-extrabold';
+        }
+
+        html += `<button onclick="jumpToQuestion(${idx})"
+          class="h-8 rounded-lg text-xs font-semibold border transition-all flex items-center justify-center ${btnStyle}">
+          ${q.id}
+        </button>`;
+      });
+
+      grid.innerHTML = html;
+    }
+
+    function jumpToQuestion(idx) {
+      const deckId = appState.activeDeck;
+      appState.currentIndexByDeck[deckId] = idx;
+      appState.activeCluster = Math.floor(idx / 50);
+      saveState();
+
+      renderClusterButtons();
+      renderQuestionGrid();
+      renderCurrentQuestion();
+
+      // Đóng drawer trên thiết bị di động sau khi chọn câu
+      const sidebar = document.getElementById('nav-sidebar');
+      if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
+        toggleDrawer();
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const container = document.getElementById('question-container');
+      const deckId = appState.activeDeck;
+      const questions = getDeckQuestions(deckId);
+      const ansMap = appState.answersByDeck[deckId];
+
+      if (filteredIndices.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3 shadow-xs">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">Không tìm thấy câu hỏi phù hợp</h3>
+            <p class="text-xs text-slate-500">Vui lòng thay đổi điều kiện lọc Chương, Dạng bài hoặc Trạng thái ở thanh công cụ phía trên.</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">
+              Đặt lại bộ lọc
+            </button>
+          </div>`;
+        document.getElementById('footer-counter').textContent = '0 / 500';
+        document.getElementById('btn-prev').disabled = true;
+        document.getElementById('btn-next').disabled = true;
+        return;
+      }
+
+      let currentIdx = appState.currentIndexByDeck[deckId];
+      if (!filteredIndices.includes(currentIdx)) {
+        currentIdx = filteredIndices[0];
+        appState.currentIndexByDeck[deckId] = currentIdx;
+      }
+
+      const q = questions[currentIdx];
+      const chosen = ansMap[q.id];
+      const isAnswered = chosen !== undefined;
+      const chapInfo = CHAPTER_META[q.chapter];
+      const typeInfo = TYPE_META[q.type];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Cập nhật thanh chân trang
+      const posInFiltered = filteredIndices.indexOf(currentIdx);
+      document.getElementById('footer-counter').textContent =
+        `Câu ${q.id} / 500` + (filteredIndices.length < 500 ? ` (Lọc: ${posInFiltered + 1}/${filteredIndices.length})` : '');
+      document.getElementById('btn-prev').disabled = posInFiltered <= 0;
+      document.getElementById('btn-next').disabled = posInFiltered >= filteredIndices.length - 1;
+
+      let optionsHtml = '';
+      q.opts.forEach((optText, optIdx) => {
+        let cardClass = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+        let statusIcon = '';
+
+        if (isAnswered) {
+          if (optIdx === q.ans) {
+            cardClass = 'bg-emerald-50/90 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 flex items-center gap-1 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Đáp án đúng
+            </span>`;
+          } else if (optIdx === chosen) {
+            cardClass = 'bg-rose-50/90 border-rose-500 text-rose-950 ring-1 ring-rose-500';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 flex items-center gap-1 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              Bạn chọn sai
+            </span>`;
+          } else {
+            cardClass = 'bg-white/60 border-slate-200 text-slate-500 opacity-75';
+          }
+        }
+
+        optionsHtml += `
+          <button onclick="selectOption(${optIdx})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex items-center gap-3.5 group ${cardClass}">
+            <span class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${badgeClass}">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm sm:text-base leading-relaxed chem font-medium">${optText}</span>
+            ${statusIcon}
+          </button>`;
+      });
+
+      let explanationHtml = '';
+      if (isAnswered) {
+        const isCorrect = chosen === q.ans;
+        explanationHtml = `
+          <div class="rounded-2xl border p-4 sm:p-5 space-y-2.5 transition-all ${
+            isCorrect
+              ? 'bg-emerald-50/70 border-emerald-200'
+              : 'bg-amber-50/80 border-amber-200'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-bold text-sm ${isCorrect ? 'text-emerald-800' : 'text-amber-900'}">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-white text-xs ${isCorrect ? 'bg-emerald-600' : 'bg-amber-600'}">
+                  ${isCorrect ? '✓' : '!'}
+                </span>
+                <span>${isCorrect ? 'Chính xác! Bạn đã chọn đúng đáp án.' : `Chưa chính xác! Đáp án đúng là ${letters[q.ans]}.`}</span>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/80 text-slate-600 border border-slate-200">
+                Cách giải chi tiết
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed chem pt-1 border-t border-slate-200/60">
+              ${q.exp}
+            </div>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">
+                Bộ Đề ${deckId} • Câu ${q.id}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+                ${chapInfo.name}
+              </span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${typeInfo.color}">
+              ${typeInfo.label}
+            </span>
+          </div>
+
+          <div class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed chem">
+            ${q.q}
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        </div>`;
+
+      document.getElementById('question-scroll-area').scrollTop = 0;
+    }
+
+    function selectOption(optIdx) {
+      const deckId = appState.activeDeck;
+      const questions = getDeckQuestions(deckId);
+      const currentIdx = appState.currentIndexByDeck[deckId];
+      const q = questions[currentIdx];
+
+      appState.answersByDeck[deckId][q.id] = optIdx;
+      saveState();
+
+      updateStatsUI();
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      const deckId = appState.activeDeck;
+      const currentIdx = appState.currentIndexByDeck[deckId];
+      const pos = filteredIndices.indexOf(currentIdx);
+      if (pos > 0) {
+        jumpToQuestion(filteredIndices[pos - 1]);
+      }
+    }
+
+    function nextQuestion() {
+      const deckId = appState.activeDeck;
+      const currentIdx = appState.currentIndexByDeck[deckId];
+      const pos = filteredIndices.indexOf(currentIdx);
+      if (pos >= 0 && pos < filteredIndices.length - 1) {
+        jumpToQuestion(filteredIndices[pos + 1]);
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-chapter').value = 'ALL';
+      document.getElementById('filter-type').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      applyFilters(false);
+    }
+
+    function toggleDrawer() {
+      const sidebar = document.getElementById('nav-sidebar');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const isClosed = sidebar.classList.contains('translate-x-full');
+      if (isClosed) {
+        sidebar.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('modal-deck-num').textContent = appState.activeDeck;
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetDeck() {
+      const deckId = appState.activeDeck;
+      appState.answersByDeck[deckId] = {};
+      appState.currentIndexByDeck[deckId] = 0;
+      appState.activeCluster = 0;
+      saveState();
+      closeResetModal();
+      applyFilters(false);
+    }
+
+    // Hỗ trợ phím tắt A/B/C/D và mũi tên trái/phải
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      const key = e.key.toUpperCase();
+      if (key === 'A' || key === '1') selectOption(0);
+      else if (key === 'B' || key === '2') selectOption(1);
+      else if (key === 'C' || key === '3') selectOption(2);
+      else if (key === 'D' || key === '4') selectOption(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+    });
+
+    // Khởi chạy ứng dụng khi tải xong trang
+    window.onload = function () {
+      loadState();
+      switchDeck(appState.activeDeck);
+    };
+  </script>
+</body>
+</html>
